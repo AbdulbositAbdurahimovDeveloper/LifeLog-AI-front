@@ -23,6 +23,8 @@ Backend `.env` da kerak: `WEB_JWT_SECRET` (≥ 32 bayt), `WEB_ALLOWED_ORIGINS` (
 | `VITE_GOOGLE_CLIENT_ID` | Google Sign-In Client ID. Bo'sh bo'lsa Google tugmasi ko'rinmaydi. Frontend origin'i Google Cloud'da "Authorized JavaScript origins" ga qo'shilgan bo'lishi kerak. |
 | `VITE_TELEGRAM_BOT` | Telegram Login Widget uchun bot username'i (`@` siz). Bo'sh bo'lsa Telegram tugmasi ko'rinmaydi. Domen BotFather'da `/setdomain` bilan ruxsat etilgan bo'lishi kerak. |
 
+**Prod'da:** `VITE_*` qiymatlari build paytida bundle ichiga yoziladi, shuning uchun ularni GitHub'da Settings → Secrets and variables → Actions → **Variables** ga qo'shing (`VITE_GOOGLE_CLIENT_ID`, `VITE_TELEGRAM_BOT`). Qiymat o'zgarsa, yangi deploy kerak. Telegram Mini App ichida sayt `initData` orqali avtomatik kiradi (backend `POST /auth/telegram-webapp`).
+
 ## Buyruqlar
 
 | Buyruq | Vazifasi |
