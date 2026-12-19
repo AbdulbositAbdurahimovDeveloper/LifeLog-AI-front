@@ -22,7 +22,7 @@ export function LandingPage() {
                 Qanday ishlaydi
               </Button>
             </a>
-            <Link to="/kirish">
+            <Link to="/login">
               <Button size="sm">Kirish</Button>
             </Link>
             <ThemeToggle />

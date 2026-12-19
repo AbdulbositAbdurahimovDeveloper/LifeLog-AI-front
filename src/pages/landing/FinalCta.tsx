@@ -12,10 +12,10 @@ export function FinalCta() {
           Telegram'da boshlang, brauzerda davom eting. Ma'lumot bir xil.
         </p>
         <div className={s.cta}>
-          <Link to="/kirish">
+          <Link to="/login">
             <Button>Boshlash</Button>
           </Link>
-          <Link to="/kirish">
+          <Link to="/login">
             <Button variant="text">Kirish ›</Button>
           </Link>
         </div>

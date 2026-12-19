@@ -12,7 +12,7 @@ export function AiQuestionMock() {
           <p className={`${s.sub} t-lead`}>
             Natija aniq bo'lmasa, tayyor tugmalar chiqadi. Yozib o'tirish shart emas.
           </p>
-          <Link to="/kirish">
+          <Link to="/login">
             <Button>Boshlash</Button>
           </Link>
         </div>

@@ -12,7 +12,7 @@ export function AppShell() {
   const [adding, setAdding] = useState(false)
   // Kompyuterda kengroq maket: admin jadvallari eng keng, Bugun/Tarix/Profil o'rtacha.
   const admin = useMatch('/admin/*') !== null
-  const mid = [useMatch('/bugun'), useMatch('/tarix')].some(Boolean)
+  const mid = [useMatch('/today'), useMatch('/history')].some(Boolean)
   const size = admin ? s.wide : mid ? s.mid : ''
   return (
     <>

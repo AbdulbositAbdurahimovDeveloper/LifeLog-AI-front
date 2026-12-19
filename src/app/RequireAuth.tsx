@@ -13,5 +13,5 @@ export function RequireAuth() {
       </div>
     )
   }
-  return status === 'guest' ? <Navigate to="/kirish" replace /> : <Outlet />
+  return status === 'guest' ? <Navigate to="/login" replace /> : <Outlet />
 }

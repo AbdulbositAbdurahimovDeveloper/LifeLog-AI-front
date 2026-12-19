@@ -17,7 +17,7 @@ export function CalorieRing({ summary }: { summary: DaySummary }) {
         </span>
       </Ring>
       {target === null && (
-        <Link to="/profil" className="t-caption link-text">
+        <Link to="/profile" className="t-caption link-text">
           Kunlik normani hisoblash ›
         </Link>
       )}
