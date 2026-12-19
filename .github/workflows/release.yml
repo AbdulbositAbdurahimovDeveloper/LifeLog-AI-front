@@ -68,6 +68,8 @@ jobs:
           push: true
           build-args: |
             VITE_API_URL=${{ env.API_URL }}
+            VITE_GOOGLE_CLIENT_ID=${{ vars.VITE_GOOGLE_CLIENT_ID }}
+            VITE_TELEGRAM_BOT=${{ vars.VITE_TELEGRAM_BOT }}
           tags: |
             ${{ steps.ver.outputs.image }}:${{ steps.ver.outputs.version }}
             ${{ steps.ver.outputs.image }}:latest

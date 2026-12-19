@@ -4,13 +4,14 @@ import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react
 import { tokenStore } from '@/shared/api/tokenStore'
 import type { TokenDTO } from '@/shared/api/types'
 import { authApi, type Me } from './api'
+import { miniAppInitData } from './telegramWebApp'
 import { AuthContext, type AuthValue } from './authContext'
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient()
   const [me, setMe] = useState<Me | null>(null)
   const [status, setStatus] = useState<AuthValue['status']>(
-    tokenStore.getRefresh() ? 'loading' : 'guest',
+    tokenStore.getRefresh() || miniAppInitData() ? 'loading' : 'guest',
   )
 
   const reset = useCallback(() => {
@@ -28,7 +29,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     tokenStore.onSessionExpired(reset)
     // access token xotirada yo'q: birinchi so'rov 401 oladi va client o'zi refresh qiladi
-    if (!tokenStore.getRefresh()) return
+    if (!tokenStore.getRefresh()) {
+      // Telegram Mini App ichida: login so'ramasdan initData orqali kiramiz
+      const initData = miniAppInitData()
+      if (!initData) return
+      void authApi
+        .telegramWebApp(initData)
+        .then((t) => {
+          tokenStore.setTokens(t)
+          return reloadMe()
+        })
+        .catch(reset)
+      return
+    }
     void (async () => {
       try {
         await reloadMe()
@@ -55,6 +68,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       register: async (email, password, firstName) =>
         enter(await authApi.register(email, password, firstName)),
       loginTelegram: async (data) => enter(await authApi.telegram(data)),
+      loginGoogle: async (idToken) => enter(await authApi.google(idToken)),
       logout: async () => {
         const refresh = tokenStore.getRefresh()
         if (refresh) await authApi.logout(refresh).catch(() => undefined)

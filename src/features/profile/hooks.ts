@@ -36,6 +36,14 @@ export function useChangePassword() {
   })
 }
 
+export function useLinkGoogle() {
+  const { reloadMe } = useAuth()
+  return useMutation({
+    mutationFn: (idToken: string) => authApi.linkGoogle(idToken),
+    onSuccess: reloadMe,
+  })
+}
+
 export function useLinkTelegram() {
   const { reloadMe } = useAuth()
   return useMutation({

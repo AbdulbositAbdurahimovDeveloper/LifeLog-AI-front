@@ -20,6 +20,7 @@ Backend `.env` da kerak: `WEB_JWT_SECRET` (≥ 32 bayt), `WEB_ALLOWED_ORIGINS` (
 | Nom | Vazifasi |
 |---|---|
 | `VITE_API_URL` | Backend manzili (standart `/api/v1`) |
+| `VITE_GOOGLE_CLIENT_ID` | Google Sign-In Client ID. Bo'sh bo'lsa Google tugmasi ko'rinmaydi. Frontend origin'i Google Cloud'da "Authorized JavaScript origins" ga qo'shilgan bo'lishi kerak. |
 | `VITE_TELEGRAM_BOT` | Telegram Login Widget uchun bot username'i (`@` siz). Bo'sh bo'lsa Telegram tugmasi ko'rinmaydi. Domen BotFather'da `/setdomain` bilan ruxsat etilgan bo'lishi kerak. |
 
 ## Buyruqlar

@@ -8,6 +8,7 @@ export type Me = {
   firstName: string | null
   email: string | null
   telegramLinked: boolean
+  googleLinked: boolean
   plan: string
   planExpiresAt: string | null
   dailyTokenLimit: number
@@ -35,9 +36,15 @@ export const authApi = {
     }),
   telegram: (data: TelegramAuthData) =>
     api<TokenDTO>('/auth/telegram', { method: 'POST', json: data, auth: false }),
+  telegramWebApp: (initData: string) =>
+    api<TokenDTO>('/auth/telegram-webapp', { method: 'POST', json: { initData }, auth: false }),
+  google: (idToken: string) =>
+    api<TokenDTO>('/auth/google', { method: 'POST', json: { idToken }, auth: false }),
   logout: (refreshToken: string) =>
     api<void>('/auth/logout', { method: 'POST', json: { refreshToken }, auth: false }),
   logoutAll: () => api<void>('/auth/logout-all', { method: 'POST' }),
+  linkGoogle: (idToken: string) =>
+    api<void>('/auth/link-google', { method: 'POST', json: { idToken } }),
   linkTelegram: (data: TelegramAuthData) =>
     api<void>('/auth/link-telegram', { method: 'POST', json: data }),
   me: () => api<Me>('/me'),
