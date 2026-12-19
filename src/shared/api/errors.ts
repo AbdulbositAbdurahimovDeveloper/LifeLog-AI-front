@@ -3,7 +3,8 @@ import { ApiError } from './client'
 
 const MESSAGES: Record<string, string> = {
   NETWORK: "Internetga ulanib bo'lmadi. Aloqani tekshirib, qayta urinib ko'ring.",
-  INVALID_CREDENTIALS: "Email yoki parol noto'g'ri.",
+  INVALID_CREDENTIALS:
+    "Email yoki parol noto'g'ri. Google orqali ochgan bo'lsangiz, \"Google bilan kiring\".",
   EMAIL_TAKEN: 'Bu email band.',
   ACCOUNT_BLOCKED: 'Akkauntingiz bloklangan.',
   UNAUTHORIZED: 'Seans tugadi. Qayta kiring.',
@@ -11,6 +12,12 @@ const MESSAGES: Record<string, string> = {
   INVALID_TELEGRAM_LOGIN: "Telegram orqali kirib bo'lmadi. Qayta urinib ko'ring.",
   TELEGRAM_NOT_CONFIGURED: 'Telegram orqali kirish hozir ishlamayapti.',
   TELEGRAM_ALREADY_REGISTERED: 'Bu Telegram boshqa akkauntga ulangan.',
+  INVALID_GOOGLE_LOGIN: "Google orqali kirib bo'lmadi, qayta urinib ko'ring.",
+  GOOGLE_NOT_CONFIGURED: 'Google orqali kirish hozircha mavjud emas.',
+  GOOGLE_ALREADY_REGISTERED:
+    'Bu Google akkaunt boshqa foydalanuvchiga tegishli, akkauntlar birlashtirilmaydi.',
+  GOOGLE_ALREADY_LINKED: 'Google allaqachon ulangan.',
+  TELEGRAM_ALREADY_LINKED: 'Telegram allaqachon ulangan.',
   CREDENTIALS_ALREADY_SET: 'Akkauntda email allaqachon bor.',
   VALIDATION_FAILED: "Kiritilgan ma'lumotlarni tekshiring.",
   REQUEST_INVALID: "So'rov noto'g'ri.",

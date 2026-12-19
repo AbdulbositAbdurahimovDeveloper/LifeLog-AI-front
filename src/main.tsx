@@ -5,11 +5,13 @@ import { createRoot } from 'react-dom/client'
 import { RouterProvider } from 'react-router-dom'
 import { Providers } from '@/app/providers'
 import { router } from '@/app/router'
+import { initMiniApp } from '@/features/auth/telegramWebApp'
 import { initTheme } from '@/shared/lib/theme'
 import '@/styles/tokens.css'
 import '@/styles/base.css'
 
 initTheme()
+initMiniApp()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
