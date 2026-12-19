@@ -1,0 +1,12 @@
+/* Created by: Abdulbosit */
+.text {
+  width: 100%;
+  padding: var(--s-sm) var(--s-md);
+  border: 0;
+  border-radius: var(--r-lg);
+  background: var(--tile);
+  resize: vertical;
+}
+.text::placeholder {
+  color: var(--ink-muted);
+}

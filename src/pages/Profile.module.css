@@ -1,0 +1,9 @@
+/* Created by: Abdulbosit */
+.stack {
+  display: grid;
+  gap: var(--s-sm);
+}
+.section {
+  display: grid;
+  gap: var(--s-md);
+}

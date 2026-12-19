@@ -1,0 +1,10 @@
+/* Created by: Abdulbosit */
+.grid {
+  display: grid;
+  gap: var(--s-sm);
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+.card {
+  display: grid;
+  gap: var(--s-xxs);
+}

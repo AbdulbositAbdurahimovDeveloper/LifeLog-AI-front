@@ -1,0 +1,20 @@
+/* Created by: Abdulbosit */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.btn {
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  border: 0;
+  border-radius: 50%;
+  background: var(--tile);
+  color: var(--ink);
+}
+.btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}

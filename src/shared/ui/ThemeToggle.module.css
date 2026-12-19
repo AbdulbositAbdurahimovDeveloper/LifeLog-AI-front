@@ -1,0 +1,18 @@
+/* Created by: Abdulbosit */
+.btn {
+  display: inline-grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-pill);
+  background: var(--glass-bar);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  color: var(--ink);
+  transition: transform var(--t-press) var(--ease);
+}
+.btn:active {
+  transform: scale(0.94);
+}

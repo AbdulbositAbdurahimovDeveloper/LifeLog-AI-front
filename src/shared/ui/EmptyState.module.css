@@ -1,0 +1,8 @@
+/* Created by: Abdulbosit */
+.box {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-md);
+  padding: var(--s-xxl) var(--gutter);
+  text-align: center;
+}

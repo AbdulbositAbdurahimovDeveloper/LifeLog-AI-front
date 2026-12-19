@@ -1,0 +1,13 @@
+/* Created by: Abdulbosit */
+.row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  text-align: center;
+}
+.cell {
+  display: grid;
+  background: var(--tile);
+  border-radius: var(--r-md);
+  padding: var(--s-xs) var(--s-xxs);
+}

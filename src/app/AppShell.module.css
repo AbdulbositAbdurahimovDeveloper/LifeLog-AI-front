@@ -1,0 +1,34 @@
+/* Created by: Abdulbosit */
+.main {
+  max-width: var(--app-max);
+  margin-inline: auto;
+  padding: 0 var(--gutter) calc(96px + env(safe-area-inset-bottom));
+}
+@media (min-width: 900px) {
+  .main {
+    padding-top: 80px;
+    padding-bottom: var(--s-xxl);
+  }
+}
+
+.wide {
+  max-width: var(--admin-max);
+}
+
+.mid {
+  max-width: var(--content-max);
+}
+
+/* Burchakdagi tugma; telefonda tepada o'ngda, sarlavha bilan to'qnashmaydi */
+.theme {
+  position: fixed;
+  z-index: 11;
+  top: var(--s-xs);
+  right: var(--s-xs);
+}
+@media (min-width: 900px) {
+  .theme {
+    top: var(--s-sm);
+    right: var(--s-md);
+  }
+}

@@ -1,0 +1,72 @@
+/* Created by: Abdulbosit */
+.card {
+  position: relative;
+  display: grid;
+  gap: var(--s-md);
+  padding-top: var(--s-lg);
+}
+.edit {
+  position: absolute;
+  top: var(--s-sm);
+  right: var(--s-sm);
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  background: var(--tile);
+  color: var(--link);
+}
+.top {
+  display: flex;
+  align-items: center;
+  gap: var(--s-sm);
+  padding-right: calc(var(--tap) + var(--s-xs));
+}
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: var(--accent-glow);
+  color: var(--on-accent);
+}
+.who {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  justify-items: start;
+}
+.who h2,
+.who p {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.plan {
+  margin-top: 4px;
+  padding: 2px 10px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-pill);
+  background: var(--tile);
+  color: var(--link);
+  font-weight: 600;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s-xs);
+}
+.stat {
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  padding: var(--s-xs) 0;
+  border-radius: var(--r-md);
+  background: var(--tile);
+}

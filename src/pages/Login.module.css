@@ -1,0 +1,36 @@
+/* Created by: Abdulbosit */
+.page {
+  display: grid;
+  gap: var(--s-lg);
+  justify-items: center;
+  max-width: 420px;
+  margin-inline: auto;
+  padding: var(--s-xxl) var(--gutter);
+  text-align: center;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-xs);
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.card {
+  display: grid;
+  gap: var(--s-md);
+  width: 100%;
+  text-align: left;
+}
+.or {
+  text-align: center;
+}
+
+.theme {
+  position: fixed;
+  top: var(--s-sm);
+  right: var(--s-sm);
+}

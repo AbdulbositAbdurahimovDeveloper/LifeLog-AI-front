@@ -1,0 +1,11 @@
+/* Created by: Abdulbosit */
+.photos {
+  display: flex;
+  gap: var(--s-xs);
+  overflow-x: auto;
+}
+.photo {
+  height: 120px;
+  border-radius: var(--r-lg);
+  object-fit: cover;
+}

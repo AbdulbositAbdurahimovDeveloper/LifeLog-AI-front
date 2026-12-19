@@ -1,0 +1,88 @@
+/* Created by: Abdulbosit */
+/* Telefonda pastda suzuvchi shisha kapsula; kompyuterda tepada markazda. */
+.bar {
+  position: fixed;
+  z-index: 10;
+  left: var(--s-sm);
+  right: var(--s-sm);
+  bottom: calc(var(--s-sm) + env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: space-around;
+  max-width: 480px;
+  margin-inline: auto;
+  padding: 6px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-pill);
+  background: var(--glass-bar);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  touch-action: manipulation; /* ikki marta bosishda brauzer kattalashtirmasin */
+}
+.tab {
+  display: grid;
+  flex: 1;
+  justify-items: center;
+  gap: 2px;
+  min-height: var(--tap);
+  padding: 6px var(--s-xs);
+  border-radius: var(--r-pill);
+  color: var(--ink-muted);
+  transition: background var(--t-press);
+}
+.add {
+  display: grid;
+  flex: none;
+  place-items: center;
+  align-self: center;
+  width: 52px;
+  height: 52px;
+  margin-top: -14px; /* kapsuladan biroz ko'tarilgan markaziy tugma */
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: var(--accent-glow);
+  color: var(--on-accent);
+  transition: transform var(--t-press) var(--ease);
+}
+.add:active {
+  transform: scale(0.94);
+}
+.label {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.on {
+  background: var(--glass-active);
+  box-shadow: inset 0 1px 0 var(--glass-border);
+  color: var(--link);
+  font-weight: 600;
+}
+@media (min-width: 900px) {
+  .bar {
+    top: var(--s-sm);
+    bottom: auto;
+    left: 50%;
+    right: auto;
+    width: max-content;
+    max-width: none;
+    transform: translateX(-50%);
+  }
+  .tab {
+    flex: none;
+    grid-auto-flow: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s-xs);
+    padding-inline: var(--s-md);
+  }
+  .label {
+    font-size: 14px;
+  }
+  .add {
+    width: 44px;
+    height: 44px;
+    margin: 0 var(--s-xs);
+  }
+}

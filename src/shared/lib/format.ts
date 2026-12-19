@@ -1,0 +1,48 @@
+// Created by: Abdulbosit
+import type { MealType } from '@/shared/api/types'
+
+// Raqamlar: bo'shliq bilan guruhlash va o'nli vergul ("2 100", "80,5"); 'uz' locale brauzerlarda to'liq emas.
+const number = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 })
+const decimal = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 })
+
+export const formatKcal = (n: number): string => number.format(Math.round(n))
+export const formatGrams = (n: number): string => `${decimal.format(n)} g`
+export const formatKg = (n: number): string => `${decimal.format(n)} kg`
+export const formatSigned = (n: number): string => `${n > 0 ? '+' : ''}${decimal.format(n)}`
+
+const MONTHS = [
+  'yanvar',
+  'fevral',
+  'mart',
+  'aprel',
+  'may',
+  'iyun',
+  'iyul',
+  'avgust',
+  'sentabr',
+  'oktabr',
+  'noyabr',
+  'dekabr',
+]
+const WEEKDAYS = ['Yak', 'Du', 'Se', 'Chor', 'Pay', 'Ju', 'Sha']
+
+function parse(iso: string): Date {
+  const [y, m, d] = iso.split('-').map(Number)
+  return new Date(y ?? 1970, (m ?? 1) - 1, d ?? 1)
+}
+
+/** "2026-12-17" → "17 dekabr, Pay" (vaqt zonasi siljishisiz). */
+export function formatDate(iso: string): string {
+  const d = parse(iso)
+  return `${d.getDate()} ${MONTHS[d.getMonth()]}, ${WEEKDAYS[d.getDay()]}`
+}
+
+export const weekdayShort = (iso: string): string => WEEKDAYS[parse(iso).getDay()] ?? ''
+
+export const MEAL_TYPE_LABEL: Record<MealType, string> = {
+  BREAKFAST: 'Nonushta',
+  LUNCH: 'Tushlik',
+  DINNER: 'Kechki ovqat',
+  SNACK: 'Gazak',
+}
+export const mealTypeLabel = (t: MealType): string => MEAL_TYPE_LABEL[t]

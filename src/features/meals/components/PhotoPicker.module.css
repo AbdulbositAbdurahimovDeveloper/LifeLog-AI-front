@@ -1,0 +1,44 @@
+/* Created by: Abdulbosit */
+.list {
+  display: flex;
+  gap: var(--s-xs);
+  margin: 0;
+  padding: 0 0 var(--s-xs);
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.file {
+  position: relative;
+  flex: 0 0 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 40dvh;
+  scroll-snap-align: center;
+}
+.multi .file {
+  flex-basis: 86%; /* keyingi rasm chetdan ko'rinib, yonga surish mumkinligini bildiradi */
+}
+.thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-lg);
+}
+.count {
+  text-align: center;
+}
+.remove {
+  position: absolute;
+  top: var(--s-xs);
+  right: var(--s-xs);
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  background: var(--glass-strong);
+  color: var(--ink);
+}

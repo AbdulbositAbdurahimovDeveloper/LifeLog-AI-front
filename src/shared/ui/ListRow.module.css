@@ -1,0 +1,27 @@
+/* Created by: Abdulbosit */
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-sm);
+  width: 100%;
+  min-height: var(--tap);
+  padding: 13px 15px;
+  border-radius: var(--r-lg);
+  color: inherit;
+  text-align: left;
+}
+.text {
+  display: grid;
+  min-width: 0;
+}
+.text > * {
+  overflow-wrap: anywhere;
+}
+.trail {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-xxs);
+  font-weight: 600;
+  flex-shrink: 0;
+}

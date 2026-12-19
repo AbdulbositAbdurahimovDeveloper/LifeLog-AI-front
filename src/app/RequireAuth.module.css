@@ -1,0 +1,6 @@
+/* Created by: Abdulbosit */
+.wait {
+  max-width: var(--app-max);
+  margin: 0 auto;
+  padding: var(--gutter);
+}

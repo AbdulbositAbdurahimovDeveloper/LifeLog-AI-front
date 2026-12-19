@@ -1,0 +1,57 @@
+/* Created by: Abdulbosit */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-xs);
+  border: 0;
+  border-radius: var(--r-pill);
+  min-height: var(--tap);
+  transition:
+    transform var(--t-press) var(--ease),
+    opacity var(--t-press);
+}
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.md {
+  padding: 11px 22px;
+  font-size: 17px;
+}
+.sm {
+  padding: 7px 15px;
+  font-size: 14px;
+  letter-spacing: -0.224px;
+}
+.primary {
+  background: var(--accent);
+  box-shadow: var(--accent-glow);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+.secondary {
+  border: 1px solid var(--glass-border);
+  background: var(--tile);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  color: var(--ink);
+}
+.text {
+  background: transparent;
+  color: var(--link);
+  padding-inline: var(--s-xs);
+}
+.text:hover:not(:disabled) {
+  text-decoration: underline;
+}
+.danger {
+  background: transparent;
+  color: var(--danger);
+}
+.block {
+  width: 100%;
+}

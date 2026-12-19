@@ -1,0 +1,35 @@
+/* Created by: Abdulbosit */
+.table {
+  display: none;
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  background: var(--card);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+.table th {
+  padding: var(--s-sm) var(--s-md);
+  text-align: left;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ink-muted);
+  border-bottom: 1px solid var(--hairline);
+}
+.table td {
+  padding: var(--s-sm) var(--s-md);
+  border-bottom: 1px solid var(--hairline);
+}
+.table tbody tr {
+  cursor: pointer;
+}
+.table tbody tr:hover {
+  background: var(--tile);
+}
+@media (min-width: 900px) {
+  .table {
+    display: table;
+  }
+}

@@ -1,0 +1,11 @@
+/* Created by: Abdulbosit */
+.group {
+  display: grid;
+  gap: var(--s-xs);
+  padding: 0;
+  border: 0;
+}
+.legend,
+.error {
+  padding-inline: var(--s-md);
+}

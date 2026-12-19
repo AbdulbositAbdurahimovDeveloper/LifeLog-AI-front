@@ -1,0 +1,100 @@
+// Created by: Abdulbosit
+import { tokenStore } from './tokenStore'
+import type { ApiEnvelope, FieldError, TokenDTO } from './types'
+
+const BASE = (import.meta.env.VITE_API_URL as string | undefined) ?? '/api/v1'
+
+export class ApiError extends Error {
+  status: number
+  code: string
+  fieldErrors: FieldError[]
+  retryAfter: number | null
+
+  constructor(
+    status: number,
+    code: string,
+    message: string,
+    fieldErrors: FieldError[] = [],
+    retryAfter: number | null = null,
+  ) {
+    super(message)
+    this.status = status
+    this.code = code
+    this.fieldErrors = fieldErrors
+    this.retryAfter = retryAfter
+  }
+}
+
+type Options = {
+  method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
+  json?: unknown
+  form?: FormData
+  auth?: boolean
+}
+
+async function send<T>(path: string, opts: Options): Promise<T> {
+  const headers: Record<string, string> = {}
+  const access = tokenStore.getAccess()
+  if (opts.auth !== false && access) headers.Authorization = `Bearer ${access}`
+  let body: BodyInit | undefined
+  if (opts.form) body = opts.form
+  else if (opts.json !== undefined) {
+    headers['Content-Type'] = 'application/json'
+    body = JSON.stringify(opts.json)
+  }
+
+  let res: Response
+  try {
+    res = await fetch(BASE + path, { method: opts.method ?? 'GET', headers, body })
+  } catch {
+    throw new ApiError(0, 'NETWORK', 'Tarmoq xatosi')
+  }
+
+  const env = (await res.json().catch(() => null)) as ApiEnvelope<T> | null
+  if (res.ok && env?.success) return env.data
+  const retry = Number(res.headers.get('Retry-After'))
+  const err = env && !env.success ? env.error : null
+  throw new ApiError(
+    res.status,
+    err?.code ?? 'INTERNAL_ERROR',
+    err?.message ?? 'Xatolik yuz berdi',
+    err?.fieldErrors ?? [],
+    Number.isFinite(retry) && retry > 0 ? retry : null,
+  )
+}
+
+// Bir vaqtda ko'p 401 bo'lsa ham faqat bitta refresh yuboriladi: ikkinchisi
+// "qayta ishlatilgan" deb sessiyani bekor qiladi.
+let refreshing: Promise<void> | null = null
+
+function refreshSession(): Promise<void> {
+  refreshing ??= (async () => {
+    const refreshToken = tokenStore.getRefresh()
+    if (!refreshToken) throw new ApiError(401, 'UNAUTHORIZED', 'Seans tugagan')
+    const t = await send<TokenDTO>('/auth/refresh', {
+      method: 'POST',
+      json: { refreshToken },
+      auth: false,
+    })
+    tokenStore.setTokens(t)
+  })().finally(() => {
+    refreshing = null
+  })
+  return refreshing
+}
+
+export async function api<T>(path: string, opts: Options = {}): Promise<T> {
+  try {
+    return await send<T>(path, opts)
+  } catch (e) {
+    if (!(e instanceof ApiError) || e.status !== 401 || opts.auth === false) throw e
+    try {
+      await refreshSession()
+    } catch {
+      tokenStore.clear()
+      tokenStore.notifyExpired()
+      throw e
+    }
+    return send<T>(path, opts)
+  }
+}

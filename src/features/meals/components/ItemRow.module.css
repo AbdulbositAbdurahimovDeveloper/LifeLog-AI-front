@@ -1,0 +1,41 @@
+/* Created by: Abdulbosit */
+.row {
+  display: grid;
+  gap: var(--s-xs);
+  padding: var(--s-sm) var(--s-md);
+  border-radius: var(--r-lg);
+  background: var(--tile);
+}
+.name {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+.meta {
+  display: flex;
+  align-items: center;
+  gap: var(--s-xs);
+}
+.grams {
+  width: 72px;
+  min-height: 36px;
+  padding: 0 var(--s-sm);
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--card);
+  text-align: right;
+}
+.kcal {
+  margin-left: auto;
+  font-weight: 600;
+}
+.remove {
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  border: 0;
+  background: transparent;
+  color: var(--danger);
+}

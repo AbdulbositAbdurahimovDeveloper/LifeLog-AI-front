@@ -1,0 +1,15 @@
+// Created by: Abdulbosit
+import { createContext } from 'react'
+import type { Me, TelegramAuthData } from './api'
+
+export type AuthValue = {
+  status: 'loading' | 'authed' | 'guest'
+  me: Me | null
+  login: (email: string, password: string) => Promise<void>
+  register: (email: string, password: string, firstName?: string) => Promise<void>
+  loginTelegram: (data: TelegramAuthData) => Promise<void>
+  logout: () => Promise<void>
+  reloadMe: () => Promise<void>
+}
+
+export const AuthContext = createContext<AuthValue | null>(null)

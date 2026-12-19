@@ -1,0 +1,28 @@
+/* Created by: Abdulbosit */
+.ring {
+  position: relative;
+  margin-inline: auto;
+}
+.svg {
+  transform: rotate(-90deg);
+}
+.track {
+  fill: none;
+  stroke: var(--hairline);
+}
+.bar {
+  fill: none;
+  stroke: var(--accent);
+  stroke-linecap: round;
+  transition: stroke-dashoffset var(--t-ring) var(--ease);
+}
+.over {
+  stroke: var(--danger);
+}
+.center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+}

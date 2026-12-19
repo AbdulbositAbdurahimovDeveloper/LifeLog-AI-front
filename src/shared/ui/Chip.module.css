@@ -1,0 +1,29 @@
+/* Created by: Abdulbosit */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: 7px 16px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-pill);
+  background: var(--tile);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  color: var(--ink);
+  font-size: 14px;
+  letter-spacing: -0.224px;
+  transition: transform var(--t-press) var(--ease);
+}
+.chip:active {
+  transform: scale(0.97);
+}
+.chip:disabled {
+  opacity: 0.5;
+}
+.selected {
+  border-color: transparent;
+  background: var(--accent);
+  box-shadow: var(--accent-glow);
+  color: var(--on-accent);
+  font-weight: 600;
+}

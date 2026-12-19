@@ -1,0 +1,92 @@
+// Created by: Abdulbosit
+import {
+  BarChart3,
+  CalendarDays,
+  CircleUser,
+  Gauge,
+  Plus,
+  Scale,
+  Sparkles,
+  Users,
+  type LucideIcon,
+} from 'lucide-react'
+import { useEffect, useRef, type MouseEvent } from 'react'
+import { NavLink, useMatch, useNavigate } from 'react-router-dom'
+import { PANEL_HOME, setPanel, usePanel } from '@/shared/lib/panel'
+import s from './TabBar.module.css'
+
+type Tab = { to: string; label: string; Icon: LucideIcon }
+
+const DOUBLE_TAP_MS = 400
+
+const PROFILE: Tab = { to: '/profil', label: 'Profil', Icon: CircleUser }
+
+// Profil har ikkala panelda eng o'ngda; "+" faqat foydalanuvchi panelida, o'rtada
+const USER_LEFT: Tab[] = [
+  { to: '/bugun', label: 'Bugun', Icon: Gauge },
+  { to: '/tarix', label: 'Tarix', Icon: CalendarDays },
+]
+const USER_RIGHT: Tab[] = [{ to: '/vazn', label: 'Vazn', Icon: Scale }, PROFILE]
+const ADMIN: Tab[] = [
+  { to: '/admin/odamlar', label: 'Odamlar', Icon: Users },
+  { to: '/admin/statistika', label: 'Statistika', Icon: BarChart3 },
+  { to: '/admin/ai', label: 'AI model', Icon: Sparkles },
+  PROFILE,
+]
+
+type Props = { isAdmin: boolean; onAdd: () => void }
+
+export function TabBar({ isAdmin, onAdd }: Props) {
+  const inAdmin = useMatch('/admin/*') !== null
+  const onProfile = useMatch('/profil/*') !== null
+  const stored = usePanel()
+  const navigate = useNavigate()
+  const lastProfileTap = useRef(0)
+  // Profil ikkala panelga tegishli: u yerda oxirgi tanlangan panel; boshqa sahifalar panelni o'zi belgilaydi
+  const panel = !isAdmin ? 'user' : inAdmin ? 'admin' : onProfile ? stored : 'user'
+
+  useEffect(() => {
+    if (!onProfile) setPanel(panel)
+  }, [onProfile, panel])
+
+  // Admin Profil tugmasini ikki marta bossa panel almashadi (sichqoncha ham, barmoq ham)
+  const onProfileTap = (e: MouseEvent) => {
+    if (!isAdmin) return
+    const now = Date.now()
+    const isDouble = now - lastProfileTap.current < DOUBLE_TAP_MS
+    lastProfileTap.current = isDouble ? 0 : now
+    if (!isDouble) return
+    e.preventDefault()
+    const next = panel === 'admin' ? 'user' : 'admin'
+    setPanel(next)
+    navigate(PANEL_HOME[next])
+  }
+
+  const link = ({ to, label, Icon }: Tab) => (
+    <NavLink
+      key={to}
+      to={to}
+      className={({ isActive }) => `${s.tab} ${isActive ? s.on : ''}`}
+      onClick={to === PROFILE.to ? onProfileTap : undefined}
+    >
+      <Icon size={22} aria-hidden />
+      <span className={s.label}>{label}</span>
+    </NavLink>
+  )
+
+  return (
+    <nav className={s.bar} aria-label={panel === 'admin' ? 'Admin menyusi' : 'Asosiy menyu'}>
+      {panel === 'admin' ? (
+        ADMIN.map(link)
+      ) : (
+        <>
+          {USER_LEFT.map(link)}
+          <button type="button" className={s.add} onClick={onAdd} aria-label="Ovqat qo'shish">
+            <Plus size={28} strokeWidth={2.5} aria-hidden />
+          </button>
+          {USER_RIGHT.map(link)}
+        </>
+      )}
+    </nav>
+  )
+}

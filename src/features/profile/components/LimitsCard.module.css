@@ -1,0 +1,11 @@
+/* Created by: Abdulbosit */
+.track {
+  height: 8px;
+  border-radius: var(--r-pill);
+  background: var(--tile);
+}
+.fill {
+  height: 100%;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+}
