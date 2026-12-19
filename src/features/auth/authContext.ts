@@ -8,6 +8,7 @@ export type AuthValue = {
   login: (email: string, password: string) => Promise<void>
   register: (email: string, password: string, firstName?: string) => Promise<void>
   loginTelegram: (data: TelegramAuthData) => Promise<void>
+  loginGoogle: (idToken: string) => Promise<void>
   logout: () => Promise<void>
   reloadMe: () => Promise<void>
 }

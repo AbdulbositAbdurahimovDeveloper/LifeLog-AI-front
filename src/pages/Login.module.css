@@ -26,7 +26,29 @@
   text-align: left;
 }
 .or {
-  text-align: center;
+  display: flex;
+  align-items: center;
+  gap: var(--s-sm);
+}
+.or::before,
+.or::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--hairline);
+}
+.social {
+  display: grid;
+  gap: var(--s-sm);
+  justify-items: center;
+}
+.social > * {
+  width: 100%;
+  min-height: 40px;
+}
+.social iframe {
+  max-width: 100%;
+  border-radius: var(--r-pill);
 }
 
 .theme {

@@ -1,8 +1,10 @@
 // Created by: Abdulbosit
 import { useEffect, useRef } from 'react'
 import type { TelegramAuthData } from '../api'
+import { isMiniApp } from '../telegramWebApp'
 
-const BOT = import.meta.env.VITE_TELEGRAM_BOT as string | undefined
+// Mini App ichida widget ishlamaydi (u yerda initData orqali avtomatik kiriladi)
+const BOT = isMiniApp() ? undefined : (import.meta.env.VITE_TELEGRAM_BOT as string | undefined)
 
 type Props = { onAuth: (data: TelegramAuthData) => void }
 

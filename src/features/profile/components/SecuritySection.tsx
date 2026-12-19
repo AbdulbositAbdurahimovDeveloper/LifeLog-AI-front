@@ -1,17 +1,21 @@
 // Created by: Abdulbosit
 import { useState } from 'react'
 import { authApi, useAuth } from '@/features/auth'
+import { GoogleButton } from '@/features/auth/components/GoogleButton'
 import { TelegramButton } from '@/features/auth/components/TelegramButton'
 import { errorMessage } from '@/shared/api/errors'
 import { Button, Card } from '@/shared/ui'
-import { useLinkTelegram } from '../hooks'
+import { useLinkGoogle, useLinkTelegram } from '../hooks'
 import { CredentialsForm } from './CredentialsForm'
 import { PasswordForm } from './PasswordForm'
+
+const HAS_GOOGLE = Boolean(import.meta.env.VITE_GOOGLE_CLIENT_ID)
 
 /** Xavfsizlik bo'limi: email va parol, Telegram ulash, barcha qurilmalardan chiqish. */
 export function SecuritySection() {
   const { me, logout } = useAuth()
   const link = useLinkTelegram()
+  const linkGoogle = useLinkGoogle()
   const [error, setError] = useState<string | null>(null)
   if (!me) return null
 
@@ -22,6 +26,24 @@ export function SecuritySection() {
         {me.email && <p className="muted">Email: {me.email}</p>}
         {me.email ? <PasswordForm /> : <CredentialsForm />}
       </Card>
+      {HAS_GOOGLE && (
+        <Card className="stack-sm">
+          <h2 className="t-tagline">Google</h2>
+          {me.googleLinked ? (
+            <p className="muted">Google ulangan ✓</p>
+          ) : (
+            <>
+              <p className="muted">Google'ni ulang: keyin u orqali ham kira olasiz.</p>
+              <GoogleButton
+                text="continue_with"
+                onCredential={(t) =>
+                  linkGoogle.mutate(t, { onError: (e) => setError(errorMessage(e)) })
+                }
+              />
+            </>
+          )}
+        </Card>
+      )}
       {!me.telegramLinked && (
         <Card className="stack-sm">
           <h2 className="t-tagline">Telegram</h2>
