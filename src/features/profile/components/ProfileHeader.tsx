@@ -7,6 +7,7 @@ import { Card, Sheet } from '@/shared/ui'
 import type { Profile } from '../api'
 import { GOAL_LABEL } from '../schemas'
 import { BodyForm } from './BodyForm'
+import { PanelMenu } from './PanelMenu'
 import s from './ProfileHeader.module.css'
 
 const initials = (name: string) => name.trim().slice(0, 1).toUpperCase() || '?'
@@ -43,7 +44,10 @@ export function ProfileHeader({ profile }: { profile: Profile }) {
           <div className={s.who}>
             <h2 className="t-title">{name}</h2>
             <p className="t-caption muted">{me.email ?? 'Telegram orqali kirgan'}</p>
-            <span className={`${s.plan} t-footnote`}>{me.plan}</span>
+            <div className={s.badges}>
+              <span className={`${s.plan} t-footnote`}>{me.plan}</span>
+              {me.role === 'ADMIN' && <PanelMenu />}
+            </div>
           </div>
         </div>
         {filled ? (
