@@ -2,46 +2,51 @@
 import { useState } from 'react'
 import { errorMessage } from '@/shared/api/errors'
 import type { Role } from '@/shared/api/types'
-import { Button, Chip, Input, Sheet } from '@/shared/ui'
-import type { AdminUser } from '../api'
-import { useSetLimit, useSetPlan, useSetRole } from '../hooks'
-import { ROLE_LABEL, userContact, userName } from '../labels'
+import { Button, Card, Chip, Input } from '@/shared/ui'
+import type { AdminUserDetail } from '../../api'
+import { useSetLimit, useSetPlan, useSetRole } from '../../hooks'
+import { ROLE_LABEL } from '../../labels'
 
-type Props = { user: AdminUser | null; onClose: () => void }
+const ASSIGNABLE: Role[] = ['USER', 'ADMIN']
 
-export function UserSheet({ user, onClose }: Props) {
+/** Rol, kunlik AI limiti va tarif. */
+export function ManageCard({ user, isSelf }: { user: AdminUserDetail; isSelf: boolean }) {
   const setRole = useSetRole()
   const setLimit = useSetLimit()
   const setPlan = useSetPlan()
-  const [limit, setLimitText] = useState(user?.dailyAiLimit?.toString() ?? '')
-  const [plan, setPlanText] = useState(user?.plan ?? 'FREE')
+  const [limit, setLimitText] = useState(user.dailyAiLimit?.toString() ?? '')
+  const [plan, setPlanText] = useState(user.plan)
   const failure = setRole.error ?? setLimit.error ?? setPlan.error
-
-  if (!user) return null
   const id = user.id
+
   const limitValue = limit.trim() === '' ? null : Number(limit)
   const limitValid =
     limitValue === null ||
     (Number.isInteger(limitValue) && limitValue >= 0 && limitValue <= 10_000_000)
 
   return (
-    <Sheet open onOpenChange={(o) => !o && onClose()} title={userName(user)}>
-      <p className="muted center-text">{userContact(user)}</p>
-      <div className="stack-xs">
-        <p className="t-caption muted">Rol</p>
-        <div className="cluster">
-          {(Object.keys(ROLE_LABEL) as Role[]).map((r) => (
-            <Chip
-              key={r}
-              selected={user.role === r}
-              disabled={setRole.isPending}
-              onClick={() => setRole.mutate({ id, value: r })}
-            >
-              {ROLE_LABEL[r]}
-            </Chip>
-          ))}
+    <Card className="stack-sm">
+      <h2 className="t-tagline">Rol, limit va tarif</h2>
+      {!isSelf && !user.blocked && (
+        <div className="stack-xs">
+          <p className="t-caption muted">Rol</p>
+          <div className="cluster">
+            {ASSIGNABLE.map((r) => (
+              <Chip
+                key={r}
+                selected={user.role === r}
+                disabled={setRole.isPending}
+                onClick={() => setRole.mutate({ id, value: r })}
+              >
+                {ROLE_LABEL[r]}
+              </Chip>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
+      {user.blocked && (
+        <p className="t-caption muted">Rolni o'zgartirish uchun avval blokdan chiqaring.</p>
+      )}
       <div className="stack-xs">
         <Input
           label="Kunlik AI limiti (bo'sh — tarifdagi)"
@@ -52,6 +57,7 @@ export function UserSheet({ user, onClose }: Props) {
         />
         <Button
           variant="secondary"
+          size="sm"
           disabled={!limitValid}
           loading={setLimit.isPending}
           onClick={() => setLimit.mutate({ id, value: limitValue })}
@@ -67,6 +73,7 @@ export function UserSheet({ user, onClose }: Props) {
         />
         <Button
           variant="secondary"
+          size="sm"
           disabled={!plan.trim()}
           loading={setPlan.isPending}
           onClick={() => setPlan.mutate({ id, value: { planCode: plan.trim(), expiresAt: null } })}
@@ -75,10 +82,10 @@ export function UserSheet({ user, onClose }: Props) {
         </Button>
       </div>
       {failure && (
-        <p role="alert" className="t-caption error-text center-text">
+        <p role="alert" className="t-caption error-text">
           {errorMessage(failure)}
         </p>
       )}
-    </Sheet>
+    </Card>
   )
 }

@@ -4,12 +4,20 @@ import { useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { errorMessage } from '@/shared/api/errors'
 import { Button, Input } from '@/shared/ui'
-import type { Profile } from '../api'
+import type { Profile, ProfilePatch } from '../api'
 import { useUpdateProfile } from '../hooks'
 import { ACTIVITY_LABEL, bodySchema, GOAL_LABEL, SEX_LABEL, type BodyValues } from '../schemas'
 import { ChipGroup } from './ChipGroup'
 
-export function BodyForm({ profile, onSaved }: { profile: Profile; onSaved?: () => void }) {
+type Props = {
+  profile: Profile
+  onSaved?: () => void
+  /** Berilmasa foydalanuvchining o'z profili yangilanadi; admin boshqa odam uchun o'z saqlashini beradi. */
+  save?: (body: ProfilePatch) => Promise<unknown>
+  pending?: boolean
+}
+
+export function BodyForm({ profile, onSaved, save, pending }: Props) {
   const update = useUpdateProfile()
   const [error, setError] = useState<string | null>(null)
   const [saved, setSaved] = useState(false)
@@ -34,10 +42,13 @@ export function BodyForm({ profile, onSaved }: { profile: Profile; onSaved?: () 
     setError(null)
     setSaved(false)
     try {
-      const tz = profile.onboardingCompleted
-        ? {}
-        : { timezone: Intl.DateTimeFormat().resolvedOptions().timeZone }
-      await update.mutateAsync({ ...v, ...tz })
+      if (save) await save(v)
+      else {
+        const tz = profile.onboardingCompleted
+          ? {}
+          : { timezone: Intl.DateTimeFormat().resolvedOptions().timeZone }
+        await update.mutateAsync({ ...v, ...tz })
+      }
       setSaved(true)
       onSaved?.()
     } catch (e) {
@@ -114,7 +125,7 @@ export function BodyForm({ profile, onSaved }: { profile: Profile; onSaved?: () 
         </p>
       )}
       {saved && <p className="t-caption muted center-text">Saqlandi</p>}
-      <Button type="submit" loading={update.isPending} block>
+      <Button type="submit" loading={pending ?? update.isPending} block>
         Saqlash
       </Button>
     </form>
