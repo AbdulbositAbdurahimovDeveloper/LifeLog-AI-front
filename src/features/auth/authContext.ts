@@ -5,6 +5,8 @@ import type { Me, TelegramAuthData } from './api'
 export type AuthValue = {
   status: 'loading' | 'authed' | 'guest'
   me: Me | null
+  /** Mini App avto-kirishi muvaffaqiyatsiz bo'lsa sababi (login sahifasida ko'rsatiladi) */
+  autoLoginError: string | null
   login: (email: string, password: string) => Promise<void>
   register: (email: string, password: string, firstName?: string) => Promise<void>
   loginTelegram: (data: TelegramAuthData) => Promise<void>

@@ -1,6 +1,7 @@
 // Created by: Abdulbosit
 import { useQueryClient } from '@tanstack/react-query'
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { errorMessage } from '@/shared/api/errors'
 import { tokenStore } from '@/shared/api/tokenStore'
 import type { TokenDTO } from '@/shared/api/types'
 import { authApi, type Me } from './api'
@@ -10,6 +11,7 @@ import { AuthContext, type AuthValue } from './authContext'
 export function AuthProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient()
   const [me, setMe] = useState<Me | null>(null)
+  const [autoLoginError, setAutoLoginError] = useState<string | null>(null)
   const [status, setStatus] = useState<AuthValue['status']>(
     tokenStore.getRefresh() || miniAppInitData() ? 'loading' : 'guest',
   )
@@ -39,7 +41,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           tokenStore.setTokens(t)
           return reloadMe()
         })
-        .catch(reset)
+        .catch((e) => {
+          setAutoLoginError(errorMessage(e))
+          reset()
+        })
       return
     }
     void (async () => {
@@ -63,6 +68,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     () => ({
       status,
       me,
+      autoLoginError,
       reloadMe,
       login: async (email, password) => enter(await authApi.login(email, password)),
       register: async (email, password, firstName) =>
@@ -75,7 +81,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         reset()
       },
     }),
-    [status, me, reloadMe, enter, reset],
+    [status, me, autoLoginError, reloadMe, enter, reset],
   )
 
   return <AuthContext value={value}>{children}</AuthContext>

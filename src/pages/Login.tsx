@@ -14,9 +14,10 @@ const HAS_TELEGRAM = Boolean(import.meta.env.VITE_TELEGRAM_BOT) && !isMiniApp()
 const HAS_GOOGLE = Boolean(import.meta.env.VITE_GOOGLE_CLIENT_ID)
 
 export function LoginPage() {
-  const { loginTelegram, loginGoogle } = useAuth()
+  const { loginTelegram, loginGoogle, autoLoginError } = useAuth()
   const [mode, setMode] = useState<'login' | 'register'>('login')
   const [tgError, setTgError] = useState<string | null>(null)
+  const shownError = tgError ?? autoLoginError
 
   const onTelegram = useCallback(
     (d: TelegramAuthData) => loginTelegram(d).catch((e) => setTgError(errorMessage(e))),
@@ -59,9 +60,9 @@ export function LoginPage() {
           </>
         )}
         <EmailForm key={mode} mode={mode} />
-        {tgError && (
+        {shownError && (
           <p role="alert" className="t-caption error-text center-text">
-            {tgError}
+            {shownError}
           </p>
         )}
       </Card>
