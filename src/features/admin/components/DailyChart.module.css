@@ -20,6 +20,7 @@
   border-bottom: 1px solid var(--hairline);
 }
 .bar {
+  -webkit-tap-highlight-color: transparent;
   flex: 1;
   min-width: 0;
   display: flex;
@@ -42,9 +43,14 @@
   opacity: 0.45;
   transition: opacity var(--t-press);
 }
-.bar:hover .fill,
 .active .fill {
   opacity: 1;
+}
+/* Telefonda bosilgan ustunga :hover yopishib qoladi, shuning uchun faqat sichqonchada */
+@media (hover: hover) {
+  .bar:hover .fill {
+    opacity: 1;
+  }
 }
 /* Qiymat ustun tepasida: 7 kunda hammasida, uzun davrda tanlangan ustunda (telefon),
    sichqoncha ustiga kelganda esa istalgan ustunda */
