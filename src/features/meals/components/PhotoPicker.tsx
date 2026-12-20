@@ -1,10 +1,23 @@
 // Created by: Abdulbosit
 import { Camera, X } from 'lucide-react'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { prepareImage } from '@/shared/lib/image'
 import { Button } from '@/shared/ui'
 import { MAX_PHOTOS } from '../schemas'
 import s from './PhotoPicker.module.css'
+
+/** Har bir fayl uchun bitta ko'rinish manzili (dev rejimda komponent ikki marta ishga tushsa ham buzilmaydi). */
+const previews = new WeakMap<File, string>()
+const previewUrl = (f: File): string => {
+  let u = previews.get(f)
+  if (!u) previews.set(f, (u = URL.createObjectURL(f)))
+  return u
+}
+const dropPreview = (f: File) => {
+  const u = previews.get(f)
+  if (u) URL.revokeObjectURL(u)
+  previews.delete(f)
+}
 
 type Props = { files: File[]; onChange: (files: File[]) => void; max?: number; disabled?: boolean }
 
@@ -12,8 +25,7 @@ export function PhotoPicker({ files, onChange, max = MAX_PHOTOS, disabled }: Pro
   const input = useRef<HTMLInputElement>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const urls = useMemo(() => files.map((f) => URL.createObjectURL(f)), [files])
-  useEffect(() => () => urls.forEach((u) => URL.revokeObjectURL(u)), [urls])
+  const urls = files.map(previewUrl)
 
   async function add(picked: File[]) {
     setBusy(true)
@@ -68,7 +80,10 @@ export function PhotoPicker({ files, onChange, max = MAX_PHOTOS, disabled }: Pro
                 type="button"
                 className={s.remove}
                 aria-label={`${f.name} ni olib tashlash`}
-                onClick={() => onChange(files.filter((_, k) => k !== i))}
+                onClick={() => {
+                  dropPreview(f)
+                  onChange(files.filter((_, k) => k !== i))
+                }}
               >
                 <X size={16} aria-hidden />
               </button>

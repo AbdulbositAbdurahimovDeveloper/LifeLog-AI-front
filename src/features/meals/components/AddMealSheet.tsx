@@ -12,6 +12,7 @@ export function AddMealSheet({ onClose }: { onClose: () => void }) {
   const { phase, active } = flow
   const [text, setText] = useState('')
   const [files, setFiles] = useState<File[]>([])
+  const [form, setForm] = useState(false)
 
   useEffect(() => {
     if (phase === 'done') onClose()
@@ -19,7 +20,9 @@ export function AddMealSheet({ onClose }: { onClose: () => void }) {
 
   return (
     <Sheet open onOpenChange={(o) => !o && onClose()} title="Yangi ovqat">
-      {phase === 'input' && <InputStep flow={flow} draft={{ text, setText, files, setFiles }} />}
+      {phase === 'input' && (
+        <InputStep flow={flow} draft={{ text, setText, files, setFiles, form, setForm }} />
+      )}
       {phase === 'analyzing' && (
         <div className="stack-sm" aria-live="polite">
           <p className="t-body muted center-text">AI tahlil qilyapti…</p>
