@@ -2,22 +2,10 @@
 import { Camera, X } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { prepareImage } from '@/shared/lib/image'
+import { dropPreview, previewUrl } from '@/shared/lib/preview'
 import { Button } from '@/shared/ui'
 import { MAX_PHOTOS } from '../schemas'
 import s from './PhotoPicker.module.css'
-
-/** Har bir fayl uchun bitta ko'rinish manzili (dev rejimda komponent ikki marta ishga tushsa ham buzilmaydi). */
-const previews = new WeakMap<File, string>()
-const previewUrl = (f: File): string => {
-  let u = previews.get(f)
-  if (!u) previews.set(f, (u = URL.createObjectURL(f)))
-  return u
-}
-const dropPreview = (f: File) => {
-  const u = previews.get(f)
-  if (u) URL.revokeObjectURL(u)
-  previews.delete(f)
-}
 
 type Props = { files: File[]; onChange: (files: File[]) => void; max?: number; disabled?: boolean }
 

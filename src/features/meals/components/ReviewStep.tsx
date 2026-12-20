@@ -1,5 +1,7 @@
 // Created by: Abdulbosit
+import { Pencil } from 'lucide-react'
 import { useState } from 'react'
+import { previewUrl } from '@/shared/lib/preview'
 import { formatKcal, MEAL_TYPE_LABEL } from '@/shared/lib/format'
 import type { MealType } from '@/shared/api/types'
 import { MacroRow } from '@/features/day/components/MacroRow'
@@ -7,13 +9,15 @@ import { Button, Chip, Input } from '@/shared/ui'
 import type { Meal } from '../api'
 import type { MealFlow } from '../useMealFlow'
 import { ItemRow } from './ItemRow'
+import s from './ReviewStep.module.css'
 
-export function ReviewStep({ meal, flow }: { meal: Meal; flow: MealFlow }) {
+export function ReviewStep({ meal, flow, photo }: { meal: Meal; flow: MealFlow; photo?: File }) {
   const [extra, setExtra] = useState('')
   const types = Object.keys(MEAL_TYPE_LABEL) as MealType[]
 
   return (
     <div className="stack-sm">
+      {photo && <img src={previewUrl(photo)} alt="" className={s.photo} />}
       {flow.total > 1 && (
         <p className="t-caption muted center-text">
           {flow.position} / {flow.total} ovqat
@@ -31,6 +35,9 @@ export function ReviewStep({ meal, flow }: { meal: Meal; flow: MealFlow }) {
           </Chip>
         ))}
       </div>
+      <p className={`${s.hint} t-caption muted`}>
+        <Pencil size={14} aria-hidden /> Nom yoki grammni bosib o'zgartirishingiz mumkin
+      </p>
       <div className="stack-xs">
         {meal.items.map((it) => (
           <ItemRow

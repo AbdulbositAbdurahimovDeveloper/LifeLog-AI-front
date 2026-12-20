@@ -1,7 +1,8 @@
 // Created by: Abdulbosit
 import { useEffect, useState } from 'react'
-import { Button, Sheet, Skeleton } from '@/shared/ui'
+import { Button, Sheet } from '@/shared/ui'
 import { useMealFlow } from '../useMealFlow'
+import { AnalyzingView } from './AnalyzingView'
 import { InputStep } from './InputStep'
 import { QuestionStep } from './QuestionStep'
 import { ReviewStep } from './ReviewStep'
@@ -27,19 +28,13 @@ export function AddMealSheet({ onClose, start }: { onClose: () => void; start: M
           draft={{ text, setText, files, setFiles, initialError: start.error }}
         />
       )}
-      {phase === 'analyzing' && (
-        <div className="stack-sm" aria-live="polite">
-          <p className="t-body muted center-text">AI tahlil qilyapti…</p>
-          <Skeleton height={72} />
-          <Skeleton height={72} />
-        </div>
-      )}
+      {phase === 'analyzing' && <AnalyzingView files={files} text={text.trim()} />}
       {phase === 'review' &&
         active &&
         (active.currentQuestion ? (
           <QuestionStep meal={active} flow={flow} />
         ) : (
-          <ReviewStep meal={active} flow={flow} />
+          <ReviewStep meal={active} flow={flow} photo={files[0]} />
         ))}
       {phase === 'done' && <Button onClick={onClose}>Yopish</Button>}
     </Sheet>

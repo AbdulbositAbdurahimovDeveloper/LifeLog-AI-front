@@ -1,0 +1,15 @@
+/* Created by: Abdulbosit */
+.photo {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 22dvh;
+  object-fit: cover;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-lg);
+}
+.hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
