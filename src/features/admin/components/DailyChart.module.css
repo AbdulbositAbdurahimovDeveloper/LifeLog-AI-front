@@ -1,0 +1,51 @@
+/* Created by: Abdulbosit */
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-xs);
+}
+.chart {
+  position: relative;
+  padding-top: 18px;
+}
+.max {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.bars {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  height: 150px;
+  border-bottom: 1px solid var(--hairline);
+}
+.bar {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.fill {
+  display: block;
+  width: 100%;
+  border-radius: 3px 3px 0 0;
+  background: var(--accent);
+  opacity: 0.45;
+  transition: opacity var(--t-press);
+}
+.bar:hover .fill,
+.active .fill {
+  opacity: 1;
+}
+.axis {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-xs);
+}

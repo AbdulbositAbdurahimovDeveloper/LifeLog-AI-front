@@ -46,6 +46,21 @@ export function formatDateTime(iso: string): string {
   return `${d.getDate()} ${MONTHS[d.getMonth()]} ${hh}:${mm}`
 }
 
+/** "2026-12-17" → "17.12" */
+export const formatDayMonth = (iso: string): string => `${iso.slice(8, 10)}.${iso.slice(5, 7)}`
+
+/** "2026-12-17" → "17 dekabr" */
+export function formatDayMonthName(iso: string): string {
+  const d = parse(iso)
+  return `${d.getDate()} ${MONTHS[d.getMonth()]}`
+}
+
+/** Pul: kichik summalar ($0.0023) yo'qolib ketmasin. */
+export function formatUsd(n: number | null): string {
+  if (n === null) return '—'
+  return `$${n.toFixed(n !== 0 && Math.abs(n) < 0.1 ? 4 : 2)}`
+}
+
 export const weekdayShort = (iso: string): string => WEEKDAYS[parse(iso).getDay()] ?? ''
 
 export const MEAL_TYPE_LABEL: Record<MealType, string> = {

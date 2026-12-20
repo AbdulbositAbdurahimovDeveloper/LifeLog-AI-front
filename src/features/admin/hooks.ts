@@ -69,6 +69,22 @@ export const useSetPlan = () =>
   )
 
 export const useStats = () => useQuery({ queryKey: ['admin', 'stats'], queryFn: adminApi.stats })
+const isoDay = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+
+/** Oxirgi `days` kun (bugun bilan), kunma-kun. */
+export function useDailyStats(days: number) {
+  const to = new Date()
+  const from = new Date()
+  from.setDate(to.getDate() - (days - 1))
+  const [f, t] = [isoDay(from), isoDay(to)]
+  return useQuery({
+    queryKey: ['admin', 'daily', f, t],
+    queryFn: () => adminApi.daily(f, t),
+    placeholderData: keepPreviousData,
+  })
+}
+
 export const usePeopleCounts = () =>
   useQuery({ queryKey: ['admin', 'counts'], queryFn: adminApi.counts })
 export const useFreePool = () =>
