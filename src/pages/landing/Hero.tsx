@@ -20,7 +20,7 @@ export function Hero() {
         tasdiqlaysiz.
       </p>
       <div className={s.cta}>
-        <Link to="/kirish">
+        <Link to="/login">
           <Button>Boshlash</Button>
         </Link>
         {BOT && (

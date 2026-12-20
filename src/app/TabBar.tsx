@@ -19,17 +19,17 @@ type Tab = { to: string; label: string; Icon: LucideIcon }
 
 const DOUBLE_TAP_MS = 400
 
-const PROFILE: Tab = { to: '/profil', label: 'Profil', Icon: CircleUser }
+const PROFILE: Tab = { to: '/profile', label: 'Profil', Icon: CircleUser }
 
 // Profil har ikkala panelda eng o'ngda; "+" faqat foydalanuvchi panelida, o'rtada
 const USER_LEFT: Tab[] = [
-  { to: '/bugun', label: 'Bugun', Icon: Gauge },
-  { to: '/tarix', label: 'Tarix', Icon: CalendarDays },
+  { to: '/today', label: 'Bugun', Icon: Gauge },
+  { to: '/history', label: 'Tarix', Icon: CalendarDays },
 ]
-const USER_RIGHT: Tab[] = [{ to: '/vazn', label: 'Vazn', Icon: Scale }, PROFILE]
+const USER_RIGHT: Tab[] = [{ to: '/weight', label: 'Vazn', Icon: Scale }, PROFILE]
 const ADMIN: Tab[] = [
-  { to: '/admin/odamlar', label: 'Odamlar', Icon: Users },
-  { to: '/admin/statistika', label: 'Statistika', Icon: BarChart3 },
+  { to: '/admin/users', label: 'Odamlar', Icon: Users },
+  { to: '/admin/stats', label: 'Statistika', Icon: BarChart3 },
   { to: '/admin/ai', label: 'AI model', Icon: Sparkles },
   PROFILE,
 ]
@@ -38,7 +38,7 @@ type Props = { isAdmin: boolean; onAdd: () => void }
 
 export function TabBar({ isAdmin, onAdd }: Props) {
   const inAdmin = useMatch('/admin/*') !== null
-  const onProfile = useMatch('/profil/*') !== null
+  const onProfile = useMatch('/profile/*') !== null
   const stored = usePanel()
   const navigate = useNavigate()
   const lastProfileTap = useRef(0)

@@ -12,6 +12,17 @@ import { RedirectIfAuthed } from './RedirectIfAuthed'
 import { RequireAdmin } from './RequireAdmin'
 import { RequireAuth } from './RequireAuth'
 
+const LEGACY_PATHS: Record<string, string> = {
+  '/kirish': '/login',
+  '/bugun': '/today',
+  '/tarix': '/history',
+  '/vazn': '/weight',
+  '/profil': '/profile',
+  '/profil/xavfsizlik': '/profile/security',
+  '/admin/odamlar': '/admin/users',
+  '/admin/statistika': '/admin/stats',
+}
+
 export const router = createBrowserRouter([
   {
     path: '/',
@@ -22,7 +33,7 @@ export const router = createBrowserRouter([
     ),
   },
   {
-    path: '/kirish',
+    path: '/login',
     element: (
       <RedirectIfAuthed>
         <LoginPage />
@@ -35,22 +46,22 @@ export const router = createBrowserRouter([
       {
         element: <AppShell />,
         children: [
-          { path: '/bugun', element: <TodayPage /> },
-          { path: '/tarix', element: <HistoryPage /> },
-          { path: '/vazn', element: <WeightPage /> },
-          { path: '/profil', element: <ProfilePage /> },
-          { path: '/profil/xavfsizlik', element: <SecurityPage /> },
+          { path: '/today', element: <TodayPage /> },
+          { path: '/history', element: <HistoryPage /> },
+          { path: '/weight', element: <WeightPage /> },
+          { path: '/profile', element: <ProfilePage /> },
+          { path: '/profile/security', element: <SecurityPage /> },
           {
             element: <RequireAdmin />,
             children: [
-              { path: '/admin', element: <Navigate to="/admin/odamlar" replace /> },
+              { path: '/admin', element: <Navigate to="/admin/users" replace /> },
               {
-                path: '/admin/odamlar',
+                path: '/admin/users',
                 lazy: () =>
                   import('@/pages/AdminUsers').then((m) => ({ Component: m.AdminUsersPage })),
               },
               {
-                path: '/admin/statistika',
+                path: '/admin/stats',
                 lazy: () =>
                   import('@/pages/AdminStats').then((m) => ({ Component: m.AdminStatsPage })),
               },
@@ -64,5 +75,10 @@ export const router = createBrowserRouter([
       },
     ],
   },
+  // Eski (o'zbekcha) manzillar: saqlab qo'yilgan havolalar ishlashda davom etadi
+  ...Object.entries(LEGACY_PATHS).map(([from, to]) => ({
+    path: from,
+    element: <Navigate to={to} replace />,
+  })),
   { path: '*', element: <Navigate to="/" replace /> },
 ])
