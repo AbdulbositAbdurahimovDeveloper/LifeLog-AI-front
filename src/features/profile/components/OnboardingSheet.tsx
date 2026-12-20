@@ -1,23 +1,28 @@
 // Created by: Abdulbosit
 import { useState } from 'react'
+import { useAuth } from '@/features/auth'
 import { Sheet } from '@/shared/ui'
 import { isProfileComplete } from '../api'
 import { useProfile } from '../hooks'
 import { BodyForm } from './BodyForm'
 
-const KEY = 'onboarding-skipped'
+const key = (id: number) => `onboarding-skipped-${id}`
 
 /** Ma'lumotlar to'liq bo'lmasa, kirgach darrov so'raydi (yopilsa, shu seansda qayta so'ramaydi). */
 export function OnboardingSheet() {
   const { data: profile } = useProfile()
-  const [skipped, setSkipped] = useState(() => sessionStorage.getItem(KEY) === '1')
-  if (!profile) return null
+  const { me } = useAuth()
+  const [dismissed, setDismissed] = useState<number | null>(null)
+  if (!profile || !me) return null
+
+  // Yopilgani har bir foydalanuvchi uchun alohida: boshqa akkauntga o'tilsa, qayta so'raladi
+  const skipped = dismissed === me.id || sessionStorage.getItem(key(me.id)) === '1'
 
   const open = !skipped && !isProfileComplete(profile)
   const onOpenChange = (o: boolean) => {
     if (o) return
-    sessionStorage.setItem(KEY, '1')
-    setSkipped(true)
+    sessionStorage.setItem(key(me.id), '1')
+    setDismissed(me.id)
   }
 
   return (
