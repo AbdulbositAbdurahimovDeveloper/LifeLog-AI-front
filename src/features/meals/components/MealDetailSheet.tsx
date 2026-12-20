@@ -1,4 +1,5 @@
 // Created by: Abdulbosit
+import { Pencil } from 'lucide-react'
 import { useState } from 'react'
 import { MacroRow } from '@/features/day/components/MacroRow'
 import { errorMessage } from '@/shared/api/errors'
@@ -40,10 +41,20 @@ export function MealDetailSheet({ mealId, onClose }: Props) {
       {meal && (
         <>
           {photos && photos.length > 0 && (
-            <div className={s.photos}>
-              {photos.map((p) => (
-                <img key={p.url} src={p.url} alt="Ovqat rasmi" className={s.photo} />
-              ))}
+            <div className={s.hero}>
+              <div className={s.photos}>
+                {photos.map((p) => (
+                  <img key={p.url} src={p.url} alt="Ovqat rasmi" className={s.photo} />
+                ))}
+              </div>
+              <div className={s.overlay}>
+                <p className={`${s.kcal} num`}>{formatKcal(meal.totals.kcal)} kcal</p>
+                {meal.status === 'SAVED' && (
+                  <p className={s.sub}>
+                    <Pencil size={13} aria-hidden /> Nom yoki grammni bosib o'zgartiring
+                  </p>
+                )}
+              </div>
             </div>
           )}
           {meal.status === 'SAVED' && (
