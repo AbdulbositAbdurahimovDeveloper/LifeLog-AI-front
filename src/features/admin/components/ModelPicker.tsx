@@ -7,7 +7,7 @@ import { useModels, useSetCandidate } from '../hooks'
 
 const PROVIDERS: Provider[] = ['OPENAI', 'OPENROUTER', 'ANTHROPIC', 'GEMINI']
 
-export function ModelPicker() {
+export function ModelPicker({ onPicked }: { onPicked?: () => void }) {
   const [provider, setProvider] = useState<Provider>('OPENAI')
   const [query, setQuery] = useState('')
   const [search, setSearch] = useState('') // so'rovga faqat yozish to'xtagach ketadi
@@ -52,7 +52,11 @@ export function ModelPicker() {
       {!data && isFetching && <Skeleton height={120} />}
       <div className="stack-xs">
         {data?.models.map((m) => (
-          <ListRow key={m} title={m} onClick={() => pick.mutate({ provider, model: m })} />
+          <ListRow
+            key={m}
+            title={m}
+            onClick={() => pick.mutate({ provider, model: m }, { onSuccess: onPicked })}
+          />
         ))}
       </div>
       {pick.error && (
