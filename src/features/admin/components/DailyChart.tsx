@@ -30,7 +30,9 @@ export function DailyChart() {
   const values = points.map(METRICS[metric].value)
   const max = Math.max(...values, 0)
   const total = values.reduce((a, b) => a + b, 0)
-  const sel = points.find((p) => p.date === picked) ?? points.at(-1)
+  // Ustun tanlanmagan bo'lsa, butun davr bo'yicha jami ko'rsatiladi
+  const sel = points.find((p) => p.date === picked) ?? null
+  const sum = (f: (p: DailyPoint) => number) => points.reduce((a, p) => a + f(p), 0)
 
   return (
     <Card className="stack-xs">
@@ -57,10 +59,15 @@ export function DailyChart() {
       {data && points.length > 0 && (
         <>
           <p className="t-caption muted num">
-            {sel && (
+            {sel ? (
               <>
                 <b>{formatDayMonthName(sel.date)}</b> · {formatKcal(sel.requests)} so'rov ·{' '}
                 {formatUsd(sel.costUsd)} · {sel.activeUsers} faol · {sel.newUsers} yangi
+              </>
+            ) : (
+              <>
+                <b>{days} kun</b> · {formatKcal(sum((p) => p.requests))} so'rov ·{' '}
+                {formatUsd(sum((p) => p.costUsd ?? 0))} · {sum((p) => p.newUsers)} yangi
               </>
             )}
           </p>
@@ -89,7 +96,7 @@ export function DailyChart() {
                     className={`${s.bar} ${active ? s.active : ''}`}
                     aria-label={`${formatDayMonthName(p.date)}: ${fmt(metric, v)}`}
                     aria-pressed={active}
-                    onClick={() => setPicked(p.date)}
+                    onClick={() => setPicked(active ? null : p.date)}
                   >
                     <span className={s.col} style={{ height: `${height}%` }}>
                       <span className={s.fill} />
