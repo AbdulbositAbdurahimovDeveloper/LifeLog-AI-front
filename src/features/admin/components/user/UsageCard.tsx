@@ -1,11 +1,11 @@
 // Created by: Abdulbosit
 import { formatDateTime } from '@/shared/lib/format'
 import { Card } from '@/shared/ui'
-import type { AdminUserDetail } from '../../api'
+import type { AdminUserDetail, UserUsage } from '../../api'
 import { KV } from './KV'
 
-export function UsageCard({ user }: { user: AdminUserDetail }) {
-  const { usage: u, counts } = user
+export function UsageCard({ user, usage: u }: { user: AdminUserDetail; usage: UserUsage }) {
+  const counts = user.counts
   return (
     <Card className="stack-xs">
       <h2 className="t-tagline">Foydalanish</h2>
@@ -19,8 +19,8 @@ export function UsageCard({ user }: { user: AdminUserDetail }) {
           {u.totalCostUsd !== null ? `$${u.totalCostUsd.toFixed(4)}` : null}
         </KV>
         <KV label="Oxirgi so'rov">{u.lastRequestAt ? formatDateTime(u.lastRequestAt) : null}</KV>
-        <KV label="Ovqat yozuvlari">{counts.meals}</KV>
-        <KV label="Vazn yozuvlari">{counts.weightEntries}</KV>
+        <KV label="Ovqat yozuvlari">{counts?.meals}</KV>
+        <KV label="Vazn yozuvlari">{counts?.weightEntries}</KV>
       </div>
     </Card>
   )

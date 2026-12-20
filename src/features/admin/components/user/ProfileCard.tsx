@@ -4,15 +4,15 @@ import { BodyForm } from '@/features/profile/components/BodyForm'
 import { SectionCard } from '@/features/profile/components/SectionCard'
 import { ACTIVITY_LABEL, GOAL_LABEL, SEX_LABEL } from '@/features/profile/schemas'
 import { formatKcal } from '@/shared/lib/format'
+import type { Profile } from '@/features/profile/api'
 import type { AdminUserDetail } from '../../api'
 import { useUpdateUserProfile } from '../../hooks'
 import { KV } from './KV'
 
 /** Jismoniy ma'lumotlar va norma. */
-export function ProfileCard({ user }: { user: AdminUserDetail }) {
+export function ProfileCard({ user, profile: p }: { user: AdminUserDetail; profile: Profile }) {
   const update = useUpdateUserProfile(user.id)
   const [editing, setEditing] = useState(false)
-  const p = user.profile
 
   return (
     <SectionCard title="Profil" editing={editing} onEdit={() => setEditing(true)}>

@@ -41,10 +41,11 @@ export type AdminUserDetail = AdminUser & {
   blocked: boolean
   blockedAt: string | null
   blockedReason: string | null
-  linked: Linked
-  profile: Profile
-  usage: UserUsage
-  counts: { meals: number; weightEntries: number }
+  // Backend eski versiyasida bu maydonlar kelmasligi mumkin
+  linked?: Linked
+  profile?: Profile | null
+  usage?: UserUsage | null
+  counts?: { meals: number; weightEntries: number } | null
 }
 
 export type UserPatch = Partial<{
