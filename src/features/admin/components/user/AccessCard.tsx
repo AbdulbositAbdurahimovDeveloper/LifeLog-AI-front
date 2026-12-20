@@ -4,6 +4,7 @@ import { errorMessage } from '@/shared/api/errors'
 import { Button, Card, Input } from '@/shared/ui'
 import type { AdminUserDetail } from '../../api'
 import { useBlockUser, useRevokeSessions } from '../../hooks'
+import s from './user.module.css'
 
 /** Kirishni boshqarish: bloklash/ochish va hamma qurilmadan chiqarish. */
 export function AccessCard({ user, isSelf }: { user: AdminUserDetail; isSelf: boolean }) {
@@ -35,7 +36,8 @@ export function AccessCard({ user, isSelf }: { user: AdminUserDetail; isSelf: bo
           />
           <Button
             variant="danger"
-            size="sm"
+            className={s.danger}
+            block
             loading={block.isPending}
             onClick={() => block.mutate({ blocked: true, reason: reason.trim() })}
           >
@@ -50,7 +52,7 @@ export function AccessCard({ user, isSelf }: { user: AdminUserDetail; isSelf: bo
       <div className="stack-xs">
         <Button
           variant="secondary"
-          size="sm"
+          block
           loading={revoke.isPending}
           onClick={() => revoke.mutate(undefined)}
         >
