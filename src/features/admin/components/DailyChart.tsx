@@ -40,7 +40,7 @@ export function DailyChart() {
           label="Davr"
           value={String(days)}
           onChange={(e) => setDays(Number(e.target.value) as (typeof PERIODS)[number])}
-          options={PERIODS.map((d) => ({ value: String(d), label: `Oxirgi ${d} kun` }))}
+          options={PERIODS.map((d) => ({ value: String(d), label: `${d} kun` }))}
         />
         <Select
           label="Ko'rsatkich"
@@ -65,8 +65,10 @@ export function DailyChart() {
             )}
           </p>
           <div className={s.chart} role="group" aria-label={`${METRICS[metric].label}, kunma-kun`}>
-            <span className={`${s.max} t-caption muted num`}>{fmt(metric, max)}</span>
-            <div className={s.bars}>
+            {points.length > 14 && (
+              <span className={`${s.max} t-caption muted num`}>{fmt(metric, max)}</span>
+            )}
+            <div className={`${s.bars} ${points.length <= 14 ? s.showAll : ''}`}>
               {points.map((p, i) => {
                 const v = values[i] ?? 0
                 const active = sel?.date === p.date
@@ -80,7 +82,10 @@ export function DailyChart() {
                     aria-pressed={active}
                     onClick={() => setPicked(p.date)}
                   >
-                    <span className={s.fill} style={{ height: `${height}%` }} />
+                    <span className={s.col} style={{ height: `${height}%` }}>
+                      <span className={s.fill} />
+                      <span className={`${s.val} num`}>{fmt(metric, v)}</span>
+                    </span>
                   </button>
                 )
               })}
