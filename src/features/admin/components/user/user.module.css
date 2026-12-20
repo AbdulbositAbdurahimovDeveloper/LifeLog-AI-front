@@ -38,3 +38,21 @@
   align-items: center;
   justify-content: space-between;
 }
+.block {
+  display: grid;
+  gap: var(--s-xs);
+  padding-bottom: var(--s-sm);
+  border-bottom: 1px solid var(--hairline);
+}
+.inline {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--s-xs);
+}
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+.danger {
+  border: 1px solid var(--danger);
+}
