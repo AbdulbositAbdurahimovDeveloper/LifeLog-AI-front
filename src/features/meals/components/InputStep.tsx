@@ -31,6 +31,7 @@ export function InputStep({ flow, draft }: { flow: MealFlow; draft: InputDraft }
 
   return (
     <div className="stack-sm">
+      {files.length > 0 && <PhotoPicker files={files} onChange={setFiles} max={maxPhotos} />}
       <label className="stack-xs">
         <span className="t-caption muted">
           {files.length > 0 ? 'Izoh (ixtiyoriy)' : 'Nima yedingiz?'}
@@ -41,10 +42,11 @@ export function InputStep({ flow, draft }: { flow: MealFlow; draft: InputDraft }
           maxLength={MAX_TEXT}
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder="Masalan: 2 ta olma va choy"
+          placeholder={
+            files.length > 0 ? 'Masalan: tushlik, 2 ta kotlet' : 'Masalan: 2 ta olma va choy'
+          }
         />
       </label>
-      {files.length > 0 && <PhotoPicker files={files} onChange={setFiles} max={maxPhotos} />}
       {(photoError || flow.error) && (
         <p role="alert" className="t-caption error-text center-text">
           {photoError ?? flow.error}

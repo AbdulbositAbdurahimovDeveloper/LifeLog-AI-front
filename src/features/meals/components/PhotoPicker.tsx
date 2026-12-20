@@ -42,23 +42,6 @@ export function PhotoPicker({ files, onChange, max = MAX_PHOTOS, disabled }: Pro
           e.target.value = ''
         }}
       />
-      <Button
-        variant="secondary"
-        disabled={disabled || busy || (max > 1 && files.length >= max)}
-        onClick={() => input.current?.click()}
-      >
-        <Camera size={20} aria-hidden />{' '}
-        {busy
-          ? 'Rasm tayyorlanmoqda…'
-          : files.length && max === 1
-            ? 'Rasmni almashtirish'
-            : 'Rasm tanlash'}
-      </Button>
-      {error && (
-        <p role="alert" className="t-caption error-text">
-          {error}
-        </p>
-      )}
       {files.length > 0 && (
         <ul className={`${s.list} ${files.length > 1 ? s.multi : ''}`}>
           {files.map((f, i) => (
@@ -81,6 +64,23 @@ export function PhotoPicker({ files, onChange, max = MAX_PHOTOS, disabled }: Pro
       )}
       {files.length > 1 && (
         <p className={`${s.count} t-caption muted`}>{files.length} ta rasm · yonga suring</p>
+      )}
+      <Button
+        variant="secondary"
+        disabled={disabled || busy || (max > 1 && files.length >= max)}
+        onClick={() => input.current?.click()}
+      >
+        <Camera size={20} aria-hidden />{' '}
+        {busy
+          ? 'Rasm tayyorlanmoqda…'
+          : files.length && max === 1
+            ? 'Rasmni almashtirish'
+            : 'Rasm tanlash'}
+      </Button>
+      {error && (
+        <p role="alert" className="t-caption error-text">
+          {error}
+        </p>
       )}
     </div>
   )
