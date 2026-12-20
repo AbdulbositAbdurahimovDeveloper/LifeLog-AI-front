@@ -78,10 +78,20 @@ export type UsageSummary = {
   costUsd: number | null
 }
 
+export type DailyPoint = UsageSummary & {
+  date: string
+  activeUsers: number
+  newUsers: number
+}
+
 export type Stats = {
   today: UsageSummary
   month: UsageSummary
   total: UsageSummary
+  // Yangi backend maydonlari: eski backendda bo'lmasligi mumkin
+  yesterday?: UsageSummary
+  lastMonth?: UsageSummary
+  lastMonthToDate?: UsageSummary
   topUsers: {
     userId: number
     firstName: string | null
@@ -145,6 +155,8 @@ export const adminApi = {
   setPlan: (id: number, planCode: string, expiresAt: string | null) =>
     put<AdminUser>(`/admin/users/${id}/plan`, { planCode, expiresAt }),
   stats: () => api<Stats>('/admin/stats'),
+  daily: (from: string, to: string) =>
+    api<DailyPoint[]>(`/admin/stats/daily?from=${from}&to=${to}`),
   counts: () => api<PeopleCounts>('/admin/people-counts'),
   freePool: () => api<FreePool>('/admin/settings/free-pool'),
   setFreePool: (tokens: number) => put<FreePool>('/admin/settings/free-pool', { tokens }),

@@ -1,0 +1,87 @@
+.filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-xs);
+}
+.chart {
+  position: relative;
+  padding-top: 26px;
+}
+.max {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.bars {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  height: 150px;
+  border-bottom: 1px solid var(--hairline);
+}
+.bar {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.col {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+.fill {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px 3px 0 0;
+  background: var(--accent);
+  opacity: 0.45;
+  transition: opacity var(--t-press);
+}
+.bar:hover .fill,
+.active .fill {
+  opacity: 1;
+}
+/* Qiymat ustun tepasida: 7 kunda hammasida, uzun davrda tanlangan ustunda (telefon),
+   sichqoncha ustiga kelganda esa istalgan ustunda */
+.val {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translate(-50%, -2px);
+  padding: 1px 5px;
+  border-radius: 6px;
+  background: var(--card);
+  font-size: 11px;
+  line-height: 1.3;
+  white-space: nowrap;
+  color: var(--ink);
+  pointer-events: none;
+  visibility: hidden;
+  z-index: 1;
+}
+.showAll .val,
+.active .val {
+  visibility: visible;
+}
+@media (hover: hover) {
+  .bar:hover .val {
+    visibility: visible;
+    z-index: 2;
+  }
+  .bars:not(.showAll) .active:not(:hover) .val {
+    visibility: hidden;
+  }
+}
+.bars {
+  overflow: visible;
+}
+.axis {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-xs);
+}
