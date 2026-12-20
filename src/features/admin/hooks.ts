@@ -1,5 +1,11 @@
 // Created by: Abdulbosit
-import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import {
+  keepPreviousData,
+  useInfiniteQuery,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from '@tanstack/react-query'
 import type { Role } from '@/shared/api/types'
 import type { ProfilePatch } from '@/features/profile/api'
 import { adminApi, type Provider, type UserPatch, type UsersQuery } from './api'
@@ -85,10 +91,13 @@ export function useSetFreePool() {
 export const useAiStatus = () =>
   useQuery({ queryKey: ['admin', 'ai'], queryFn: adminApi.aiStatus, select: (d) => d.settings })
 
-export const useModels = (provider: Provider, query: string, page: number) =>
-  useQuery({
-    queryKey: ['admin', 'ai', 'models', provider, query, page],
-    queryFn: () => adminApi.models(provider, query, page),
+/** Model katalogi sahifa-sahifa: ro'yxat oxiriga kelinganda keyingisi olinadi. */
+export const useModels = (provider: Provider, query: string) =>
+  useInfiniteQuery({
+    queryKey: ['admin', 'ai', 'models', provider, query],
+    initialPageParam: 0,
+    queryFn: ({ pageParam }) => adminApi.models(provider, query, pageParam),
+    getNextPageParam: (last) => (last.page + 1 < last.totalPages ? last.page + 1 : undefined),
     retry: false,
     staleTime: 5 * 60_000, // katalog kam o'zgaradi
     placeholderData: keepPreviousData,
