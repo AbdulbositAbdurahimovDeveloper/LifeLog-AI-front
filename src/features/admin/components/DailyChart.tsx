@@ -33,17 +33,15 @@ export function DailyChart() {
 
   return (
     <Card className="stack-xs">
-      <div className={s.head}>
-        <h2 className="t-tagline">Kunlar bo'yicha</h2>
-        <div className="cluster" role="group" aria-label="Davr">
-          {PERIODS.map((d) => (
-            <Chip key={d} selected={days === d} onClick={() => setDays(d)}>
-              {d} kun
-            </Chip>
-          ))}
-        </div>
+      <h2 className="t-tagline">Kunlar bo'yicha</h2>
+      <div className={s.scroll} role="group" aria-label="Davr">
+        {PERIODS.map((d) => (
+          <Chip key={d} selected={days === d} onClick={() => setDays(d)}>
+            {d} kun
+          </Chip>
+        ))}
       </div>
-      <div className="cluster" role="group" aria-label="Ko'rsatkich">
+      <div className={s.scroll} role="group" aria-label="Ko'rsatkich">
         {(Object.keys(METRICS) as MetricKey[]).map((k) => (
           <Chip key={k} selected={metric === k} onClick={() => setMetric(k)}>
             {METRICS[k].label}
