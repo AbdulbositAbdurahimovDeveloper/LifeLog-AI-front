@@ -15,8 +15,11 @@
   display: grid;
   min-width: 0;
 }
+/* Uzun matn qatorni cho'zmaydi: bir qatorda qirqiladi, shuning uchun hamma kartalar bir xil balandlikda */
 .text > * {
-  overflow-wrap: anywhere;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .trail {
   display: inline-flex;

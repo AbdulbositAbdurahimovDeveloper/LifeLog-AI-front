@@ -12,13 +12,15 @@ export type InputDraft = {
   setText: (v: string) => void
   files: File[]
   setFiles: (v: File[]) => void
+  /** Kamera/galereyadan kelgan rasm o'qilmagan bo'lsa, xabar */
+  initialError?: string
 }
 
 /** `draft` yuqorida saqlanadi: xato bo'lib qadam qayta qurilsa ham yozilgan matn yo'qolmaydi. */
 export function InputStep({ flow, draft }: { flow: MealFlow; draft: InputDraft }) {
-  const { text, setText, files, setFiles } = draft
+  const { text, setText, files, setFiles, initialError } = draft
   const maxPhotos = photosForPlan(useLimits().data?.plan)
-  const [photoError, setPhotoError] = useState<string | null>(null)
+  const [photoError, setPhotoError] = useState<string | null>(initialError ?? null)
   const canSend = text.trim().length > 0 || files.length > 0
 
   const submit = () => {
@@ -30,7 +32,9 @@ export function InputStep({ flow, draft }: { flow: MealFlow; draft: InputDraft }
   return (
     <div className="stack-sm">
       <label className="stack-xs">
-        <span className="t-caption muted">Nima yedingiz?</span>
+        <span className="t-caption muted">
+          {files.length > 0 ? 'Izoh (ixtiyoriy)' : 'Nima yedingiz?'}
+        </span>
         <textarea
           className={s.text}
           rows={3}
@@ -40,7 +44,7 @@ export function InputStep({ flow, draft }: { flow: MealFlow; draft: InputDraft }
           placeholder="Masalan: 2 ta olma va choy"
         />
       </label>
-      <PhotoPicker files={files} onChange={setFiles} max={maxPhotos} />
+      {files.length > 0 && <PhotoPicker files={files} onChange={setFiles} max={maxPhotos} />}
       {(photoError || flow.error) && (
         <p role="alert" className="t-caption error-text center-text">
           {photoError ?? flow.error}

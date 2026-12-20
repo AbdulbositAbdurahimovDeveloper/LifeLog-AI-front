@@ -68,7 +68,7 @@ export function AdminUsersPage() {
                     key={u.id}
                     title={userName(u)}
                     subtitle={userContact(u)}
-                    trailing={ROLE_LABEL[u.role]}
+                    trailing={u.role === 'USER' ? undefined : ROLE_LABEL[u.role]}
                     onClick={() => open(u)}
                   />
                 ))}

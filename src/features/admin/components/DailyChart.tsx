@@ -24,13 +24,15 @@ export function DailyChart() {
   const [days, setDays] = useState<(typeof PERIODS)[number]>(30)
   const [metric, setMetric] = useState<MetricKey>('requests')
   const [picked, setPicked] = useState<string | null>(null)
-  const { data, error } = useDailyStats(days)
+  const { data, error, isPlaceholderData } = useDailyStats(days)
 
   const points = data ?? []
   const values = points.map(METRICS[metric].value)
   const max = Math.max(...values, 0)
   const total = values.reduce((a, b) => a + b, 0)
-  const sel = points.find((p) => p.date === picked) ?? points.at(-1)
+  // Ustun tanlanmagan bo'lsa, butun davr bo'yicha jami ko'rsatiladi
+  const sel = points.find((p) => p.date === picked) ?? null
+  const sum = (f: (p: DailyPoint) => number) => points.reduce((a, p) => a + f(p), 0)
 
   return (
     <Card className="stack-xs">
@@ -57,18 +59,32 @@ export function DailyChart() {
       {data && points.length > 0 && (
         <>
           <p className="t-caption muted num">
-            {sel && (
+            {sel ? (
               <>
                 <b>{formatDayMonthName(sel.date)}</b> · {formatKcal(sel.requests)} so'rov ·{' '}
                 {formatUsd(sel.costUsd)} · {sel.activeUsers} faol · {sel.newUsers} yangi
               </>
+            ) : (
+              <>
+                <b>{days} kun</b> · {formatKcal(sum((p) => p.requests))} so'rov ·{' '}
+                {formatUsd(sum((p) => p.costUsd ?? 0))} · {sum((p) => p.newUsers)} yangi
+              </>
             )}
           </p>
-          <div className={s.chart} role="group" aria-label={`${METRICS[metric].label}, kunma-kun`}>
+          <div
+            className={`${s.chart} ${isPlaceholderData ? s.loading : ''}`}
+            aria-busy={isPlaceholderData}
+            role="group"
+            aria-label={`${METRICS[metric].label}, kunma-kun`}
+          >
+            {isPlaceholderData && <span className={s.spinner} aria-label="Yuklanmoqda" />}
             {points.length > 14 && (
               <span className={`${s.max} t-caption muted num`}>{fmt(metric, max)}</span>
             )}
-            <div className={`${s.bars} ${points.length <= 14 ? s.showAll : ''}`}>
+            <div
+              key={`${days}-${metric}`}
+              className={`${s.bars} ${points.length <= 14 ? s.showAll : ''}`}
+            >
               {points.map((p, i) => {
                 const v = values[i] ?? 0
                 const active = sel?.date === p.date
@@ -80,7 +96,7 @@ export function DailyChart() {
                     className={`${s.bar} ${active ? s.active : ''}`}
                     aria-label={`${formatDayMonthName(p.date)}: ${fmt(metric, v)}`}
                     aria-pressed={active}
-                    onClick={() => setPicked(p.date)}
+                    onClick={() => setPicked(active ? null : p.date)}
                   >
                     <span className={s.col} style={{ height: `${height}%` }}>
                       <span className={s.fill} />

@@ -34,9 +34,9 @@ const ADMIN: Tab[] = [
   PROFILE,
 ]
 
-type Props = { isAdmin: boolean; onAdd: () => void }
+type Props = { isAdmin: boolean; onAdd: () => void; addOpen?: boolean; onDismiss?: () => void }
 
-export function TabBar({ isAdmin, onAdd }: Props) {
+export function TabBar({ isAdmin, onAdd, addOpen, onDismiss }: Props) {
   const inAdmin = useMatch('/admin/*') !== null
   const onProfile = useMatch('/profile/*') !== null
   const stored = usePanel()
@@ -75,13 +75,26 @@ export function TabBar({ isAdmin, onAdd }: Props) {
   )
 
   return (
-    <nav className={s.bar} aria-label={panel === 'admin' ? 'Admin menyusi' : 'Asosiy menyu'}>
+    <nav
+      className={`${s.bar} ${addOpen ? s.locked : ''}`}
+      // Yelpig'ich ochiq: boshqa tugmalar bosilmaydi, ularga tegilsa yelpig'ich yopiladi
+      onClick={(e) => {
+        if (addOpen && !(e.target as Element).closest(`.${s.add}`)) onDismiss?.()
+      }}
+      aria-label={panel === 'admin' ? 'Admin menyusi' : 'Asosiy menyu'}
+    >
       {panel === 'admin' ? (
         ADMIN.map(link)
       ) : (
         <>
           {USER_LEFT.map(link)}
-          <button type="button" className={s.add} onClick={onAdd} aria-label="Ovqat qo'shish">
+          <button
+            type="button"
+            className={`${s.add} ${addOpen ? s.addOpen : ''}`}
+            onClick={onAdd}
+            aria-label={addOpen ? 'Yopish' : "Ovqat qo'shish"}
+            aria-expanded={addOpen}
+          >
             <Plus size={28} strokeWidth={2.5} aria-hidden />
           </button>
           {USER_RIGHT.map(link)}
