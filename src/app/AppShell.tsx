@@ -20,7 +20,12 @@ export function AppShell() {
   const size = admin ? s.wide : mid ? s.mid : ''
   return (
     <>
-      <TabBar isAdmin={me?.role === 'ADMIN'} addOpen={dial} onAdd={() => setDial((o) => !o)} />
+      <TabBar
+        isAdmin={me?.role === 'ADMIN'}
+        addOpen={dial}
+        onDismiss={() => setDial(false)}
+        onAdd={() => setDial((o) => !o)}
+      />
       <ThemeToggle className={s.theme} />
       <main className={`${s.main} ${size}`}>
         <Outlet />

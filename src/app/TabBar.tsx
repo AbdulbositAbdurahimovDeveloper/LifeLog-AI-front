@@ -34,9 +34,9 @@ const ADMIN: Tab[] = [
   PROFILE,
 ]
 
-type Props = { isAdmin: boolean; onAdd: () => void; addOpen?: boolean }
+type Props = { isAdmin: boolean; onAdd: () => void; addOpen?: boolean; onDismiss?: () => void }
 
-export function TabBar({ isAdmin, onAdd, addOpen }: Props) {
+export function TabBar({ isAdmin, onAdd, addOpen, onDismiss }: Props) {
   const inAdmin = useMatch('/admin/*') !== null
   const onProfile = useMatch('/profile/*') !== null
   const stored = usePanel()
@@ -75,7 +75,14 @@ export function TabBar({ isAdmin, onAdd, addOpen }: Props) {
   )
 
   return (
-    <nav className={s.bar} aria-label={panel === 'admin' ? 'Admin menyusi' : 'Asosiy menyu'}>
+    <nav
+      className={`${s.bar} ${addOpen ? s.locked : ''}`}
+      // Yelpig'ich ochiq: boshqa tugmalar bosilmaydi, ularga tegilsa yelpig'ich yopiladi
+      onClick={(e) => {
+        if (addOpen && !(e.target as Element).closest(`.${s.add}`)) onDismiss?.()
+      }}
+      aria-label={panel === 'admin' ? 'Admin menyusi' : 'Asosiy menyu'}
+    >
       {panel === 'admin' ? (
         ADMIN.map(link)
       ) : (

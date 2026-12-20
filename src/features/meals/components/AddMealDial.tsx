@@ -1,9 +1,11 @@
 // Created by: Abdulbosit
 import { Camera, Image, Wand2 } from 'lucide-react'
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { prepareImage } from '@/shared/lib/image'
 import type { MealStart } from './AddMealSheet'
 import s from './AddMealDial.module.css'
+
+const AUTO_CLOSE_MS = 5000
 
 type Props = {
   open: boolean
@@ -20,6 +22,13 @@ type Props = {
 export function AddMealDial({ open, onClose, onStart, maxPhotos }: Props) {
   const camera = useRef<HTMLInputElement>(null)
   const gallery = useRef<HTMLInputElement>(null)
+
+  // Hech narsa tanlanmasa, tugmalar o'zi yopiladi
+  useEffect(() => {
+    if (!open) return
+    const t = setTimeout(onClose, AUTO_CLOSE_MS)
+    return () => clearTimeout(t)
+  }, [open, onClose])
 
   const picked = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const raw = Array.from(e.target.files ?? []).slice(0, maxPhotos)

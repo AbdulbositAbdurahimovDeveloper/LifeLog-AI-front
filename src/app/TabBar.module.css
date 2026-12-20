@@ -96,3 +96,9 @@
 .addOpen:active {
   transform: rotate(45deg) scale(0.94);
 }
+
+/* Yelpig'ich ochiq: faqat "+" (×) bosiladi */
+.locked .tab {
+  pointer-events: none;
+  opacity: 0.5;
+}
