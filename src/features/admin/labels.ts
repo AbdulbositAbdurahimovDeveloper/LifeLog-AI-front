@@ -14,9 +14,11 @@ export function userName(u: AdminUser): string {
 
 export function userContact(u: AdminUser): string {
   const telegram = u.linked?.telegram ?? Boolean(u.telegramId)
+  // Sarlavhada email turgan bo'lsa (ismi yo'q), uni takrorlamaymiz
+  const email = userName(u) === u.email ? null : u.email
   return (
-    [u.email, telegram ? 'Telegram' : null, u.linked?.google ? 'Google' : null]
+    [email, telegram ? 'Telegram' : null, u.linked?.google ? 'Google' : null]
       .filter(Boolean)
-      .join(' · ') || '—'
+      .join(' · ') || (u.email ? 'Email orqali' : '—')
   )
 }
