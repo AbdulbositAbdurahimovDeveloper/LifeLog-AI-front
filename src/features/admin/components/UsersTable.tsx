@@ -15,6 +15,7 @@ export function UsersTable({ users, onOpen }: Props) {
           <th>Aloqa</th>
           <th>Rol</th>
           <th>Tarif</th>
+          <th>Bugun</th>
           <th>AI limiti</th>
         </tr>
       </thead>
@@ -28,8 +29,9 @@ export function UsersTable({ users, onOpen }: Props) {
           >
             <td>{userName(u)}</td>
             <td className="muted">{userContact(u)}</td>
-            <td>{ROLE_LABEL[u.role]}</td>
+            <td className={u.blocked ? 'error-text' : undefined}>{ROLE_LABEL[u.role]}</td>
             <td>{u.plan}</td>
+            <td className="num">{u.usedToday ?? '—'}</td>
             <td className="num">{u.dailyAiLimit ?? '—'}</td>
           </tr>
         ))}

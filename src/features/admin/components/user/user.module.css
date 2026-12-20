@@ -1,0 +1,40 @@
+/* Created by: Abdulbosit */
+.kv {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-md);
+  padding: 6px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.kv:last-child {
+  border-bottom: 0;
+}
+.value {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.banner {
+  padding: var(--s-sm) var(--s-md);
+  border: 1px solid var(--danger);
+  border-radius: var(--r-md);
+  color: var(--danger);
+}
+.audit {
+  display: grid;
+  gap: 2px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.audit:last-child {
+  border-bottom: 0;
+}
+.auditHead {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-sm);
+}
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}

@@ -13,5 +13,10 @@ export function userName(u: AdminUser): string {
 }
 
 export function userContact(u: AdminUser): string {
-  return [u.email, u.telegramId ? 'Telegram' : null].filter(Boolean).join(' · ') || '—'
+  const telegram = u.linked?.telegram ?? Boolean(u.telegramId)
+  return (
+    [u.email, telegram ? 'Telegram' : null, u.linked?.google ? 'Google' : null]
+      .filter(Boolean)
+      .join(' · ') || '—'
+  )
 }

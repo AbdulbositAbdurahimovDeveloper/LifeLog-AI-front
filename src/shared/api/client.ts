@@ -50,6 +50,8 @@ async function send<T>(path: string, opts: Options): Promise<T> {
     throw new ApiError(0, 'NETWORK', 'Tarmoq xatosi')
   }
 
+  if (res.status === 204) return undefined as T
+
   const env = (await res.json().catch(() => null)) as ApiEnvelope<T> | null
   if (res.ok && env?.success) return env.data
   const retry = Number(res.headers.get('Retry-After'))
