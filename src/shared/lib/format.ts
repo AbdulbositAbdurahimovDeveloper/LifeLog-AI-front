@@ -46,6 +46,12 @@ export function formatDateTime(iso: string): string {
   return `${d.getDate()} ${MONTHS[d.getMonth()]} ${hh}:${mm}`
 }
 
+/** Kiritilayotgan butun son: faqat raqam qoladi va minglarga bo'linadi ("1234567" → "1 234 567"). */
+export function groupDigits(raw: string): string {
+  const digits = raw.replace(/\D/g, '').replace(/^0+(?=\d)/, '')
+  return digits.replace(/\B(?=(\d{3})+(?!\d))/g, ' ')
+}
+
 /** "2026-12-17" → "17.12" */
 export const formatDayMonth = (iso: string): string => `${iso.slice(8, 10)}.${iso.slice(5, 7)}`
 
