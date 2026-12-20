@@ -1,7 +1,8 @@
 // Created by: Abdulbosit
 import { useState } from 'react'
 import { formatDayMonth, formatDayMonthName, formatKcal, formatUsd } from '@/shared/lib/format'
-import { Card, Chip, Skeleton } from '@/shared/ui'
+import { Card, Skeleton } from '@/shared/ui'
+import { Select } from '@/shared/ui/Select'
 import type { DailyPoint } from '../api'
 import { useDailyStats } from '../hooks'
 import s from './DailyChart.module.css'
@@ -34,19 +35,22 @@ export function DailyChart() {
   return (
     <Card className="stack-xs">
       <h2 className="t-tagline">Kunlar bo'yicha</h2>
-      <div className={s.scroll} role="group" aria-label="Davr">
-        {PERIODS.map((d) => (
-          <Chip key={d} selected={days === d} onClick={() => setDays(d)}>
-            {d} kun
-          </Chip>
-        ))}
-      </div>
-      <div className={s.scroll} role="group" aria-label="Ko'rsatkich">
-        {(Object.keys(METRICS) as MetricKey[]).map((k) => (
-          <Chip key={k} selected={metric === k} onClick={() => setMetric(k)}>
-            {METRICS[k].label}
-          </Chip>
-        ))}
+      <div className={s.filters}>
+        <Select
+          label="Davr"
+          value={String(days)}
+          onChange={(e) => setDays(Number(e.target.value) as (typeof PERIODS)[number])}
+          options={PERIODS.map((d) => ({ value: String(d), label: `Oxirgi ${d} kun` }))}
+        />
+        <Select
+          label="Ko'rsatkich"
+          value={metric}
+          onChange={(e) => setMetric(e.target.value as MetricKey)}
+          options={(Object.keys(METRICS) as MetricKey[]).map((k) => ({
+            value: k,
+            label: METRICS[k].label,
+          }))}
+        />
       </div>
       {error && <p className="t-caption error-text">Kunlik ma'lumot hali mavjud emas.</p>}
       {!data && !error && <Skeleton height={160} />}
