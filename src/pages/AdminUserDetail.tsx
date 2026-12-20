@@ -26,7 +26,7 @@ export function AdminUserDetailPage() {
     <>
       <PageHeader title={user ? userName(user) : 'Foydalanuvchi'} />
       <Link to="/admin/users" className="link-text">
-        <ChevronLeft size={18} aria-hidden /> Odamlarga qaytish
+        <ChevronLeft size={18} aria-hidden /> Foydalanuvchilarga qaytish
       </Link>
       <div className="stack-sm">
         {!Number.isInteger(id) && <EmptyState title="Noto'g'ri manzil." />}

@@ -1,14 +1,23 @@
 // Created by: Abdulbosit
-import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import {
+  keepPreviousData,
+  useInfiniteQuery,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from '@tanstack/react-query'
 import type { Role } from '@/shared/api/types'
 import type { ProfilePatch } from '@/features/profile/api'
 import { adminApi, type Provider, type UserPatch, type UsersQuery } from './api'
 
-export const useAdminUsers = (q: UsersQuery) =>
-  useQuery({
+/** Ro'yxat sahifa-sahifa yuklanadi: pastga surilganda keyingisi olinadi. */
+export const useAdminUsers = (q: Omit<UsersQuery, 'page'>) =>
+  useInfiniteQuery({
     queryKey: ['admin', 'users', q],
-    queryFn: () => adminApi.users(q),
-    placeholderData: (p) => p,
+    initialPageParam: 0,
+    queryFn: ({ pageParam }) => adminApi.users({ ...q, page: pageParam }),
+    getNextPageParam: (last) => (last.page + 1 < last.totalPages ? last.page + 1 : undefined),
+    placeholderData: keepPreviousData,
   })
 
 export const useAdminUser = (id: number) =>

@@ -1,7 +1,6 @@
 /* Created by: Abdulbosit */
 .row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--s-xs) var(--s-md);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-xs);
 }

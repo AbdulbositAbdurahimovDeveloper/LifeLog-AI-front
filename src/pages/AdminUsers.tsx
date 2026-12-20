@@ -1,5 +1,5 @@
 // Created by: Abdulbosit
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAdminUsers, type AdminUser } from '@/features/admin'
 import { UsersToolbar } from '@/features/admin/components/UsersToolbar'
@@ -7,50 +7,63 @@ import { SORTS, type RoleFilter, type SortKey } from '@/features/admin/usersFilt
 import { UsersTable } from '@/features/admin/components/UsersTable'
 import { ROLE_LABEL, userContact, userName } from '@/features/admin/labels'
 import { errorMessage } from '@/shared/api/errors'
-import { Button, EmptyState, ListRow, PageHeader, Skeleton } from '@/shared/ui'
+import { EmptyState, ListRow, PageHeader, Skeleton } from '@/shared/ui'
 import s from './AdminUsers.module.css'
+
+const PAGE_SIZE = 10
 
 export function AdminUsersPage() {
   const navigate = useNavigate()
-  const [page, setPage] = useState(0)
   const [query, setQuery] = useState('')
   const [role, setRole] = useState<RoleFilter>('')
   const [sort, setSort] = useState<SortKey>('createdAt,desc')
-  const { data, error } = useAdminUsers({
-    page,
-    size: 20,
+  const { data, error, hasNextPage, isFetchingNextPage, fetchNextPage } = useAdminUsers({
+    size: PAGE_SIZE,
     query,
     role: role || undefined,
     sort: sort in SORTS ? sort : undefined,
   })
 
+  const users = data?.pages.flatMap((p) => p.content) ?? []
+  const total = data?.pages[0]?.totalElements ?? 0
+
+  // Ro'yxat oxiri ko'rinishga kelganda keyingi sahifa olinadi
+  const sentinel = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = sentinel.current
+    if (!el || !hasNextPage) return
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e?.isIntersecting && !isFetchingNextPage) void fetchNextPage()
+      },
+      { rootMargin: '300px' },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [hasNextPage, isFetchingNextPage, fetchNextPage, users.length])
+
   const open = (u: AdminUser) => navigate(`/admin/users/${u.id}`)
-  const filter =
-    <V,>(set: (v: V) => void) =>
-    (v: V) => {
-      set(v)
-      setPage(0)
-    }
 
   return (
     <>
-      <PageHeader title="Odamlar" />
+      <PageHeader title="Foydalanuvchilar" />
       <div className="stack-sm">
         <UsersToolbar
-          onQuery={filter(setQuery)}
+          onQuery={setQuery}
           role={role}
-          onRole={filter(setRole)}
+          onRole={setRole}
           sort={sort}
-          onSort={filter(setSort)}
+          onSort={setSort}
         />
         {error && <EmptyState title={errorMessage(error)} />}
         {!data && !error && <Skeleton height={240} />}
-        {data && data.content.length === 0 && <EmptyState title="Hech kim topilmadi." />}
-        {data && data.content.length > 0 && (
+        {data && users.length === 0 && <EmptyState title="Hech kim topilmadi." />}
+        {users.length > 0 && (
           <>
+            <p className="t-caption muted num">Jami: {total} ta</p>
             <div className={s.list}>
               <div className="stack-xs">
-                {data.content.map((u) => (
+                {users.map((u) => (
                   <ListRow
                     key={u.id}
                     title={userName(u)}
@@ -61,27 +74,12 @@ export function AdminUsersPage() {
                 ))}
               </div>
             </div>
-            <UsersTable users={data.content} onOpen={open} />
-            <div className={s.pager}>
-              <Button
-                variant="secondary"
-                size="sm"
-                disabled={page === 0}
-                onClick={() => setPage(page - 1)}
-              >
-                Oldingi
-              </Button>
-              <span className="t-caption muted num">
-                {page + 1} / {Math.max(data.totalPages, 1)} · {data.totalElements} ta
-              </span>
-              <Button
-                variant="secondary"
-                size="sm"
-                disabled={page + 1 >= data.totalPages}
-                onClick={() => setPage(page + 1)}
-              >
-                Keyingi
-              </Button>
+            <UsersTable users={users} onOpen={open} />
+            <div ref={sentinel} className={s.more} aria-live="polite">
+              {isFetchingNextPage && <span className="t-caption muted">Yuklanmoqda…</span>}
+              {!hasNextPage && users.length > PAGE_SIZE && (
+                <span className="t-caption muted">Hammasi ko'rsatildi</span>
+              )}
             </div>
           </>
         )}

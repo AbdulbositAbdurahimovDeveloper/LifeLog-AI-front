@@ -28,7 +28,7 @@ const USER_LEFT: Tab[] = [
 ]
 const USER_RIGHT: Tab[] = [{ to: '/weight', label: 'Vazn', Icon: Scale }, PROFILE]
 const ADMIN: Tab[] = [
-  { to: '/admin/users', label: 'Odamlar', Icon: Users },
+  { to: '/admin/users', label: 'Foydalanuvchilar', Icon: Users },
   { to: '/admin/stats', label: 'Statistika', Icon: BarChart3 },
   { to: '/admin/ai', label: 'AI model', Icon: Sparkles },
   PROFILE,

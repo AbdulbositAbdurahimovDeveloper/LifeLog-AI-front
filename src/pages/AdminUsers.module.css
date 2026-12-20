@@ -1,8 +1,8 @@
 /* Created by: Abdulbosit */
-.pager {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.more {
+  min-height: 32px;
+  display: grid;
+  place-items: center;
 }
 @media (min-width: 900px) {
   .list {
