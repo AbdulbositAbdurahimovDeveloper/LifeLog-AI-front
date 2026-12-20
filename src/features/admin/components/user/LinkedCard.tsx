@@ -1,12 +1,11 @@
 // Created by: Abdulbosit
 import { Card } from '@/shared/ui'
-import type { AdminUserDetail } from '../../api'
+import type { Linked } from '../../api'
 import { KV } from './KV'
 
 const mark = (on: boolean) => (on ? 'Ulangan ✓' : '—')
 
-export function LinkedCard({ user }: { user: AdminUserDetail }) {
-  const l = user.linked
+export function LinkedCard({ linked: l }: { linked: Linked }) {
   return (
     <Card className="stack-xs">
       <h2 className="t-tagline">Kirish usullari</h2>

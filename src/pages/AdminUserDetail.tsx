@@ -36,9 +36,9 @@ export function AdminUserDetailPage() {
           <>
             <SummaryCard user={user} />
             <BasicCard key={`b${user.id}`} user={user} />
-            <ProfileCard user={user} />
-            <UsageCard user={user} />
-            <LinkedCard user={user} />
+            {user.profile && <ProfileCard user={user} profile={user.profile} />}
+            {user.usage && <UsageCard user={user} usage={user.usage} />}
+            {user.linked && <LinkedCard linked={user.linked} />}
             <ManageCard key={`m${user.id}`} user={user} isSelf={isSelf} />
             <AccessCard user={user} isSelf={isSelf} />
             <AuditCard id={user.id} />
