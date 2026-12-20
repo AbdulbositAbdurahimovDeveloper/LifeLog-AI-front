@@ -17,7 +17,17 @@ export function ReviewStep({ meal, flow, photo }: { meal: Meal; flow: MealFlow; 
 
   return (
     <div className="stack-sm">
-      {photo && <img src={previewUrl(photo)} alt="" className={s.photo} />}
+      {photo && (
+        <div className={s.hero}>
+          <img src={previewUrl(photo)} alt="" className={s.photo} />
+          <div className={s.overlay}>
+            <p className={`${s.kcal} num`}>{formatKcal(meal.totals.kcal)} kcal</p>
+            <p className={s.sub}>
+              <Pencil size={13} aria-hidden /> Nom yoki grammni bosib o'zgartiring
+            </p>
+          </div>
+        </div>
+      )}
       {flow.total > 1 && (
         <p className="t-caption muted center-text">
           {flow.position} / {flow.total} ovqat
@@ -35,9 +45,11 @@ export function ReviewStep({ meal, flow, photo }: { meal: Meal; flow: MealFlow; 
           </Chip>
         ))}
       </div>
-      <p className={`${s.hint} t-caption muted`}>
-        <Pencil size={14} aria-hidden /> Nom yoki grammni bosib o'zgartirishingiz mumkin
-      </p>
+      {!photo && (
+        <p className={`${s.hint} t-caption muted`}>
+          <Pencil size={14} aria-hidden /> Nom yoki grammni bosib o'zgartirishingiz mumkin
+        </p>
+      )}
       <div className="stack-xs">
         {meal.items.map((it) => (
           <ItemRow
