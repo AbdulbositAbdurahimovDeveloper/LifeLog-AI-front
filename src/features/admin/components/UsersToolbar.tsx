@@ -1,7 +1,8 @@
 // Created by: Abdulbosit
 import { useEffect, useState } from 'react'
 import type { Role } from '@/shared/api/types'
-import { Chip, Input } from '@/shared/ui'
+import { Input } from '@/shared/ui'
+import { Select } from '@/shared/ui/Select'
 import { ROLE_LABEL } from '../labels'
 import { SORTS, type RoleFilter, type SortKey } from '../usersFilters'
 import s from './UsersToolbar.module.css'
@@ -22,10 +23,14 @@ export function UsersToolbar({ onQuery, role, onRole, sort, onSort }: Props) {
     return () => clearTimeout(t)
   }, [text, onQuery])
 
-  const roles: [RoleFilter, string][] = [
-    ['', 'Hammasi'],
-    ...(Object.keys(ROLE_LABEL) as Role[]).map((r): [RoleFilter, string] => [r, ROLE_LABEL[r]]),
+  const roleOptions = [
+    { value: '', label: 'Hammasi' },
+    ...(Object.keys(ROLE_LABEL) as Role[]).map((r) => ({ value: r, label: ROLE_LABEL[r] })),
   ]
+  const sortOptions = (Object.keys(SORTS) as SortKey[]).map((k) => ({
+    value: k,
+    label: SORTS[k],
+  }))
 
   return (
     <div className="stack-xs">
@@ -36,20 +41,18 @@ export function UsersToolbar({ onQuery, role, onRole, sort, onSort }: Props) {
         onChange={(e) => setText(e.target.value)}
       />
       <div className={s.row}>
-        <div className="cluster" role="group" aria-label="Rol bo'yicha">
-          {roles.map(([value, label]) => (
-            <Chip key={value || 'all'} selected={role === value} onClick={() => onRole(value)}>
-              {label}
-            </Chip>
-          ))}
-        </div>
-        <div className="cluster" role="group" aria-label="Saralash">
-          {(Object.keys(SORTS) as SortKey[]).map((k) => (
-            <Chip key={k} selected={sort === k} onClick={() => onSort(k)}>
-              {SORTS[k]}
-            </Chip>
-          ))}
-        </div>
+        <Select
+          label="Rol"
+          value={role}
+          onChange={(e) => onRole(e.target.value as RoleFilter)}
+          options={roleOptions}
+        />
+        <Select
+          label="Saralash"
+          value={sort}
+          onChange={(e) => onSort(e.target.value as SortKey)}
+          options={sortOptions}
+        />
       </div>
     </div>
   )

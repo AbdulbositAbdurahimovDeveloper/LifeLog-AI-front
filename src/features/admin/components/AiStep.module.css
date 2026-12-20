@@ -1,0 +1,40 @@
+/* Created by: Abdulbosit */
+.step {
+  display: grid;
+  gap: var(--s-sm);
+}
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-sm);
+}
+.text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--tile);
+  border: 1px solid var(--glass-border);
+  font-size: 14px;
+  font-weight: 600;
+}
+.current .badge {
+  background: var(--accent);
+  border-color: transparent;
+  color: var(--on-accent);
+}
+.done .badge {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  border-color: transparent;
+  color: var(--accent);
+}
+.locked {
+  opacity: 0.55;
+}

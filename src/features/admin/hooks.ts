@@ -1,14 +1,23 @@
 // Created by: Abdulbosit
-import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import {
+  keepPreviousData,
+  useInfiniteQuery,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from '@tanstack/react-query'
 import type { Role } from '@/shared/api/types'
 import type { ProfilePatch } from '@/features/profile/api'
 import { adminApi, type Provider, type UserPatch, type UsersQuery } from './api'
 
-export const useAdminUsers = (q: UsersQuery) =>
-  useQuery({
+/** Ro'yxat sahifa-sahifa yuklanadi: pastga surilganda keyingisi olinadi. */
+export const useAdminUsers = (q: Omit<UsersQuery, 'page'>) =>
+  useInfiniteQuery({
     queryKey: ['admin', 'users', q],
-    queryFn: () => adminApi.users(q),
-    placeholderData: (p) => p,
+    initialPageParam: 0,
+    queryFn: ({ pageParam }) => adminApi.users({ ...q, page: pageParam }),
+    getNextPageParam: (last) => (last.page + 1 < last.totalPages ? last.page + 1 : undefined),
+    placeholderData: keepPreviousData,
   })
 
 export const useAdminUser = (id: number) =>
@@ -69,6 +78,22 @@ export const useSetPlan = () =>
   )
 
 export const useStats = () => useQuery({ queryKey: ['admin', 'stats'], queryFn: adminApi.stats })
+const isoDay = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+
+/** Oxirgi `days` kun (bugun bilan), kunma-kun. */
+export function useDailyStats(days: number) {
+  const to = new Date()
+  const from = new Date()
+  from.setDate(to.getDate() - (days - 1))
+  const [f, t] = [isoDay(from), isoDay(to)]
+  return useQuery({
+    queryKey: ['admin', 'daily', f, t],
+    queryFn: () => adminApi.daily(f, t),
+    placeholderData: keepPreviousData,
+  })
+}
+
 export const usePeopleCounts = () =>
   useQuery({ queryKey: ['admin', 'counts'], queryFn: adminApi.counts })
 export const useFreePool = () =>
@@ -85,10 +110,13 @@ export function useSetFreePool() {
 export const useAiStatus = () =>
   useQuery({ queryKey: ['admin', 'ai'], queryFn: adminApi.aiStatus, select: (d) => d.settings })
 
-export const useModels = (provider: Provider, query: string, page: number) =>
-  useQuery({
-    queryKey: ['admin', 'ai', 'models', provider, query, page],
-    queryFn: () => adminApi.models(provider, query, page),
+/** Model katalogi sahifa-sahifa: ro'yxat oxiriga kelinganda keyingisi olinadi. */
+export const useModels = (provider: Provider, query: string) =>
+  useInfiniteQuery({
+    queryKey: ['admin', 'ai', 'models', provider, query],
+    initialPageParam: 0,
+    queryFn: ({ pageParam }) => adminApi.models(provider, query, pageParam),
+    getNextPageParam: (last) => (last.page + 1 < last.totalPages ? last.page + 1 : undefined),
     retry: false,
     staleTime: 5 * 60_000, // katalog kam o'zgaradi
     placeholderData: keepPreviousData,

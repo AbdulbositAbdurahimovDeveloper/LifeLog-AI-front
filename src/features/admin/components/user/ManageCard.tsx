@@ -2,10 +2,11 @@
 import { useState } from 'react'
 import { errorMessage } from '@/shared/api/errors'
 import type { Role } from '@/shared/api/types'
-import { Button, Card, Chip, Input } from '@/shared/ui'
+import { Button, Card, Chip, Input, Select } from '@/shared/ui'
 import type { AdminUserDetail } from '../../api'
-import { useSetLimit, useSetPlan, useSetRole } from '../../hooks'
+import { useSetLimit, useSetRole } from '../../hooks'
 import { ROLE_LABEL } from '../../labels'
+import s from './user.module.css'
 
 const ASSIGNABLE: Role[] = ['USER', 'ADMIN']
 
@@ -13,23 +14,24 @@ const ASSIGNABLE: Role[] = ['USER', 'ADMIN']
 export function ManageCard({ user, isSelf }: { user: AdminUserDetail; isSelf: boolean }) {
   const setRole = useSetRole()
   const setLimit = useSetLimit()
-  const setPlan = useSetPlan()
   const [limit, setLimitText] = useState(user.dailyAiLimit?.toString() ?? '')
-  const [plan, setPlanText] = useState(user.plan)
-  const failure = setRole.error ?? setLimit.error ?? setPlan.error
+  const failure = setRole.error ?? setLimit.error
   const id = user.id
 
   const limitValue = limit.trim() === '' ? null : Number(limit)
   const limitValid =
     limitValue === null ||
     (Number.isInteger(limitValue) && limitValue >= 0 && limitValue <= 10_000_000)
+  const limitChanged = limitValue !== user.dailyAiLimit
 
   return (
     <Card className="stack-sm">
       <h2 className="t-tagline">Rol, limit va tarif</h2>
-      {!isSelf && !user.blocked && (
-        <div className="stack-xs">
-          <p className="t-caption muted">Rol</p>
+      <div className={s.block}>
+        <p className="t-caption muted">Rol</p>
+        {isSelf || user.blocked ? (
+          <p>{ROLE_LABEL[user.role]}</p>
+        ) : (
           <div className="cluster">
             {ASSIGNABLE.map((r) => (
               <Chip
@@ -42,45 +44,43 @@ export function ManageCard({ user, isSelf }: { user: AdminUserDetail; isSelf: bo
               </Chip>
             ))}
           </div>
+        )}
+        {isSelf && (
+          <p className="t-caption muted">O'zingizning rolingizni o'zgartirib bo'lmaydi.</p>
+        )}
+        {user.blocked && (
+          <p className="t-caption muted">Rolni o'zgartirish uchun avval blokdan chiqaring.</p>
+        )}
+      </div>
+      <div className={s.block}>
+        <div className={s.inline}>
+          <Input
+            className={s.grow}
+            label="Kunlik AI limiti (token)"
+            inputMode="numeric"
+            placeholder="Tarifdagi"
+            value={limit}
+            onChange={(e) => setLimitText(e.target.value.replace(/\D/g, '').slice(0, 8))}
+            error={limitValid ? undefined : '0 dan 10 000 000 gacha butun son'}
+          />
+          <Button
+            variant="secondary"
+            disabled={!limitValid || !limitChanged}
+            loading={setLimit.isPending}
+            onClick={() => setLimit.mutate({ id, value: limitValue })}
+          >
+            Saqlash
+          </Button>
         </div>
-      )}
-      {user.blocked && (
-        <p className="t-caption muted">Rolni o'zgartirish uchun avval blokdan chiqaring.</p>
-      )}
-      <div className="stack-xs">
-        <Input
-          label="Kunlik AI limiti (bo'sh — tarifdagi)"
-          inputMode="numeric"
-          value={limit}
-          onChange={(e) => setLimitText(e.target.value)}
-          error={limitValid ? undefined : '0 dan 10 000 000 gacha butun son'}
-        />
-        <Button
-          variant="secondary"
-          size="sm"
-          disabled={!limitValid}
-          loading={setLimit.isPending}
-          onClick={() => setLimit.mutate({ id, value: limitValue })}
-        >
-          Limitni saqlash
-        </Button>
+        <p className="t-caption muted">Bo'sh qoldirsangiz, tarifdagi limit ishlaydi.</p>
       </div>
-      <div className="stack-xs">
-        <Input
-          label="Tarif kodi"
-          value={plan}
-          onChange={(e) => setPlanText(e.target.value.toUpperCase())}
-        />
-        <Button
-          variant="secondary"
-          size="sm"
-          disabled={!plan.trim()}
-          loading={setPlan.isPending}
-          onClick={() => setPlan.mutate({ id, value: { planCode: plan.trim(), expiresAt: null } })}
-        >
-          Tarifni biriktirish
-        </Button>
-      </div>
+      <Select
+        label="Tarif"
+        value={user.plan}
+        disabled
+        options={[{ value: user.plan, label: user.plan }]}
+        hint="Hozircha faqat FREE tarif bor. Boshqa tariflar keyin qo'shiladi."
+      />
       {failure && (
         <p role="alert" className="t-caption error-text">
           {errorMessage(failure)}
