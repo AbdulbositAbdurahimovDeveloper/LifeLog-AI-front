@@ -84,5 +84,8 @@ export function GoogleButton({ onCredential, text = 'continue_with', variant = '
     }
   }, [text, variant])
 
-  return CLIENT_ID ? <div ref={box} className="center-row" /> : null
+  // color-scheme: light — aks holda qorong'i rejimda Google iframe'i oq kvadrat fon bilan chiqadi
+  return CLIENT_ID ? (
+    <div ref={box} className="center-row" style={{ colorScheme: 'light' }} />
+  ) : null
 }
