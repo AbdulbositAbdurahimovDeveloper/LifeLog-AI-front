@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { Outlet, ScrollRestoration, useMatch } from 'react-router-dom'
 import { useAuth } from '@/features/auth'
 import { AddMealSheet } from '@/features/meals'
+import { OnboardingSheet } from '@/features/profile/components/OnboardingSheet'
 import { ThemeToggle } from '@/shared/ui'
 import { TabBar } from './TabBar'
 import s from './AppShell.module.css'
@@ -22,6 +23,7 @@ export function AppShell() {
         <Outlet />
       </main>
       <ScrollRestoration />
+      <OnboardingSheet />
       {adding && <AddMealSheet onClose={() => setAdding(false)} />}
     </>
   )
