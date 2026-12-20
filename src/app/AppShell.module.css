@@ -2,11 +2,11 @@
 .main {
   max-width: var(--app-max);
   margin-inline: auto;
-  padding: 0 var(--gutter) calc(96px + env(safe-area-inset-bottom));
+  padding: var(--safe-top) var(--gutter) calc(96px + env(safe-area-inset-bottom));
 }
 @media (min-width: 900px) {
   .main {
-    padding-top: 80px;
+    padding-top: calc(80px + var(--safe-top));
     padding-bottom: var(--s-xxl);
   }
 }
@@ -23,12 +23,12 @@
 .theme {
   position: fixed;
   z-index: 11;
-  top: var(--s-xs);
+  top: calc(var(--s-xs) + var(--safe-top));
   right: var(--s-xs);
 }
 @media (min-width: 900px) {
   .theme {
-    top: var(--s-sm);
+    top: calc(var(--s-sm) + var(--safe-top));
     right: var(--s-md);
   }
 }
