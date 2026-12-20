@@ -34,9 +34,9 @@ const ADMIN: Tab[] = [
   PROFILE,
 ]
 
-type Props = { isAdmin: boolean; onAdd: () => void }
+type Props = { isAdmin: boolean; onAdd: () => void; addOpen?: boolean }
 
-export function TabBar({ isAdmin, onAdd }: Props) {
+export function TabBar({ isAdmin, onAdd, addOpen }: Props) {
   const inAdmin = useMatch('/admin/*') !== null
   const onProfile = useMatch('/profile/*') !== null
   const stored = usePanel()
@@ -81,7 +81,13 @@ export function TabBar({ isAdmin, onAdd }: Props) {
       ) : (
         <>
           {USER_LEFT.map(link)}
-          <button type="button" className={s.add} onClick={onAdd} aria-label="Ovqat qo'shish">
+          <button
+            type="button"
+            className={`${s.add} ${addOpen ? s.addOpen : ''}`}
+            onClick={onAdd}
+            aria-label={addOpen ? 'Yopish' : "Ovqat qo'shish"}
+            aria-expanded={addOpen}
+          >
             <Plus size={28} strokeWidth={2.5} aria-hidden />
           </button>
           {USER_RIGHT.map(link)}

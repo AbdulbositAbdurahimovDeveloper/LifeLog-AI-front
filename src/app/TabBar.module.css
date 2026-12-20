@@ -86,3 +86,13 @@
     margin: 0 var(--s-xs);
   }
 }
+
+/* Dial ochiq: "+" ustiga chiqadi va "×" ga aylanadi */
+.addOpen {
+  position: relative;
+  z-index: 12;
+  transform: rotate(45deg);
+}
+.addOpen:active {
+  transform: rotate(45deg) scale(0.94);
+}

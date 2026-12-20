@@ -1,0 +1,101 @@
+/* Created by: Abdulbosit */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  border: 0;
+  background: rgb(0 0 0 / 0.55);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  animation: fade 0.2s ease both;
+}
+/* "+" tugmasi markazida turadi; tugmalar undan yelpig'ichdek ochiladi */
+.dial {
+  position: fixed;
+  z-index: 11;
+  left: 50%;
+  bottom: calc(var(--s-sm) + env(safe-area-inset-bottom) + 36px);
+  width: 0;
+  height: 0;
+}
+.item {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  transform: translate(-50%, 0);
+  animation: pop 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+.cam {
+  bottom: 88px;
+  left: 0;
+}
+.gal {
+  bottom: 28px;
+  left: -96px;
+  animation-delay: 0.03s;
+}
+.txt {
+  bottom: 28px;
+  left: 96px;
+  animation-delay: 0.06s;
+}
+.round {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  background: var(--accent);
+  box-shadow: var(--accent-glow);
+  color: var(--on-accent);
+}
+.tag {
+  padding: 5px 14px;
+  border-radius: var(--r-pill);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 40px) scale(0.5);
+  }
+}
+/* Kompyuterda panel tepada: tugmalar uning tagida qator bo'lib chiqadi */
+@media (min-width: 900px) {
+  .dial {
+    top: 84px;
+    bottom: auto;
+  }
+  .item {
+    top: 0;
+    bottom: auto;
+  }
+  .cam {
+    left: 0;
+  }
+  .gal {
+    left: -96px;
+  }
+  .txt {
+    left: 96px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .item,
+  .backdrop {
+    animation: none;
+  }
+}
