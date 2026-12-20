@@ -37,19 +37,28 @@ export function LoginPage() {
       </Link>
       <h1 className="t-large-title">{mode === 'login' ? 'Kirish' : "Ro'yxatdan o'tish"}</h1>
       <Card className={s.card}>
-        <EmailForm key={mode} mode={mode} />
         {(HAS_TELEGRAM || HAS_GOOGLE) && (
-          <div className={s.or} role="separator">
-            <span className="t-caption muted">yoki</span>
-          </div>
+          <>
+            <div className={s.social}>
+              <GoogleButton onCredential={onGoogle} variant="icon" />
+              {HAS_TELEGRAM && (
+                <div className={s.tg} title="Telegram orqali kirish">
+                  <svg viewBox="0 0 24 24" className={s.tgIcon} aria-hidden>
+                    <path
+                      fill="currentColor"
+                      d="M9.78 15.18 9.6 19.3c.4 0 .57-.17.78-.38l1.87-1.8 3.88 2.84c.71.4 1.22.19 1.41-.65l2.55-11.96c.23-1.05-.38-1.46-1.07-1.2L3.04 11.9c-1.03.4-1.01.98-.18 1.24l3.85 1.2 8.94-5.64c.42-.27.8-.12.49.15"
+                    />
+                  </svg>
+                  <TelegramButton onAuth={onTelegram} />
+                </div>
+              )}
+            </div>
+            <div className={s.or} role="separator">
+              <span className="t-caption muted">yoki email bilan</span>
+            </div>
+          </>
         )}
-        <div className={s.social}>
-          <GoogleButton
-            onCredential={onGoogle}
-            text={mode === 'login' ? 'signin_with' : 'continue_with'}
-          />
-          <TelegramButton onAuth={onTelegram} />
-        </div>
+        <EmailForm key={mode} mode={mode} />
         {tgError && (
           <p role="alert" className="t-caption error-text center-text">
             {tgError}

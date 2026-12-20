@@ -33,7 +33,7 @@ export function AccountSection() {
       <ListRow
         title="Xavfsizlik"
         subtitle="Parol, Telegram, qurilmalar"
-        onClick={() => navigate('/profil/xavfsizlik')}
+        onClick={() => navigate('/profile/security')}
       />
       <Button variant="secondary" onClick={() => void logout()}>
         Chiqish

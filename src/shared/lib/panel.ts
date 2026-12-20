@@ -5,7 +5,7 @@ import { useSyncExternalStore } from 'react'
 export type Panel = 'user' | 'admin'
 
 /** Har panelning bosh sahifasi: panel almashganda shu yerga o'tiladi. */
-export const PANEL_HOME: Record<Panel, string> = { user: '/bugun', admin: '/admin/odamlar' }
+export const PANEL_HOME: Record<Panel, string> = { user: '/today', admin: '/admin/users' }
 
 const KEY = 'll.panel'
 const listeners = new Set<() => void>()
