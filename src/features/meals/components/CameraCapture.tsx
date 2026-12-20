@@ -12,15 +12,24 @@ type Props = {
   onNative: () => void
 }
 
+/** Brauzer kamerani bermasa sababi (jim ketmaslik uchun): odatda http manzil yoki cheklangan brauzer. */
+const unsupportedReason = (): string | null =>
+  typeof navigator.mediaDevices?.getUserMedia === 'function'
+    ? null
+    : window.isSecureContext
+      ? "Bu brauzer jonli kamerani bermaydi (mediaDevices yo'q)."
+      : 'Sahifa xavfsiz (https) emas, brauzer kamerani bermaydi.'
+
 /** Ilova ichida jonli kamera: ko'rinish, tortish tugmasi, galereya. */
 export function CameraCapture({ onCapture, onClose, onGallery, onNative }: Props) {
   const video = useRef<HTMLVideoElement>(null)
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useState<string | null>(unsupportedReason)
   const [ready, setReady] = useState(false)
 
   useEffect(() => {
     let stream: MediaStream | null = null
     let cancelled = false
+    if (typeof navigator.mediaDevices?.getUserMedia !== 'function') return
     navigator.mediaDevices
       .getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false })
       .then((st) => {
@@ -32,9 +41,14 @@ export function CameraCapture({ onCapture, onClose, onGallery, onNative }: Props
           void el.play().then(() => setReady(true))
         }
       })
-      .catch(() =>
-        setError("Kameraga ruxsat berilmadi yoki ochib bo'lmadi. Telefon kamerasidan foydalaning."),
-      )
+      .catch((e: unknown) => {
+        const name = e instanceof DOMException ? e.name : 'xato'
+        setError(
+          name === 'NotAllowedError'
+            ? 'Kameraga ruxsat berilmadi. Brauzer sozlamalaridan ruxsat bering yoki telefon kamerasidan foydalaning.'
+            : `Kamerani ochib bo'lmadi (${name}).`,
+        )
+      })
     return () => {
       cancelled = true
       stream?.getTracks().forEach((t) => t.stop())

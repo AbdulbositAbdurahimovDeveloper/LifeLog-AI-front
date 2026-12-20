@@ -48,10 +48,9 @@ export function AddMealDial({ open, onClose, onStart, maxPhotos }: Props) {
   }
   // Fayl tanlagich foydalanuvchi bosishining o'zida ochilishi shart (aks holda brauzer rad etadi)
   const pick = (which: 'camera' | 'gallery') => {
-    // Jonli kamera mumkin bo'lsa o'zimizniki, bo'lmasa telefonning kamerasi
-    if (which === 'camera' && typeof navigator.mediaDevices?.getUserMedia === 'function')
-      setLive(true)
-    else (which === 'camera' ? camera : gallery).current?.click()
+    // Kamera har doim ilova ichida ochiladi; ishlamasa sababi va zaxira tugma ko'rsatiladi
+    if (which === 'camera') setLive(true)
+    else gallery.current?.click()
     onClose()
   }
 
