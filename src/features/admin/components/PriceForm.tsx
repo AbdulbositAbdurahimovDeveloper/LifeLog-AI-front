@@ -33,7 +33,7 @@ export function PriceForm({ disabled }: { disabled: boolean }) {
         label="Kirish narxi (USD / 1M token)"
         inputMode="decimal"
         value={input}
-        placeholder="0,10"
+        placeholder="0,00"
         error={range(input, a)}
         onChange={(e) => setInput(cleanPrice(e.target.value))}
       />
@@ -41,7 +41,7 @@ export function PriceForm({ disabled }: { disabled: boolean }) {
         label="Chiqish narxi (USD / 1M token)"
         inputMode="decimal"
         value={output}
-        placeholder="0,50"
+        placeholder="0,00"
         error={range(output, b)}
         onChange={(e) => setOutput(cleanPrice(e.target.value))}
       />
