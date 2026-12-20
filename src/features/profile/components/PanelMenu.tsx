@@ -8,7 +8,7 @@ import s from './ProfileHeader.module.css'
 
 const OPTIONS: { panel: Panel; title: string; hint: string }[] = [
   { panel: 'user', title: 'Foydalanuvchi paneli', hint: 'Ovqat, tarix, vazn' },
-  { panel: 'admin', title: 'Admin paneli', hint: 'Odamlar, statistika, AI model' },
+  { panel: 'admin', title: 'Admin paneli', hint: 'Foydalanuvchilar, statistika, AI model' },
 ]
 
 /** Faqat adminlarga: ism yonidagi kichik belgi. Bosilsa panel tanlash oynasi ochiladi. */

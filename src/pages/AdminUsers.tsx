@@ -34,7 +34,7 @@ export function AdminUsersPage() {
 
   return (
     <>
-      <PageHeader title="Odamlar" />
+      <PageHeader title="Foydalanuvchilar" />
       <div className="stack-sm">
         <UsersToolbar
           onQuery={filter(setQuery)}
