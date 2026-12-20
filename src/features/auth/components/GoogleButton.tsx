@@ -36,10 +36,15 @@ function loadGis(): Promise<Google> {
   return loader
 }
 
-type Props = { onCredential: (idToken: string) => void; text?: 'signin_with' | 'continue_with' }
+type Props = {
+  onCredential: (idToken: string) => void
+  text?: 'signin_with' | 'continue_with'
+  /** 'icon': faqat yumaloq Google belgisi */
+  variant?: 'wide' | 'icon'
+}
 
 /** Google Identity Services tugmasi. VITE_GOOGLE_CLIENT_ID bo'sh bo'lsa hech narsa ko'rsatilmaydi. */
-export function GoogleButton({ onCredential, text = 'continue_with' }: Props) {
+export function GoogleButton({ onCredential, text = 'continue_with', variant = 'wide' }: Props) {
   const box = useRef<HTMLDivElement>(null)
   const cb = useRef(onCredential)
 
@@ -58,21 +63,26 @@ export function GoogleButton({ onCredential, text = 'continue_with' }: Props) {
           client_id: CLIENT_ID,
           callback: (r) => cb.current(r.credential),
         })
-        g.accounts.id.renderButton(host, {
-          type: 'standard',
-          theme: 'outline',
-          size: 'large',
-          shape: 'pill',
-          text,
-          width: Math.min(host.clientWidth || 320, 400),
-        })
+        g.accounts.id.renderButton(
+          host,
+          variant === 'icon'
+            ? { type: 'icon', theme: 'outline', size: 'large', shape: 'circle' }
+            : {
+                type: 'standard',
+                theme: 'outline',
+                size: 'large',
+                shape: 'pill',
+                text,
+                width: Math.min(host.clientWidth || 320, 400),
+              },
+        )
       })
       .catch(() => undefined)
     return () => {
       cancelled = true
       host.replaceChildren()
     }
-  }, [text])
+  }, [text, variant])
 
   return CLIENT_ID ? <div ref={box} className="center-row" /> : null
 }
