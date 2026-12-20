@@ -1,11 +1,49 @@
 /* Created by: Abdulbosit */
+.hero {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-lg);
+}
 .photos {
   display: flex;
-  gap: var(--s-xs);
   overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.photos::-webkit-scrollbar {
+  display: none;
 }
 .photo {
-  height: 120px;
-  border-radius: var(--r-lg);
+  flex: 0 0 100%;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 40dvh;
   object-fit: cover;
+  scroll-snap-align: center;
+}
+.overlay {
+  position: absolute;
+  inset: auto 8px 8px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff;
+  pointer-events: none;
+}
+.kcal {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.sub {
+  margin: 2px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  opacity: 0.85;
 }
