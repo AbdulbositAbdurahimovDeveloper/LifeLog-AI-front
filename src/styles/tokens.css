@@ -1,6 +1,11 @@
 /* Created by: Abdulbosit */
 /* DESIGN.md qiymatlari. Komponentlarda faqat shu o'zgaruvchilar ishlatiladi. */
 :root {
+  /* Yuqori xavfsiz joy: telefon chuqurchasi + Telegram Mini App sarlavhasi (to'liq ekran rejimida) */
+  --safe-top: calc(
+    var(--tg-safe-area-inset-top, env(safe-area-inset-top, 0px)) +
+      var(--tg-content-safe-area-inset-top, 0px)
+  );
   --bg: #f5fafb;
   --card: rgb(255 255 255 / 0.58);
   --ink: #0b4f5c;
