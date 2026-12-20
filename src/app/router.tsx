@@ -61,6 +61,13 @@ export const router = createBrowserRouter([
                   import('@/pages/AdminUsers').then((m) => ({ Component: m.AdminUsersPage })),
               },
               {
+                path: '/admin/users/:id',
+                lazy: () =>
+                  import('@/pages/AdminUserDetail').then((m) => ({
+                    Component: m.AdminUserDetailPage,
+                  })),
+              },
+              {
                 path: '/admin/stats',
                 lazy: () =>
                   import('@/pages/AdminStats').then((m) => ({ Component: m.AdminStatsPage })),

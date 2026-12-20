@@ -1,14 +1,57 @@
 // Created by: Abdulbosit
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import type { Role } from '@/shared/api/types'
-import { adminApi, type Provider } from './api'
+import type { ProfilePatch } from '@/features/profile/api'
+import { adminApi, type Provider, type UserPatch, type UsersQuery } from './api'
 
-export const useAdminUsers = (page: number, size = 20) =>
+export const useAdminUsers = (q: UsersQuery) =>
   useQuery({
-    queryKey: ['admin', 'users', page],
-    queryFn: () => adminApi.users(page, size),
+    queryKey: ['admin', 'users', q],
+    queryFn: () => adminApi.users(q),
     placeholderData: (p) => p,
   })
+
+export const useAdminUser = (id: number) =>
+  useQuery({ queryKey: ['admin', 'user', id], queryFn: () => adminApi.user(id) })
+
+export const useUserAudit = (id: number, page: number) =>
+  useQuery({
+    queryKey: ['admin', 'audit', id, page],
+    queryFn: () => adminApi.audit(id, page),
+    placeholderData: keepPreviousData,
+  })
+
+/** Odam ma'lumoti o'zgargach: ro'yxat, batafsil va tarix qayta yuklanadi. */
+function useUserAction<V>(fn: (v: V) => Promise<unknown>) {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: fn,
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['admin'] }),
+  })
+}
+
+export const useUpdateUser = (id: number) =>
+  useUserAction((body: UserPatch) => adminApi.updateUser(id, body))
+export const useUpdateUserProfile = (id: number) =>
+  useUserAction((body: ProfilePatch) => adminApi.updateProfile(id, body))
+export const useBlockUser = (id: number) =>
+  useUserAction((v: { blocked: boolean; reason?: string }) =>
+    adminApi.block(id, v.blocked, v.reason),
+  )
+export const useRevokeSessions = (id: number) => useUserAction(() => adminApi.revokeSessions(id))
+
+export function useDeleteUser(id: number) {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: () => adminApi.deleteUser(id),
+    onSuccess: () => {
+      qc.removeQueries({ queryKey: ['admin', 'user', id] })
+      qc.removeQueries({ queryKey: ['admin', 'audit', id] })
+      void qc.invalidateQueries({ queryKey: ['admin', 'users'] })
+      void qc.invalidateQueries({ queryKey: ['admin', 'counts'] })
+    },
+  })
+}
 
 function useUserMutation<V>(fn: (id: number, v: V) => Promise<unknown>) {
   const qc = useQueryClient()

@@ -1,6 +1,7 @@
 // Created by: Abdulbosit
 import { api } from '@/shared/api/client'
 import type { Page, Role } from '@/shared/api/types'
+import type { Profile, ProfilePatch } from '@/features/profile/api'
 
 export type AdminUser = {
   id: number
@@ -15,6 +16,58 @@ export type AdminUser = {
   dailyAiLimit: number | null
   createdAt: string
   lastSeenAt: string | null
+  blocked?: boolean
+  linked?: Linked
+  usedToday?: number
+}
+
+export type Linked = {
+  telegram: boolean
+  telegramId: number | null
+  google: boolean
+  hasPassword: boolean
+}
+
+export type UserUsage = {
+  usedToday: number
+  effectiveDailyLimit: number
+  monthTokens: number
+  totalRequests: number
+  totalCostUsd: number | null
+  lastRequestAt: string | null
+}
+
+export type AdminUserDetail = AdminUser & {
+  blocked: boolean
+  blockedAt: string | null
+  blockedReason: string | null
+  linked: Linked
+  profile: Profile
+  usage: UserUsage
+  counts: { meals: number; weightEntries: number }
+}
+
+export type UserPatch = Partial<{
+  firstName: string
+  lastName: string
+  username: string
+  email: string
+}>
+
+export type AuditEntry = {
+  id: number
+  adminId: number | null
+  action: string
+  details: Record<string, unknown> | null
+  createdAt: string
+}
+
+export type UsersQuery = {
+  page: number
+  size: number
+  query?: string
+  role?: Role
+  sort?: string
 }
 
 export type UsageSummary = {
@@ -66,8 +119,24 @@ const put = <T>(path: string, json: unknown) => api<T>(path, { method: 'PUT', js
 const post = <T>(path: string, json?: unknown) => api<T>(path, { method: 'POST', json })
 
 export const adminApi = {
-  users: (page: number, size: number) =>
-    api<Page<AdminUser>>(`/admin/users?page=${page}&size=${size}`),
+  users: (q: UsersQuery) => {
+    const params = new URLSearchParams({ page: String(q.page), size: String(q.size) })
+    if (q.query?.trim()) params.set('query', q.query.trim())
+    if (q.role) params.set('role', q.role)
+    if (q.sort) params.set('sort', q.sort)
+    return api<Page<AdminUser>>(`/admin/users?${params}`)
+  },
+  user: (id: number) => api<AdminUserDetail>(`/admin/users/${id}`),
+  updateUser: (id: number, body: UserPatch) =>
+    api<AdminUserDetail>(`/admin/users/${id}`, { method: 'PATCH', json: body }),
+  updateProfile: (id: number, body: ProfilePatch) =>
+    api<Profile>(`/admin/users/${id}/profile`, { method: 'PATCH', json: body }),
+  block: (id: number, blocked: boolean, reason?: string) =>
+    put<AdminUserDetail>(`/admin/users/${id}/block`, { blocked, reason: reason || undefined }),
+  revokeSessions: (id: number) => post<void>(`/admin/users/${id}/revoke-sessions`),
+  deleteUser: (id: number) => api<void>(`/admin/users/${id}?confirm=${id}`, { method: 'DELETE' }),
+  audit: (id: number, page: number, size = 10) =>
+    api<Page<AuditEntry>>(`/admin/users/${id}/audit?page=${page}&size=${size}`),
   setRole: (id: number, role: Role) =>
     api<AdminUser>(`/admin/users/${id}/role`, { method: 'PATCH', json: { role } }),
   setLimit: (id: number, limit: number | null) =>

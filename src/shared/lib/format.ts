@@ -37,6 +37,15 @@ export function formatDate(iso: string): string {
   return `${d.getDate()} ${MONTHS[d.getMonth()]}, ${WEEKDAYS[d.getDay()]}`
 }
 
+/** ISO vaqt (UTC) → "17 dekabr 21:10" (brauzer vaqt zonasida). */
+export function formatDateTime(iso: string): string {
+  const d = new Date(iso)
+  if (Number.isNaN(d.getTime())) return '—'
+  const hh = String(d.getHours()).padStart(2, '0')
+  const mm = String(d.getMinutes()).padStart(2, '0')
+  return `${d.getDate()} ${MONTHS[d.getMonth()]} ${hh}:${mm}`
+}
+
 export const weekdayShort = (iso: string): string => WEEKDAYS[parse(iso).getDay()] ?? ''
 
 export const MEAL_TYPE_LABEL: Record<MealType, string> = {

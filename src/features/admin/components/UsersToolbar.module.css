@@ -1,0 +1,7 @@
+/* Created by: Abdulbosit */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s-xs) var(--s-md);
+}
