@@ -3,6 +3,7 @@ import { formatKcal, formatUsd } from '@/shared/lib/format'
 import { Card, ListRow } from '@/shared/ui'
 import type { PeopleCounts, Stats, UsageSummary } from '../api'
 import { DailyChart } from './DailyChart'
+import { PeopleCard } from './PeopleCard'
 import s from './StatCards.module.css'
 
 const usd = formatUsd
@@ -62,17 +63,7 @@ export function StatCards({ stats, counts }: { stats: Stats; counts?: PeopleCoun
           </p>
         </Card>
       )}
-      {counts && (
-        <Card className="stack-xs">
-          <p className="t-headline">Odamlar: {counts.total}</p>
-          <p className="muted num">
-            Admin {counts.admins} · Oddiy {counts.users} · Bloklangan {counts.blocked}
-          </p>
-          <p className="muted num">
-            Bugun faol {counts.activeToday} · Shu hafta yangi {counts.newThisWeek}
-          </p>
-        </Card>
-      )}
+      {counts && <PeopleCard counts={counts} />}
       <h2 className="t-tagline">Eng ko'p ishlatganlar</h2>
       <div className="stack-xs">
         {stats.topUsers.length === 0 && <p className="muted">Hali ma'lumot yo'q.</p>}
