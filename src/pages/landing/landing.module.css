@@ -8,6 +8,7 @@
   position: sticky;
   top: 0;
   z-index: 10;
+  padding-top: var(--safe-top);
   background: var(--glass-bar);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
