@@ -1,8 +1,9 @@
 // Created by: Abdulbosit
 import { Camera, Image, Wand2 } from 'lucide-react'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { prepareImage } from '@/shared/lib/image'
 import type { MealStart } from './AddMealSheet'
+import { CameraCapture } from './CameraCapture'
 import s from './AddMealDial.module.css'
 
 const AUTO_CLOSE_MS = 5000
@@ -22,6 +23,7 @@ type Props = {
 export function AddMealDial({ open, onClose, onStart, maxPhotos }: Props) {
   const camera = useRef<HTMLInputElement>(null)
   const gallery = useRef<HTMLInputElement>(null)
+  const [live, setLive] = useState(false)
 
   // Hech narsa tanlanmasa, tugmalar o'zi yopiladi
   useEffect(() => {
@@ -30,9 +32,8 @@ export function AddMealDial({ open, onClose, onStart, maxPhotos }: Props) {
     return () => clearTimeout(t)
   }, [open, onClose])
 
-  const picked = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const raw = Array.from(e.target.files ?? []).slice(0, maxPhotos)
-    e.target.value = ''
+  const begin = async (list: File[]) => {
+    const raw = list.slice(0, maxPhotos)
     if (!raw.length) return
     try {
       onStart({ files: await Promise.all(raw.map(prepareImage)) })
@@ -40,9 +41,17 @@ export function AddMealDial({ open, onClose, onStart, maxPhotos }: Props) {
       onStart({ files: [], error: "Bu rasmni o'qib bo'lmadi. JPEG yoki PNG tanlang." })
     }
   }
+  const picked = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const list = Array.from(e.target.files ?? [])
+    e.target.value = ''
+    void begin(list)
+  }
   // Fayl tanlagich foydalanuvchi bosishining o'zida ochilishi shart (aks holda brauzer rad etadi)
   const pick = (which: 'camera' | 'gallery') => {
-    ;(which === 'camera' ? camera : gallery).current?.click()
+    // Jonli kamera mumkin bo'lsa o'zimizniki, bo'lmasa telefonning kamerasi
+    if (which === 'camera' && typeof navigator.mediaDevices?.getUserMedia === 'function')
+      setLive(true)
+    else (which === 'camera' ? camera : gallery).current?.click()
     onClose()
   }
 
@@ -64,6 +73,23 @@ export function AddMealDial({ open, onClose, onStart, maxPhotos }: Props) {
         hidden
         onChange={picked}
       />
+      {live && (
+        <CameraCapture
+          onClose={() => setLive(false)}
+          onCapture={(file) => {
+            setLive(false)
+            void begin([file])
+          }}
+          onGallery={() => {
+            setLive(false)
+            gallery.current?.click()
+          }}
+          onNative={() => {
+            setLive(false)
+            camera.current?.click()
+          }}
+        />
+      )}
       {open && (
         <>
           <button type="button" className={s.backdrop} aria-label="Yopish" onClick={onClose} />
