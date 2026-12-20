@@ -1,0 +1,106 @@
+/* Created by: Abdulbosit */
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  background: #000;
+  color: #fff;
+}
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Ko'rsatma burchaklari */
+.frame {
+  position: absolute;
+  inset: 22% 14% 30%;
+  border-radius: 22px;
+  pointer-events: none;
+  background:
+    linear-gradient(#fff, #fff) top left / 34px 3px no-repeat,
+    linear-gradient(#fff, #fff) top left / 3px 34px no-repeat,
+    linear-gradient(#fff, #fff) top right / 34px 3px no-repeat,
+    linear-gradient(#fff, #fff) top right / 3px 34px no-repeat,
+    linear-gradient(#fff, #fff) bottom left / 34px 3px no-repeat,
+    linear-gradient(#fff, #fff) bottom left / 3px 34px no-repeat,
+    linear-gradient(#fff, #fff) bottom right / 34px 3px no-repeat,
+    linear-gradient(#fff, #fff) bottom right / 3px 34px no-repeat;
+  opacity: 0.85;
+}
+.round {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.9);
+  color: #111;
+}
+.close {
+  position: absolute;
+  top: calc(var(--s-md) + env(safe-area-inset-top));
+  left: var(--s-md);
+}
+.controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--s-lg) + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--s-xl, 32px);
+}
+.spacer {
+  width: 52px;
+}
+.shutter {
+  width: 76px;
+  height: 76px;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: inset 0 0 0 4px #000;
+  position: relative;
+}
+.shutter::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.1s ease;
+}
+.shutter:active::after {
+  transform: scale(0.88);
+}
+.shutter:disabled {
+  opacity: 0.4;
+}
+.error {
+  position: absolute;
+  left: var(--s-md);
+  right: var(--s-md);
+  top: 50%;
+  display: grid;
+  gap: var(--s-sm);
+  transform: translateY(-50%);
+  padding: var(--s-md);
+  border-radius: var(--r-lg);
+  background: rgb(0 0 0 / 0.7);
+  text-align: center;
+}
+.native {
+  min-height: var(--tap);
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}

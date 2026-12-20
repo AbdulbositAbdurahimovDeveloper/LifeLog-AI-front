@@ -9,8 +9,12 @@
 .name {
   width: 100%;
   border: 0;
+  border-bottom: 1px dashed var(--hairline);
   background: transparent;
-  padding: 0;
+  padding: 0 0 4px;
+}
+.name:focus {
+  border-bottom-color: var(--accent);
 }
 .meta {
   display: flex;
@@ -19,9 +23,9 @@
 }
 .grams {
   width: 72px;
-  min-height: 36px;
+  min-height: 40px;
   padding: 0 var(--s-sm);
-  border: 0;
+  border: 1px solid var(--accent);
   border-radius: var(--r-pill);
   background: var(--card);
   text-align: right;
