@@ -24,7 +24,7 @@ export function DailyChart() {
   const [days, setDays] = useState<(typeof PERIODS)[number]>(30)
   const [metric, setMetric] = useState<MetricKey>('requests')
   const [picked, setPicked] = useState<string | null>(null)
-  const { data, error } = useDailyStats(days)
+  const { data, error, isPlaceholderData } = useDailyStats(days)
 
   const points = data ?? []
   const values = points.map(METRICS[metric].value)
@@ -64,11 +64,20 @@ export function DailyChart() {
               </>
             )}
           </p>
-          <div className={s.chart} role="group" aria-label={`${METRICS[metric].label}, kunma-kun`}>
+          <div
+            className={`${s.chart} ${isPlaceholderData ? s.loading : ''}`}
+            aria-busy={isPlaceholderData}
+            role="group"
+            aria-label={`${METRICS[metric].label}, kunma-kun`}
+          >
+            {isPlaceholderData && <span className={s.spinner} aria-label="Yuklanmoqda" />}
             {points.length > 14 && (
               <span className={`${s.max} t-caption muted num`}>{fmt(metric, max)}</span>
             )}
-            <div className={`${s.bars} ${points.length <= 14 ? s.showAll : ''}`}>
+            <div
+              key={`${days}-${metric}`}
+              className={`${s.bars} ${points.length <= 14 ? s.showAll : ''}`}
+            >
               {points.map((p, i) => {
                 const v = values[i] ?? 0
                 const active = sel?.date === p.date
