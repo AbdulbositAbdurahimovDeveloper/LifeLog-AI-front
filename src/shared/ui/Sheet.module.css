@@ -8,16 +8,27 @@
   animation: fade var(--t-sheet) var(--ease);
   z-index: 50;
 }
-.content {
+/* Ko'rinib turgan qism (visualViewport): klaviatura ochiq bo'lsa, uning ustidagi joy */
+.frame {
   position: fixed;
   z-index: 51;
   left: 0;
   right: 0;
-  bottom: var(--kb, 0px);
-  max-height: calc(92dvh - var(--kb, 0px));
-  overflow-y: auto;
-  margin-inline: auto;
+  top: var(--vv-top, 0px);
+  height: var(--vv-h, 100dvh);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+}
+.content {
+  pointer-events: auto;
+  position: relative;
+  width: 100%;
   max-width: var(--app-max);
+  max-height: 92%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background: var(--glass-strong);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
@@ -26,6 +37,9 @@
   border-radius: var(--r-xl) var(--r-xl) 0 0;
   padding: 10px var(--gutter) calc(var(--s-lg) + env(safe-area-inset-bottom));
   animation: up var(--t-sheet) var(--ease);
+}
+.content:focus {
+  outline: none;
 }
 .grabber {
   width: 38px;
@@ -43,13 +57,11 @@
   gap: var(--s-sm);
 }
 @media (min-width: 900px) {
+  .frame {
+    align-items: center;
+  }
   .content {
-    bottom: auto;
-    top: 50%;
-    left: 50%;
-    right: auto;
     width: min(480px, 92vw);
-    transform: translate(-50%, -50%);
     border-radius: var(--r-xl);
     animation: fade var(--t-sheet) var(--ease);
   }
