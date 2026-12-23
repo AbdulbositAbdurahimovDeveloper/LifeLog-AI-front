@@ -69,8 +69,12 @@ async function send<T>(path: string, opts: Options): Promise<T> {
 // "qayta ishlatilgan" deb sessiyani bekor qiladi.
 let refreshing: Promise<void> | null = null
 
+// Boshqa tab ham shu refresh tokenni ishlatadi: Web Lock ularni navbatga qo'yadi (http'da Web Locks yo'q).
+const oneTabAtATime = (run: () => Promise<void>): Promise<void> =>
+  'locks' in navigator ? navigator.locks.request('ll.refresh', run) : run()
+
 function refreshSession(): Promise<void> {
-  refreshing ??= (async () => {
+  refreshing ??= oneTabAtATime(async () => {
     const refreshToken = tokenStore.getRefresh()
     if (!refreshToken) throw new ApiError(401, 'UNAUTHORIZED', 'Seans tugagan')
     const t = await send<TokenDTO>('/auth/refresh', {
@@ -79,7 +83,7 @@ function refreshSession(): Promise<void> {
       auth: false,
     })
     tokenStore.setTokens(t)
-  })().finally(() => {
+  }).finally(() => {
     refreshing = null
   })
   return refreshing
@@ -90,6 +94,8 @@ export async function api<T>(path: string, opts: Options = {}): Promise<T> {
     return await send<T>(path, opts)
   } catch (e) {
     if (!(e instanceof ApiError) || e.status !== 401 || opts.auth === false) throw e
+    // Joriy parol noto'g'ri (POST /me/password): seans joyida, refresh kerak emas
+    if (e.code === 'INVALID_CREDENTIALS') throw e
     try {
       await refreshSession()
     } catch {

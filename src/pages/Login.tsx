@@ -1,21 +1,25 @@
 // Created by: Abdulbosit
 import { useCallback, useState } from 'react'
-import { Link } from 'react-router-dom'
 import { EmailForm } from '@/features/auth/components/EmailForm'
 import { GoogleButton } from '@/features/auth/components/GoogleButton'
 import { TelegramButton } from '@/features/auth/components/TelegramButton'
+import { VerifyCode } from '@/features/auth/components/VerifyCode'
+import { codeSent, usePendingVerification } from '@/features/auth/pendingVerification'
 import { isMiniApp } from '@/features/auth/telegramWebApp'
-import { useAuth, type TelegramAuthData } from '@/features/auth'
+import { authApi, useAuth, type TelegramAuthData } from '@/features/auth'
 import { errorMessage } from '@/shared/api/errors'
-import { Button, Card, ThemeToggle } from '@/shared/ui'
+import { Button, Card } from '@/shared/ui'
+import { AuthPage } from './AuthPage'
 import s from './Login.module.css'
 
 const HAS_TELEGRAM = Boolean(import.meta.env.VITE_TELEGRAM_BOT) && !isMiniApp()
 const HAS_GOOGLE = Boolean(import.meta.env.VITE_GOOGLE_CLIENT_ID)
 
 export function LoginPage() {
-  const { loginTelegram, loginGoogle, autoLoginError } = useAuth()
+  const { loginTelegram, loginGoogle, verifyEmail, autoLoginError } = useAuth()
   const [mode, setMode] = useState<'login' | 'register'>('login')
+  const [pending, setPending] = usePendingVerification('login')
+  const [email, setEmail] = useState('')
   const [tgError, setTgError] = useState<string | null>(null)
   const shownError = tgError ?? autoLoginError
 
@@ -29,14 +33,30 @@ export function LoginPage() {
     [loginGoogle],
   )
 
+  if (pending) {
+    return (
+      <AuthPage title="Emailni tasdiqlang">
+        <Card className={s.card}>
+          <VerifyCode
+            pending={pending}
+            onChange={setPending}
+            onVerify={(code) => verifyEmail(pending.email, code)}
+            onResend={async () => {
+              await authApi.resendCode(pending.email)
+              setPending(codeSent(pending.email))
+            }}
+            onBack={() => {
+              setEmail(pending.email)
+              setPending(null)
+            }}
+          />
+        </Card>
+      </AuthPage>
+    )
+  }
+
   return (
-    <main className={s.page}>
-      <ThemeToggle className={s.theme} />
-      <Link to="/" className={`${s.brand} t-headline`}>
-        <span className={s.dot} aria-hidden />
-        LifeLogAI
-      </Link>
-      <h1 className="t-large-title">{mode === 'login' ? 'Kirish' : "Ro'yxatdan o'tish"}</h1>
+    <AuthPage title={mode === 'login' ? 'Kirish' : "Ro'yxatdan o'tish"}>
       <Card className={s.card}>
         {(HAS_TELEGRAM || HAS_GOOGLE) && (
           <>
@@ -59,7 +79,16 @@ export function LoginPage() {
             </div>
           </>
         )}
-        <EmailForm key={mode} mode={mode} />
+        <EmailForm
+          key={mode}
+          mode={mode}
+          defaultEmail={email}
+          onVerify={setPending}
+          onGoToLogin={(taken) => {
+            setEmail(taken)
+            setMode('login')
+          }}
+        />
         {shownError && (
           <p role="alert" className="t-caption error-text center-text">
             {shownError}
@@ -69,6 +98,6 @@ export function LoginPage() {
       <Button variant="text" onClick={() => setMode(mode === 'login' ? 'register' : 'login')}>
         {mode === 'login' ? "Akkauntingiz yo'qmi? Ro'yxatdan o'ting" : 'Akkauntingiz bormi? Kiring'}
       </Button>
-    </main>
+    </AuthPage>
   )
 }

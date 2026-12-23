@@ -15,5 +15,7 @@ export const registerSchema = z.object({
   firstName: z.string().max(100, 'Ism 100 ta belgidan oshmasin').optional(),
 })
 
+export const emailSchema = z.object({ email })
+
 export type LoginValues = z.infer<typeof loginSchema>
 export type RegisterValues = z.infer<typeof registerSchema>

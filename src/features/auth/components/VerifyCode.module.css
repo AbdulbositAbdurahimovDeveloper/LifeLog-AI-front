@@ -1,0 +1,30 @@
+/* Created by: Abdulbosit */
+.email {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.cells {
+  display: flex;
+  justify-content: center;
+  gap: var(--s-xs);
+}
+.cell {
+  flex: 1;
+  min-width: 0;
+  max-width: 48px;
+  height: 52px;
+  padding: 0;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-md);
+  background: var(--tile);
+  text-align: center;
+}
+.cell:focus-visible {
+  outline-offset: 0;
+}
+.cell[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+.cell:disabled {
+  opacity: 0.5;
+}

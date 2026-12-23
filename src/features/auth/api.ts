@@ -15,6 +15,9 @@ export type Me = {
   usedToday: number
 }
 
+/** `verificationRequired: false` faqat /me/credentials da: parol darhol o'rnatildi. */
+export type Verification = { verificationRequired: boolean; expiresIn: number }
+
 export type TelegramAuthData = {
   id: number
   first_name?: string
@@ -29,11 +32,17 @@ export const authApi = {
   login: (email: string, password: string) =>
     api<TokenDTO>('/auth/login', { method: 'POST', json: { email, password }, auth: false }),
   register: (email: string, password: string, firstName?: string) =>
-    api<TokenDTO>('/auth/register', {
+    api<Verification>('/auth/register', {
       method: 'POST',
       json: { email, password, firstName: firstName || undefined },
       auth: false,
     }),
+  verifyEmail: (email: string, code: string) =>
+    api<TokenDTO>('/auth/verify-email', { method: 'POST', json: { email, code }, auth: false }),
+  verifyEmailLink: (token: string) =>
+    api<TokenDTO>('/auth/verify-email/link', { method: 'POST', json: { token }, auth: false }),
+  resendCode: (email: string) =>
+    api<null>('/auth/verify-email/resend', { method: 'POST', json: { email }, auth: false }),
   telegram: (data: TelegramAuthData) =>
     api<TokenDTO>('/auth/telegram', { method: 'POST', json: data, auth: false }),
   telegramWebApp: (initData: string) =>
