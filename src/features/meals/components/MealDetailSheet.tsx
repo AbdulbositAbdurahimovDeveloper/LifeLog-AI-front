@@ -5,9 +5,10 @@ import { MacroRow } from '@/features/day/components/MacroRow'
 import { errorMessage } from '@/shared/api/errors'
 import { formatGrams, formatKcal, MEAL_TYPE_LABEL, mealTypeLabel } from '@/shared/lib/format'
 import type { MealType } from '@/shared/api/types'
-import { Button, Chip, Input, ListRow, Sheet, Skeleton } from '@/shared/ui'
+import { Button, Card, Chip, Input, ListRow, Sheet, Skeleton } from '@/shared/ui'
 import { useCancelMeal, useMeal, useEditMeal, useMealPhotos, useSetMealType } from '../hooks'
 import { ItemRow } from './ItemRow'
+import { QuestionStep } from './QuestionStep'
 import s from './MealDetailSheet.module.css'
 
 type Props = { mealId: number | null; onClose: () => void }
@@ -20,9 +21,13 @@ export function MealDetailSheet({ mealId, onClose }: Props) {
   const edit = useEditMeal(mealId ?? 0)
   const [extra, setExtra] = useState('')
   const [sure, setSure] = useState(false)
+  const question = meal?.status === 'SAVED' && edit.asking ? meal.currentQuestion : null
 
   const close = () => {
     setSure(false)
+    setExtra('')
+    edit.reset()
+    cancel.reset()
     onClose()
   }
 
@@ -98,13 +103,18 @@ export function MealDetailSheet({ mealId, onClose }: Props) {
                   />
                 ))}
           </div>
+          {question && (
+            <Card>
+              <QuestionStep key={question.key} meal={meal} flow={edit} />
+            </Card>
+          )}
           {meal.status === 'SAVED' && (
             <form
               className="stack-xs"
               onSubmit={(e) => {
                 e.preventDefault()
                 if (!extra.trim()) return
-                void edit.addItem(extra.trim()).then(() => setExtra(''))
+                void edit.addItem(extra.trim()).then((ok) => ok && setExtra(''))
               }}
             >
               <Input
@@ -121,12 +131,12 @@ export function MealDetailSheet({ mealId, onClose }: Props) {
               >
                 Qo'shish
               </Button>
-              {edit.error && (
-                <p role="alert" className="t-caption error-text">
-                  {edit.error}
-                </p>
-              )}
             </form>
+          )}
+          {edit.error && !question && (
+            <p role="alert" className="t-caption error-text center-text">
+              {edit.error}
+            </p>
           )}
           <p className="t-tagline center-text num">Jami {formatKcal(meal.totals.kcal)} kcal</p>
           <MacroRow totals={meal.totals} />
@@ -137,16 +147,28 @@ export function MealDetailSheet({ mealId, onClose }: Props) {
           )}
           {meal.status === 'SAVED' &&
             (sure ? (
-              <Button
-                variant="danger"
-                loading={cancel.isPending}
-                onClick={() => cancel.mutate(meal.id, { onSuccess: close })}
-              >
-                Ha, bekor qilinsin
-              </Button>
+              <div className="stack-xs">
+                <p className="t-caption center-text">
+                  Ovqat tarixdan va kun hisobidan o'chadi. Uni qaytarib bo'lmaydi.
+                </p>
+                <Button
+                  variant="danger"
+                  loading={cancel.isPending}
+                  onClick={() => cancel.mutate(meal.id, { onSuccess: close })}
+                >
+                  Ha, o'chirilsin
+                </Button>
+                <Button
+                  variant="secondary"
+                  disabled={cancel.isPending}
+                  onClick={() => setSure(false)}
+                >
+                  Yo'q, qolsin
+                </Button>
+              </div>
             ) : (
               <Button variant="danger" onClick={() => setSure(true)}>
-                Ovqatni bekor qilish
+                Ovqatni o'chirish
               </Button>
             ))}
         </>

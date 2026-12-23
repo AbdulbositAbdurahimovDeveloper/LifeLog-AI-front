@@ -21,15 +21,17 @@ export function ItemRow({
   const [grams, setGrams] = useState(String(item.grams))
   const [name, setName] = useState(item.name)
 
+  // Saqlanmagan qiymat saqlangandek ko'rinmasin: xatoda eskisi qaytadi
   const commitGrams = () => {
     const n = Number(grams.replace(',', '.'))
     if (!Number.isFinite(n) || n < 1 || n > 5000) return setGrams(String(item.grams))
-    if (n !== item.grams) void flow.correctGrams(item.position, n)
+    if (n !== item.grams)
+      void flow.correctGrams(item.position, n).then((ok) => ok || setGrams(String(item.grams)))
   }
   const commitName = () => {
     const v = name.trim()
     if (!v) return setName(item.name)
-    if (v !== item.name) void flow.rename(item.position, v)
+    if (v !== item.name) void flow.rename(item.position, v).then((ok) => ok || setName(item.name))
   }
 
   return (

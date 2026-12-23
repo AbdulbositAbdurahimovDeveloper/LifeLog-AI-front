@@ -4,7 +4,11 @@ import { Button, Chip, Input } from '@/shared/ui'
 import type { Meal } from '../api'
 import type { MealFlow } from '../useMealFlow'
 
-export function QuestionStep({ meal, flow }: { meal: Meal; flow: MealFlow }) {
+/** AI qoralamasi ham, saqlangan ovqat ham shu amallarni beradi. */
+type QuestionActions = Pick<MealFlow, 'busy' | 'error' | 'answer' | 'skip'>
+
+/** `key` ga savol kalitini bering: keyingi savol bo'sh maydon bilan ochiladi. */
+export function QuestionStep({ meal, flow }: { meal: Meal; flow: QuestionActions }) {
   const q = meal.currentQuestion
   const [text, setText] = useState('')
   if (!q) return null
@@ -22,7 +26,7 @@ export function QuestionStep({ meal, flow }: { meal: Meal; flow: MealFlow }) {
               disabled={flow.busy}
               onClick={() => void flow.answer({ questionKey: q.key, optionIndex: i })}
             >
-              {q.type === 'GRAMS' ? `${o} g` : o}
+              {q.optionLabels?.[i] ?? (q.type === 'GRAMS' ? `${o} g` : o)}
             </Chip>
           ))}
         </div>
@@ -52,7 +56,7 @@ export function QuestionStep({ meal, flow }: { meal: Meal; flow: MealFlow }) {
         </p>
       )}
       <Button variant="text" disabled={flow.busy} onClick={() => void flow.skip(q.key)}>
-        O'tkazib yuborish
+        Bilmayman
       </Button>
     </div>
   )

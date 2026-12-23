@@ -65,7 +65,7 @@ export function ReviewStep({ meal, flow, photo }: { meal: Meal; flow: MealFlow; 
         onSubmit={(e) => {
           e.preventDefault()
           if (!extra.trim()) return
-          void flow.addItem(extra.trim()).then(() => setExtra(''))
+          void flow.addItem(extra.trim()).then((ok) => ok && setExtra(''))
         }}
       >
         <Input

@@ -1,10 +1,9 @@
 // Created by: Abdulbosit
 import { useQueryClient } from '@tanstack/react-query'
 import { useCallback, useState } from 'react'
-import { ApiError } from '@/shared/api/client'
 import { errorMessage } from '@/shared/api/errors'
 import type { MealType } from '@/shared/api/types'
-import { mealApi, type Answer, type Meal } from './api'
+import { LIST_CHANGED, mealApi, reloadOnConflict, type Answer, type Meal } from './api'
 
 export type Phase = 'input' | 'analyzing' | 'review' | 'done'
 export type StartInput = { text?: string; photos?: File[]; caption?: string }
@@ -41,18 +40,21 @@ export function useMealFlow() {
     if (left.length === 0) setPhase('done')
   }
 
-  const guard = async (run: () => Promise<void>) => {
+  /** `true` — amal bajarildi, `false` — xato `error` da. */
+  const guard = async (run: () => Promise<void>): Promise<boolean> => {
     setBusy(true)
     setError(null)
     try {
       await run()
+      return true
     } catch (e) {
       setError(errorMessage(e))
-      if (e instanceof ApiError && e.code === 'MEAL_NOT_ACTIVE' && active) {
-        const fresh = await mealApi.get(active.id).catch(() => null)
-        if (fresh && fresh.status === 'DRAFT') replace(fresh)
-        else advance(active.id)
-      }
+      const fresh = active ? await reloadOnConflict(e, active.id) : null
+      if (fresh?.status === 'DRAFT') {
+        replace(fresh)
+        setError(LIST_CHANGED)
+      } else if (fresh) advance(fresh.id)
+      return false
     } finally {
       setBusy(false)
     }
