@@ -6,6 +6,7 @@ import { LoginPage } from '@/pages/Login'
 import { ProfilePage } from '@/pages/Profile'
 import { SecurityPage } from '@/pages/Security'
 import { TodayPage } from '@/pages/Today'
+import { VerifyEmailPage } from '@/pages/VerifyEmail'
 import { WeightPage } from '@/pages/Weight'
 import { AppShell } from './AppShell'
 import { RedirectIfAuthed } from './RedirectIfAuthed'
@@ -40,6 +41,8 @@ export const router = createBrowserRouter([
       </RedirectIfAuthed>
     ),
   },
+  // Xatdagi havola: kirgan odamga ham ochiladi, yangi seans eskisining o'rniga yoziladi
+  { path: '/verify-email', element: <VerifyEmailPage /> },
   {
     element: <RequireAuth />,
     children: [

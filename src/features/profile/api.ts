@@ -1,4 +1,5 @@
 // Created by: Abdulbosit
+import type { Verification } from '@/features/auth'
 import { api } from '@/shared/api/client'
 
 export type Sex = 'MALE' | 'FEMALE'
@@ -47,7 +48,9 @@ export const profileApi = {
   patch: (body: ProfilePatch) => api<Profile>('/me/profile', { method: 'PATCH', json: body }),
   limits: () => api<Limits>('/me/limits'),
   setCredentials: (email: string, password: string) =>
-    api<void>('/me/credentials', { method: 'POST', json: { email, password } }),
+    api<Verification>('/me/credentials', { method: 'POST', json: { email, password } }),
+  verifyCredentials: (code: string) =>
+    api<null>('/me/credentials/verify', { method: 'POST', json: { code } }),
   changePassword: (currentPassword: string, newPassword: string) =>
     api<void>('/me/password', { method: 'POST', json: { currentPassword, newPassword } }),
 }
