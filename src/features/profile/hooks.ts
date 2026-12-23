@@ -23,6 +23,14 @@ export function useSetCredentials() {
   return useMutation({
     mutationFn: (v: { email: string; password: string }) =>
       profileApi.setCredentials(v.email, v.password),
+    onSuccess: (r) => (r.verificationRequired ? undefined : reloadMe()),
+  })
+}
+
+export function useVerifyCredentials() {
+  const { reloadMe } = useAuth()
+  return useMutation({
+    mutationFn: (code: string) => profileApi.verifyCredentials(code),
     onSuccess: reloadMe,
   })
 }

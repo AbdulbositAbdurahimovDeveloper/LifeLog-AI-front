@@ -1,13 +1,11 @@
 // Created by: Abdulbosit
-import { useState } from 'react'
 import { authApi, useAuth } from '@/features/auth'
 import { GoogleButton } from '@/features/auth/components/GoogleButton'
 import { TelegramButton } from '@/features/auth/components/TelegramButton'
 import { errorMessage } from '@/shared/api/errors'
 import { Button, Card } from '@/shared/ui'
 import { useLinkGoogle, useLinkTelegram } from '../hooks'
-import { CredentialsForm } from './CredentialsForm'
-import { PasswordForm } from './PasswordForm'
+import { CredentialsCard } from './CredentialsCard'
 
 const HAS_GOOGLE = Boolean(import.meta.env.VITE_GOOGLE_CLIENT_ID)
 
@@ -16,16 +14,11 @@ export function SecuritySection() {
   const { me, logout } = useAuth()
   const link = useLinkTelegram()
   const linkGoogle = useLinkGoogle()
-  const [error, setError] = useState<string | null>(null)
   if (!me) return null
 
   return (
     <div className="stack-sm">
-      <Card className="stack-sm">
-        <h2 className="t-tagline">{me.email ? 'Parolni almashtirish' : 'Email va parol'}</h2>
-        {me.email && <p className="muted">Email: {me.email}</p>}
-        {me.email ? <PasswordForm /> : <CredentialsForm />}
-      </Card>
+      <CredentialsCard me={me} />
       {HAS_GOOGLE && (
         <Card className="stack-sm">
           <h2 className="t-tagline">Google</h2>
@@ -34,12 +27,12 @@ export function SecuritySection() {
           ) : (
             <>
               <p className="muted">Google'ni ulang: keyin u orqali ham kira olasiz.</p>
-              <GoogleButton
-                text="continue_with"
-                onCredential={(t) =>
-                  linkGoogle.mutate(t, { onError: (e) => setError(errorMessage(e)) })
-                }
-              />
+              <GoogleButton text="continue_with" onCredential={(t) => linkGoogle.mutate(t)} />
+              {linkGoogle.error && (
+                <p role="alert" className="t-caption error-text">
+                  {errorMessage(linkGoogle.error)}
+                </p>
+              )}
             </>
           )}
         </Card>
@@ -48,12 +41,10 @@ export function SecuritySection() {
         <Card className="stack-sm">
           <h2 className="t-tagline">Telegram</h2>
           <p className="muted">Telegram'ni ulang: bot va sayt ma'lumoti bitta bo'ladi.</p>
-          <TelegramButton
-            onAuth={(d) => link.mutate(d, { onError: (e) => setError(errorMessage(e)) })}
-          />
-          {error && (
+          <TelegramButton onAuth={link.mutate} />
+          {link.error && (
             <p role="alert" className="t-caption error-text">
-              {error}
+              {errorMessage(link.error)}
             </p>
           )}
         </Card>

@@ -17,6 +17,9 @@
 .input::placeholder {
   color: var(--ink-muted);
 }
+.input:read-only {
+  color: var(--ink-muted);
+}
 .input:focus-visible {
   outline-offset: 0;
 }
