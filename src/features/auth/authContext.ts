@@ -3,7 +3,8 @@ import { createContext } from 'react'
 import type { Me, TelegramAuthData } from './api'
 
 export type AuthValue = {
-  status: 'loading' | 'authed' | 'guest'
+  /** `offline`: seans saqlangan, lekin serverga ulanib bo'lmadi */
+  status: 'loading' | 'authed' | 'guest' | 'offline'
   me: Me | null
   /** Mini App avto-kirishi muvaffaqiyatsiz bo'lsa sababi (login sahifasida ko'rsatiladi) */
   autoLoginError: string | null

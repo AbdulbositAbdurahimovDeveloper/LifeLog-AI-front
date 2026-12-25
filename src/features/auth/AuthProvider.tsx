@@ -1,6 +1,7 @@
 // Created by: Abdulbosit
 import { useQueryClient } from '@tanstack/react-query'
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { isSessionRejected } from '@/shared/api/client'
 import { errorMessage } from '@/shared/api/errors'
 import { tokenStore } from '@/shared/api/tokenStore'
 import type { TokenDTO } from '@/shared/api/types'
@@ -51,8 +52,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     void (async () => {
       try {
         await reloadMe()
-      } catch {
-        reset()
+      } catch (e) {
+        if (isSessionRejected(e)) reset()
+        else setStatus('offline')
       }
     })()
   }, [reset, reloadMe])
