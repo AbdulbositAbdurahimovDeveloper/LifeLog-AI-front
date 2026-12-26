@@ -27,6 +27,8 @@ export type ProfilePatch = Partial<{
   age: number
   heightCm: number
   weightKg: number
+  /** true: yangi o'lchov; aks holda vazn tarixidagi oxirgi yozuv to'g'rilanadi */
+  weightIsNew: boolean
   activity: Activity
   goal: Goal
   manualTarget: number

@@ -79,6 +79,11 @@ export const router = createBrowserRouter([
                 path: '/admin/ai',
                 lazy: () => import('@/pages/AdminAi').then((m) => ({ Component: m.AdminAiPage })),
               },
+              {
+                path: '/admin/journal',
+                lazy: () =>
+                  import('@/pages/AdminJournal').then((m) => ({ Component: m.AdminJournalPage })),
+              },
             ],
           },
         ],
