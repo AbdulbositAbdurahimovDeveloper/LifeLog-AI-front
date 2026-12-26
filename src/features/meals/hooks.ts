@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import type { MealType } from '@/shared/api/types'
 import { useState } from 'react'
 import { errorMessage } from '@/shared/api/errors'
-import { mealApi, type Meal } from './api'
+import { LIST_CHANGED, mealApi, reloadOnConflict, type Answer, type Meal } from './api'
 
 export const useMeal = (id: number | null) =>
   useQuery({
@@ -39,21 +39,33 @@ export function useSetMealType() {
   })
 }
 
-/** Saqlangan ovqatning taomlarini tahrirlash: gramm, nom, o'chirish, qo'shish. */
+/**
+ * Saqlangan ovqatning taomlarini tahrirlash: gramm, nom, o'chirish, qo'shish.
+ * Savol faqat shu oynadagi tahrirdan keyin beriladi (`asking`): eski ovqat ochilganda so'ralmaydi.
+ */
 export function useEditMeal(id: number) {
   const qc = useQueryClient()
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
+  const [editedId, setEditedId] = useState<number | null>(null)
 
-  const run = async (fn: () => Promise<Meal>) => {
+  const run = async (fn: () => Promise<Meal>): Promise<boolean> => {
     setBusy(true)
     setError(null)
     try {
       const meal = await fn()
       qc.setQueryData(['meals', id], meal)
+      setEditedId(id)
       await qc.invalidateQueries({ queryKey: ['days'] })
+      return true
     } catch (e) {
-      setError(errorMessage(e))
+      const fresh = await reloadOnConflict(e, id)
+      if (fresh) {
+        qc.setQueryData(['meals', id], fresh)
+        void qc.invalidateQueries({ queryKey: ['days'] })
+      }
+      setError(fresh?.status === 'SAVED' ? LIST_CHANGED : errorMessage(e))
+      return false
     } finally {
       setBusy(false)
     }
@@ -62,6 +74,13 @@ export function useEditMeal(id: number) {
   return {
     busy,
     error,
+    asking: editedId === id,
+    reset: () => {
+      setError(null)
+      setEditedId(null)
+    },
+    answer: (a: Answer) => run(() => mealApi.answer(id, a)),
+    skip: (key: number) => run(() => mealApi.skip(id, key)),
     correctGrams: (position: number, grams: number) =>
       run(() => mealApi.correctGrams(id, position, grams)),
     rename: (position: number, name: string) => run(() => mealApi.rename(id, position, name)),
