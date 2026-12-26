@@ -1,6 +1,7 @@
 // Created by: Abdulbosit
 import { useState } from 'react'
 import type { Me } from '@/features/auth'
+import { ResetPassword } from '@/features/auth/components/ResetPassword'
 import { VerifyCode } from '@/features/auth/components/VerifyCode'
 import { codeSent, usePendingVerification } from '@/features/auth/pendingVerification'
 import { Button, Card } from '@/shared/ui'
@@ -16,6 +17,7 @@ export function CredentialsCard({ me }: { me: Me }) {
   // Faqat kodni qayta so'rash uchun, oyna ochiq turguncha xotirada
   const [password, setPassword] = useState('')
   const [notice, setNotice] = useState<string | null>(null)
+  const [forgot, setForgot] = useState(() => sessionStorage.getItem('ll.reset') !== null)
   // /me parol borligini aytmaydi: Google ulangan bo'lsa email o'sha yerdan kelgan, parol yo'q bo'lishi mumkin
   const [hasPassword, setHasPassword] = useState(me.email !== null && !me.googleLinked)
 
@@ -55,6 +57,15 @@ export function CredentialsCard({ me }: { me: Me }) {
     )
   }
 
+  if (forgot && me.email) {
+    return (
+      <Card className="stack-sm">
+        <h2 className="t-tagline">Parolni tiklash</h2>
+        <ResetPassword email={me.email} onBack={() => setForgot(false)} />
+      </Card>
+    )
+  }
+
   return (
     <Card className="stack-sm">
       <h2 className="t-tagline">{hasPassword ? 'Parolni almashtirish' : 'Email va parol'}</h2>
@@ -90,6 +101,11 @@ export function CredentialsCard({ me }: { me: Me }) {
           }}
         >
           {hasPassword ? "Parolim yo'q, o'rnatish" : 'Parolim bor, almashtirish'}
+        </Button>
+      )}
+      {me.email && (
+        <Button variant="text" size="sm" onClick={() => setForgot(true)}>
+          Parolni unutdingizmi?
         </Button>
       )}
     </Card>
