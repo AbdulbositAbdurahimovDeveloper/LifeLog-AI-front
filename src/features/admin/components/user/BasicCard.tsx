@@ -30,6 +30,7 @@ const initial = (u: AdminUserDetail): Values => ({
 /** Asosiy ma'lumot: ism, familiya, username, email. */
 export function BasicCard({ user }: { user: AdminUserDetail }) {
   const update = useUpdateUser(user.id)
+  const fromTelegram = Boolean(user.telegramId)
   const [editing, setEditing] = useState(false)
   const [error, setFormError] = useState<string | null>(null)
   const {
@@ -56,7 +57,7 @@ export function BasicCard({ user }: { user: AdminUserDetail }) {
     const patch: UserPatch = {}
     if (v.firstName && v.firstName !== was.firstName) patch.firstName = v.firstName
     if (v.lastName !== was.lastName) patch.lastName = v.lastName
-    if (v.username !== was.username) patch.username = v.username
+    if (!fromTelegram && v.username !== was.username) patch.username = v.username
     if (v.email && v.email.toLowerCase() !== was.email) patch.email = v.email
     if (Object.keys(patch).length === 0) return setEditing(false)
     try {
@@ -86,7 +87,16 @@ export function BasicCard({ user }: { user: AdminUserDetail }) {
         <form onSubmit={onSubmit} noValidate className="stack-sm">
           <Input label="Ism" error={errors.firstName?.message} {...register('firstName')} />
           <Input label="Familiya" error={errors.lastName?.message} {...register('lastName')} />
-          <Input label="Username" error={errors.username?.message} {...register('username')} />
+          {fromTelegram ? (
+            <div className="stack-xs">
+              <Input label="Username" value={user.username ?? ''} disabled />
+              <p className="t-caption muted">
+                Username Telegram'dan olinadi, bu yerda o'zgartirib bo'lmaydi.
+              </p>
+            </div>
+          ) : (
+            <Input label="Username" error={errors.username?.message} {...register('username')} />
+          )}
           <Input label="Email" type="email" error={errors.email?.message} {...register('email')} />
           <div className="cluster">
             <Button type="submit" size="sm" loading={update.isPending}>

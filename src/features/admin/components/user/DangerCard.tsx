@@ -13,6 +13,7 @@ export function DangerCard({ user }: { user: AdminUserDetail }) {
   const del = useDeleteUser(user.id)
   const [open, setOpen] = useState(false)
   const [typed, setTyped] = useState('')
+  const isAdmin = user.role === 'ADMIN'
   const confirmed = typed.trim() === String(user.id)
 
   const close = (o: boolean) => {
@@ -30,9 +31,14 @@ export function DangerCard({ user }: { user: AdminUserDetail }) {
         O'chirilsa ovqatlar, rasmlar, vazn, profil va seanslar butunlay yo'qoladi. Buni qaytarib
         bo'lmaydi. Vaqtincha to'xtatish uchun bloklash yetarli.
       </p>
-      <Button variant="danger" onClick={() => setOpen(true)}>
+      <Button variant="danger" disabled={isAdmin} onClick={() => setOpen(true)}>
         Foydalanuvchini o'chirish
       </Button>
+      {isAdmin && (
+        <p className="t-caption muted">
+          Adminni o'chirib bo'lmaydi. Avval oddiy foydalanuvchiga tushiring.
+        </p>
+      )}
       <Sheet open={open} onOpenChange={close} title="O'chirishni tasdiqlang">
         <div className="stack-sm">
           <p>

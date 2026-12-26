@@ -58,6 +58,11 @@ export type UserPatch = Partial<{
 export type AuditEntry = {
   id: number
   adminId: number | null
+  /** null: admin akkaunti o'chirilgan */
+  adminName?: string | null
+  /** null: sozlama o'zgarishi yoki o'chirilgan odam */
+  targetUserId?: number | null
+  targetName?: string | null
   action: string
   details: Record<string, unknown> | null
   createdAt: string
@@ -146,6 +151,7 @@ export const adminApi = {
     put<AdminUserDetail>(`/admin/users/${id}/block`, { blocked, reason: reason || undefined }),
   revokeSessions: (id: number) => post<void>(`/admin/users/${id}/revoke-sessions`),
   deleteUser: (id: number) => api<void>(`/admin/users/${id}?confirm=${id}`, { method: 'DELETE' }),
+  journal: (page: number) => api<Page<AuditEntry>>(`/admin/audit?page=${page}&size=20`),
   audit: (id: number, page: number, size = 10) =>
     api<Page<AuditEntry>>(`/admin/users/${id}/audit?page=${page}&size=${size}`),
   setRole: (id: number, role: Role) =>

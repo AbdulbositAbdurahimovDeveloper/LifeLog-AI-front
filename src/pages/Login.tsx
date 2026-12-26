@@ -2,6 +2,7 @@
 import { useCallback, useState } from 'react'
 import { EmailForm } from '@/features/auth/components/EmailForm'
 import { GoogleButton } from '@/features/auth/components/GoogleButton'
+import { ResetPassword } from '@/features/auth/components/ResetPassword'
 import { TelegramButton } from '@/features/auth/components/TelegramButton'
 import { VerifyCode } from '@/features/auth/components/VerifyCode'
 import { codeSent, usePendingVerification } from '@/features/auth/pendingVerification'
@@ -20,6 +21,8 @@ export function LoginPage() {
   const [mode, setMode] = useState<'login' | 'register'>('login')
   const [pending, setPending] = usePendingVerification('login')
   const [email, setEmail] = useState('')
+  // Kod kutilayotganda sahifa yangilansa ham tiklash oynasi ochiq qoladi
+  const [forgot, setForgot] = useState(() => sessionStorage.getItem('ll.reset') !== null)
   const [tgError, setTgError] = useState<string | null>(null)
   const shownError = tgError ?? autoLoginError
 
@@ -50,6 +53,16 @@ export function LoginPage() {
               setPending(null)
             }}
           />
+        </Card>
+      </AuthPage>
+    )
+  }
+
+  if (forgot) {
+    return (
+      <AuthPage title="Parolni tiklash">
+        <Card className={s.card}>
+          <ResetPassword onBack={() => setForgot(false)} />
         </Card>
       </AuthPage>
     )
@@ -89,6 +102,11 @@ export function LoginPage() {
             setMode('login')
           }}
         />
+        {mode === 'login' && (
+          <Button variant="text" size="sm" onClick={() => setForgot(true)}>
+            Parolni unutdingizmi?
+          </Button>
+        )}
         {shownError && (
           <p role="alert" className="t-caption error-text center-text">
             {shownError}

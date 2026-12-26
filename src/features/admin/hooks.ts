@@ -30,6 +30,14 @@ export const useUserAudit = (id: number, page: number) =>
     placeholderData: keepPreviousData,
   })
 
+export const useJournal = (page: number) =>
+  useQuery({
+    queryKey: ['admin', 'journal', page],
+    queryFn: () => adminApi.journal(page),
+    placeholderData: keepPreviousData,
+    staleTime: 0, // yozuvlar botdan ham qo'shiladi: har ochilganda yangisi olinadi
+  })
+
 /** Odam ma'lumoti o'zgargach: ro'yxat, batafsil va tarix qayta yuklanadi. */
 function useUserAction<V>(fn: (v: V) => Promise<unknown>) {
   const qc = useQueryClient()

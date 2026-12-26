@@ -65,6 +65,10 @@ async function send<T>(path: string, opts: Options): Promise<T> {
   )
 }
 
+/** Server seansni rad etdi. Tarmoq xatosi, 5xx va 429 seans tugaganini bildirmaydi: token saqlanib qoladi. */
+export const isSessionRejected = (e: unknown): boolean =>
+  e instanceof ApiError && e.status >= 400 && e.status < 500 && e.status !== 429
+
 // Bir vaqtda ko'p 401 bo'lsa ham faqat bitta refresh yuboriladi: ikkinchisi
 // "qayta ishlatilgan" deb sessiyani bekor qiladi.
 let refreshing: Promise<void> | null = null
@@ -77,10 +81,12 @@ function refreshSession(): Promise<void> {
   refreshing ??= oneTabAtATime(async () => {
     const refreshToken = tokenStore.getRefresh()
     if (!refreshToken) throw new ApiError(401, 'UNAUTHORIZED', 'Seans tugagan')
-    const t = await send<TokenDTO>('/auth/refresh', {
-      method: 'POST',
-      json: { refreshToken },
-      auth: false,
+    const request = () =>
+      send<TokenDTO>('/auth/refresh', { method: 'POST', json: { refreshToken }, auth: false })
+    // Javob yo'lda yo'qolgan bo'lishi mumkin: backend shu tokenni yana 30 soniya qabul qiladi
+    const t = await request().catch((e) => {
+      if (e instanceof ApiError && e.code === 'NETWORK') return request()
+      throw e
     })
     tokenStore.setTokens(t)
   }).finally(() => {
@@ -98,7 +104,8 @@ export async function api<T>(path: string, opts: Options = {}): Promise<T> {
     if (e.code === 'INVALID_CREDENTIALS') throw e
     try {
       await refreshSession()
-    } catch {
+    } catch (refreshError) {
+      if (!isSessionRejected(refreshError)) throw refreshError
       tokenStore.clear()
       tokenStore.notifyExpired()
       throw e

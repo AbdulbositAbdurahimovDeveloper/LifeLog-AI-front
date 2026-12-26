@@ -14,6 +14,7 @@ export function useUpdateProfile() {
     onSuccess: (profile) => {
       qc.setQueryData(['profile'], profile)
       void qc.invalidateQueries({ queryKey: ['days'] })
+      void qc.invalidateQueries({ queryKey: ['weight'] })
     },
   })
 }

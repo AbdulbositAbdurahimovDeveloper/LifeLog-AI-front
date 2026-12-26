@@ -6,6 +6,7 @@ import {
   Gauge,
   Plus,
   Scale,
+  ScrollText,
   Sparkles,
   Users,
   type LucideIcon,
@@ -31,6 +32,7 @@ const ADMIN: Tab[] = [
   { to: '/admin/users', label: 'Foydalanuvchilar', Icon: Users },
   { to: '/admin/stats', label: 'Statistika', Icon: BarChart3 },
   { to: '/admin/ai', label: 'AI model', Icon: Sparkles },
+  { to: '/admin/journal', label: 'Jurnal', Icon: ScrollText },
   PROFILE,
 ]
 
@@ -76,7 +78,7 @@ export function TabBar({ isAdmin, onAdd, addOpen, onDismiss }: Props) {
 
   return (
     <nav
-      className={`${s.bar} ${addOpen ? s.locked : ''}`}
+      className={`${s.bar} ${panel === 'admin' ? s.adminBar : ''} ${addOpen ? s.locked : ''}`}
       // Yelpig'ich ochiq: boshqa tugmalar bosilmaydi, ularga tegilsa yelpig'ich yopiladi
       onClick={(e) => {
         if (addOpen && !(e.target as Element).closest(`.${s.add}`)) onDismiss?.()
