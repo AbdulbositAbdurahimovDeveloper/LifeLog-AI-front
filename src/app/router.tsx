@@ -1,5 +1,6 @@
 // Created by: Abdulbosit
 import { createBrowserRouter, Navigate } from 'react-router-dom'
+import { AndroidPage } from '@/pages/Android'
 import { HistoryPage } from '@/pages/History'
 import { LandingPage } from '@/pages/Landing'
 import { LoginPage } from '@/pages/Login'
@@ -41,6 +42,7 @@ export const router = createBrowserRouter([
       </RedirectIfAuthed>
     ),
   },
+  { path: '/android', element: <AndroidPage /> },
   // Xatdagi havola: kirgan odamga ham ochiladi, yangi seans eskisining o'rniga yoziladi
   { path: '/verify-email', element: <VerifyEmailPage /> },
   {

@@ -3,6 +3,7 @@ type WebApp = {
   initData: string
   ready: () => void
   expand: () => void
+  openLink: (url: string) => void
 }
 
 const webApp = (): WebApp | undefined =>
@@ -12,6 +13,8 @@ const webApp = (): WebApp | undefined =>
 export const miniAppInitData = (): string => webApp()?.initData ?? ''
 
 export const isMiniApp = (): boolean => miniAppInitData() !== ''
+
+export const openExternal = (url: string): void => webApp()?.openLink(url)
 
 /** Telegram'ga ilova tayyorligini aytadi va to'liq balandlikka yoyadi. */
 export function initMiniApp(): void {

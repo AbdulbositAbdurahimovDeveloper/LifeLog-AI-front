@@ -35,6 +35,11 @@ export function AccountSection() {
         subtitle="Parol, Telegram, qurilmalar"
         onClick={() => navigate('/profile/security')}
       />
+      <ListRow
+        title="Android ilova"
+        subtitle="Telefonga o'rnatish"
+        onClick={() => navigate('/android')}
+      />
       <Button variant="secondary" onClick={() => void logout()}>
         Chiqish
       </Button>
