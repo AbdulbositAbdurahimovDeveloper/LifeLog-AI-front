@@ -33,7 +33,9 @@ export function LandingPage() {
       <Steps />
       <AiQuestionMock />
       <FinalCta />
-      <footer className={`${s.footer} t-footnote`}>LifeLogAI · Kaloriya AI</footer>
+      <footer className={`${s.footer} t-footnote`}>
+        LifeLogAI · Kaloriya AI · <Link to="/android">Android ilova</Link>
+      </footer>
     </>
   )
 }

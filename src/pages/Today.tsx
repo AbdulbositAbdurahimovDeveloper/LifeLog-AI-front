@@ -1,4 +1,5 @@
 // Created by: Abdulbosit
+import { AndroidPromo } from '@/features/android/AndroidPromo'
 import { CalorieRing } from '@/features/day/components/CalorieRing'
 import { MacroRow } from '@/features/day/components/MacroRow'
 import { MealList } from '@/features/day/components/MealList'
@@ -13,6 +14,7 @@ export function TodayPage() {
   return (
     <>
       <PageHeader title="Bugun" />
+      <AndroidPromo />
       {error && (
         <EmptyState
           title={errorMessage(error)}
