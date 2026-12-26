@@ -79,6 +79,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       login: async (email, password) => enter(await authApi.login(email, password)),
       verifyEmail: async (email, code) => enter(await authApi.verifyEmail(email, code)),
       verifyEmailLink: async (token) => enter(await authApi.verifyEmailLink(token)),
+      resetPassword: async (email, code, newPassword) =>
+        enter(await authApi.resetPassword(email, code, newPassword)),
       loginTelegram: async (data) => enter(await authApi.telegram(data)),
       loginGoogle: async (idToken) => enter(await authApi.google(idToken)),
       logout: async () => {

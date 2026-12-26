@@ -17,5 +17,10 @@ export const registerSchema = z.object({
 
 export const emailSchema = z.object({ email })
 
+export const resetSchema = z.object({
+  code: z.string().regex(/^\d{6}$/, 'Emaildagi 6 xonali kodni kiriting'),
+  password,
+})
+
 export type LoginValues = z.infer<typeof loginSchema>
 export type RegisterValues = z.infer<typeof registerSchema>

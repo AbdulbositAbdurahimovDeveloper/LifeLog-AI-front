@@ -43,6 +43,18 @@ export const authApi = {
     api<TokenDTO>('/auth/verify-email/link', { method: 'POST', json: { token }, auth: false }),
   resendCode: (email: string) =>
     api<null>('/auth/verify-email/resend', { method: 'POST', json: { email }, auth: false }),
+  forgotPassword: (email: string) =>
+    api<{ expiresIn: number }>('/auth/password/forgot', {
+      method: 'POST',
+      json: { email },
+      auth: false,
+    }),
+  resetPassword: (email: string, code: string, newPassword: string) =>
+    api<TokenDTO>('/auth/password/reset', {
+      method: 'POST',
+      json: { email, code, newPassword },
+      auth: false,
+    }),
   telegram: (data: TelegramAuthData) =>
     api<TokenDTO>('/auth/telegram', { method: 'POST', json: data, auth: false }),
   telegramWebApp: (initData: string) =>
