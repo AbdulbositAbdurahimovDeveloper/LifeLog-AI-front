@@ -15,8 +15,8 @@ export type PendingVerification = {
   error?: string
 }
 
-// login: ro'yxatdan o'tish va kirish; credentials: Xavfsizlik sahifasida parol qo'yish
-const KEYS = { login: 'll.verify', credentials: 'll.verify.credentials' }
+// login: ro'yxatdan o'tish va kirish; credentials: Xavfsizlik sahifasida parol qo'yish; reset: parolni tiklash
+const KEYS = { login: 'll.verify', credentials: 'll.verify.credentials', reset: 'll.reset' }
 
 // /auth/verify-email/resend muddatni qaytarmaydi
 const CODE_TTL_SECONDS = 300
