@@ -39,7 +39,7 @@ Versiyani workflow **oxirgi `v*` tag'dan** hisoblaydi, merge xabaridagi belgiga 
 ### 4. Release'dan keyin tekshirish (majburiy)
 1. `gh run view <id>` — `Release & Deploy` `completed success`.
 2. `git fetch --tags && git tag | tail -3` — kutilgan versiya paydo bo'ldi.
-3. Jonli sayt: `https://calorie.abdulbosit.uz` bundle'ida o'zgarish borligini tekshiring (masalan, `curl` bilan `assets/index-*.js` ichidan izlang).
+3. Jonli sayt: `https://lifelogai.abdulbosit.uz` bundle'ida o'zgarish borligini tekshiring (masalan, `curl` bilan `assets/index-*.js` ichidan izlang).
 4. Natijani foydalanuvchiga ochiq ayting. Tekshirilmagan narsani "tayyor" demang.
 
 ### 5. Hech qachon qilmang
@@ -62,8 +62,8 @@ Versiyani workflow **oxirgi `v*` tag'dan** hisoblaydi, merge xabaridagi belgiga 
 - Repo'da auto-merge o'chirilgan.
 
 ## Tashqi sozlamalar (kod emas, foydalanuvchi qiladi)
-- Google Cloud → OAuth Client → **Authorized JavaScript origins**: `https://calorie.abdulbosit.uz`, `http://localhost:5173`.
-- BotFather: `/setdomain` → `calorie.abdulbosit.uz`; Mini App/Menu Button URL → `https://calorie.abdulbosit.uz`.
+- Google Cloud → OAuth Client → **Authorized JavaScript origins**: `https://lifelogai.abdulbosit.uz`, `http://localhost:5173`.
+- BotFather: `/setdomain` → `lifelogai.abdulbosit.uz`; Mini App/Menu Button URL → `https://lifelogai.abdulbosit.uz`.
 - Backend: `GOOGLE_CLIENT_ID`, `TELEGRAM_BOT_TOKEN` (ayni bot tokeni).
 
 ## Kod qoidalari (qisqa)

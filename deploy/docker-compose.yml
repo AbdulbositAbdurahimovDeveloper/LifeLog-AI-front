@@ -5,7 +5,7 @@ services:
     container_name: lifelog-front
     restart: unless-stopped
     ports:
-      - "127.0.0.1:8001:80"   # nginx: calorie.abdulbosit.uz -> 8001
+      - "127.0.0.1:8001:80"   # nginx: lifelogai.abdulbosit.uz -> 8001
     networks: [app-network]
 
 networks:
