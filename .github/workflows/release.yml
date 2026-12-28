@@ -18,7 +18,7 @@ jobs:
     env:
       IMAGE: ghcr.io/${{ github.repository_owner }}/lifelog-front
       # Brauzer shu manzilga murojaat qiladi (maxfiy emas, bundle ichida ko'rinadi)
-      API_URL: https://api.calorie.abdulbosit.uz/api/v1
+      API_URL: https://api.lifelogai.abdulbosit.uz/api/v1
     steps:
       - uses: actions/checkout@v4
         with:
