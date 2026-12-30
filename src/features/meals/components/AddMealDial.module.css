@@ -14,7 +14,7 @@
   position: fixed;
   z-index: 11;
   left: 50%;
-  bottom: calc(var(--s-sm) + env(safe-area-inset-bottom) + 36px);
+  bottom: calc(var(--s-sm) + var(--safe-bottom) + 36px);
   width: 0;
   height: 0;
 }

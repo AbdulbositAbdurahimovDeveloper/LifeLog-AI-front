@@ -44,14 +44,14 @@
 }
 .close {
   position: absolute;
-  top: calc(var(--s-md) + env(safe-area-inset-top));
+  top: calc(var(--s-md) + var(--safe-top));
   left: var(--s-md);
 }
 .controls {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: calc(var(--s-lg) + env(safe-area-inset-bottom));
+  bottom: calc(var(--s-lg) + var(--safe-bottom));
   display: flex;
   align-items: center;
   justify-content: space-between;

@@ -35,7 +35,7 @@
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow);
   border-radius: var(--r-xl) var(--r-xl) 0 0;
-  padding: 10px var(--gutter) calc(var(--s-lg) + env(safe-area-inset-bottom));
+  padding: 10px var(--gutter) calc(var(--s-lg) + var(--safe-bottom));
   animation: up var(--t-sheet) var(--ease);
 }
 .content:focus {
