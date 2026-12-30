@@ -1,0 +1,44 @@
+/* Created by: Abdulbosit */
+.gallery {
+  position: fixed;
+  z-index: 70;
+  inset: 0;
+  overflow-y: auto;
+  padding: calc(var(--s-sm) + var(--safe-top)) var(--gutter) calc(var(--s-lg) + var(--safe-bottom));
+  background: var(--bg);
+  pointer-events: auto;
+}
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--app-max);
+  min-height: var(--tap);
+  margin: 0 auto var(--s-sm);
+}
+.head button {
+  min-height: var(--tap);
+  border: 0;
+  background: none;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-sm);
+  max-width: var(--app-max);
+  margin: 0 auto;
+}
+.grid button {
+  display: grid;
+  gap: var(--s-xs);
+  padding: 0 0 var(--s-xs);
+  border: 0;
+  background: none;
+  text-align: left;
+}
+.grid img {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--r-lg);
+  object-fit: cover;
+}

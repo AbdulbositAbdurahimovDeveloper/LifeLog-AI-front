@@ -1,0 +1,357 @@
+/* Created by: Abdulbosit */
+:root {
+  --bg: #fbfdfd;
+  --side: #eaf3f4;
+  --sheet: #fbfdfd;
+}
+[data-theme='dark'] {
+  --sheet: #0c2c35;
+  --bg: #071e24;
+  --side: #0a272f;
+}
+.view {
+  padding: var(--top) 0 calc(var(--bot) + 84px);
+}
+.view.comp {
+  padding-bottom: calc(var(--bot) + 150px);
+}
+.hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  padding: 0 20px;
+}
+.hd h1 {
+  font-size: 30px;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+.hd h1 span {
+  font-weight: 400;
+  color: var(--muted);
+}
+.hd .lnk {
+  min-height: 44px;
+}
+/* Hafta tasmasi: har kun o'z halqasi bilan, chapga-o'ngga suriladi */
+.strip {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--hair);
+}
+.strip::-webkit-scrollbar {
+  display: none;
+}
+.wkp {
+  flex: 0 0 100%;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  padding: 6px 12px 12px;
+  scroll-snap-align: start;
+}
+.wd {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 6px 0;
+  border-radius: 14px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.wd .rc {
+  font-size: 14px;
+  color: var(--ink);
+}
+.wd.on {
+  background: var(--sel);
+  color: var(--ink);
+  font-weight: 600;
+}
+.wd.on .rc {
+  font-weight: 700;
+}
+.wd:disabled {
+  opacity: 0.4;
+}
+.sum {
+  padding: 22px 20px 20px;
+}
+.big {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.big b {
+  font-size: 60px;
+  line-height: 0.95;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+}
+.big span {
+  color: var(--muted);
+}
+.sum .track {
+  height: 12px;
+  margin: 18px 0 16px;
+}
+.track .over {
+  background: var(--danger);
+}
+.m3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.m3 b {
+  display: block;
+  font-size: 18px;
+  font-weight: 600;
+}
+.m3 span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.sec {
+  padding: 20px 20px 8px;
+  font-size: 17px;
+  font-weight: 600;
+  border-top: 8px solid var(--side);
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 68px;
+  padding: 0 20px;
+  text-align: left;
+  position: relative;
+}
+.row + .row::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 20px;
+  right: 0;
+  border-top: 1px solid var(--hair);
+}
+.row:active {
+  background: var(--fill);
+}
+.row > span {
+  flex: 1;
+  min-width: 0;
+}
+.row em {
+  display: block;
+  font-style: normal;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.row b {
+  font-weight: 600;
+}
+.row .i {
+  color: var(--muted);
+  margin-right: -6px;
+}
+.none {
+  padding: 26px 20px;
+  color: var(--muted);
+  text-align: center;
+}
+.foot {
+  position: absolute;
+  z-index: 20;
+  inset: auto 0 0;
+  padding-bottom: var(--bot);
+  background: var(--side);
+  border-top: 1px solid var(--hair);
+}
+.cmp {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px 4px;
+}
+.cmp label {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  height: 48px;
+  border-radius: 99px;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1px var(--hair);
+}
+.cmp input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 4px 0 20px;
+  border: 0;
+  background: none;
+  outline: 0;
+  font-size: 16px;
+}
+.cmp label:focus-within {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.cmp input::placeholder {
+  color: var(--muted);
+}
+.cmp label button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  color: var(--link);
+}
+.shot {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.shot:active {
+  transform: scale(0.94);
+}
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 8px 8px 6px;
+}
+.tabs a {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.tabs [aria-current] {
+  color: var(--ink);
+  font-weight: 700;
+}
+.tabs a:not([aria-current]) .app {
+  opacity: 0.5;
+}
+.pad {
+  padding: 0 20px;
+}
+.mon {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  padding: 14px 10px 12px;
+}
+.mon > i {
+  font: 500 12px var(--font);
+  text-align: center;
+  color: var(--muted);
+  padding-bottom: 6px;
+}
+.mon .cd {
+  display: grid;
+  place-items: center;
+  height: 52px;
+  border-radius: 14px;
+}
+.mon .cd .rc {
+  font-size: 14px;
+}
+.mon .cd.on {
+  background: var(--sel);
+}
+.mon .cd.on .rc {
+  font-weight: 700;
+}
+.mon .cd:disabled {
+  opacity: 0.35;
+}
+.agh {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.agh span {
+  font-weight: 400;
+  font-size: 15px;
+  color: var(--muted);
+}
+.wkb {
+  height: 230px;
+  padding: 18px 14px 14px;
+}
+.wkb .bar {
+  width: 84%;
+}
+.wkb .bar b {
+  font-size: 11px;
+}
+.push {
+  position: absolute;
+  z-index: 25;
+  inset: 0;
+  overflow: auto;
+  scrollbar-width: none;
+  padding: var(--top) 0 calc(var(--bot) + 20px);
+  background: var(--bg);
+  animation: push 0.34s var(--ease);
+}
+@keyframes push {
+  from {
+    transform: translateX(100%);
+  }
+}
+.push.go {
+  transition: transform 0.26s var(--ease);
+  transform: translateX(100%);
+}
+.back {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 48px;
+  padding: 0 16px 0 10px;
+  color: var(--link);
+  font-weight: 500;
+}
+.push h2 {
+  font-size: 28px;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.who {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 20px 22px;
+}
+.who > span:first-child {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--app);
+  color: #fff;
+  font-size: 28px;
+  font-weight: 600;
+}
+.who h2 {
+  font-size: 23px;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.seg {
+  margin: 6px 20px 0;
+}

@@ -1,0 +1,345 @@
+/* Created by: Abdulbosit */
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: var(--stage);
+}
+:root {
+  --stage: #d5e5e7;
+  --frame: #0b2a30;
+}
+[data-theme='dark'] {
+  --stage: #02090b;
+  --frame: #26444b;
+}
+.phone {
+  position: relative;
+  width: 390px;
+  height: 844px;
+  overflow: hidden;
+  contain: paint;
+  border-radius: 52px;
+  box-shadow:
+    0 0 0 11px var(--frame),
+    0 40px 90px rgb(4 30 36/0.35);
+  background: var(--bg);
+  font-size: 16px;
+  --top: 50px;
+  --bot: 26px;
+}
+.status {
+  position: absolute;
+  z-index: 30;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 50px;
+  padding: 6px 32px 0;
+  font-size: 15px;
+  font-weight: 600;
+  pointer-events: none;
+}
+.home {
+  position: absolute;
+  z-index: 35;
+  left: 50%;
+  bottom: 8px;
+  width: 134px;
+  height: 5px;
+  margin-left: -67px;
+  border-radius: 9px;
+  background: var(--ink);
+  pointer-events: none;
+}
+.view {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+.view::-webkit-scrollbar,
+.sheet::-webkit-scrollbar {
+  display: none;
+}
+.out {
+  position: fixed;
+  right: 20px;
+  top: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 99px;
+  background: var(--pop);
+  font-weight: 500;
+}
+.scrim {
+  position: absolute;
+  z-index: 40;
+  inset: 0;
+  background: rgb(3 22 27/0.42);
+  animation: fade 0.25s;
+}
+.sheet {
+  position: absolute;
+  z-index: 41;
+  inset: auto 0 0;
+  max-height: 88%;
+  overflow: auto;
+  scrollbar-width: none;
+  padding: 10px 20px calc(var(--bot) + 18px);
+  border-radius: 26px 26px 0 0;
+  background: var(--sheet, var(--bg));
+  animation: up 0.34s var(--ease);
+}
+.grab {
+  display: block;
+  width: 38px;
+  height: 5px;
+  margin: 0 auto 14px;
+  border-radius: 9px;
+  background: var(--hair);
+}
+.sh {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.sh h2 {
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.x {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: -6px -8px 0 0;
+  border-radius: 50%;
+}
+.x::before {
+  content: '';
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--fill);
+}
+@keyframes up {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+.photo {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  height: 180px;
+  margin-bottom: 18px;
+  border-radius: 18px;
+  background: var(--fill);
+  color: var(--muted);
+  font-size: 13px;
+}
+.tot {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  padding: 4px 0 16px;
+}
+.tot b {
+  display: block;
+  font-size: 19px;
+  letter-spacing: -0.01em;
+}
+.tot span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.it {
+  display: grid;
+  grid-template-columns: 1fr 92px 46px 44px;
+  align-items: center;
+  gap: 6px;
+  min-height: 60px;
+  border-top: 1px solid var(--hair);
+}
+.it b {
+  text-align: right;
+  font-weight: 600;
+}
+.fld {
+  font-size: 16px;
+}
+.gw {
+  position: relative;
+}
+.gw .fld {
+  padding: 0 28px 0 10px;
+  text-align: right;
+  border-radius: 12px;
+}
+.gw i {
+  position: absolute;
+  right: 11px;
+  top: 11px;
+  font-style: normal;
+  color: var(--muted);
+  pointer-events: none;
+}
+input[type='number'] {
+  appearance: textfield;
+}
+input::-webkit-inner-spin-button {
+  appearance: none;
+}
+.del {
+  display: grid;
+  place-items: center;
+  height: 44px;
+  color: var(--muted);
+}
+.lnk {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  color: var(--link);
+  font-weight: 500;
+}
+.types {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+.types button {
+  min-height: 44px;
+  border-radius: 12px;
+  background: var(--fill);
+  font-size: 15px;
+}
+.types [aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+.seg {
+  display: flex;
+}
+.seg button {
+  flex: 1;
+  min-height: 38px;
+  font-size: 15px;
+}
+.arr {
+  width: 44px;
+  height: 44px;
+}
+.arr:hover:not(:disabled) {
+  background: none;
+}
+.xl2 {
+  font-size: 42px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+.toast {
+  bottom: 120px;
+  width: max-content;
+  max-width: 88%;
+  text-align: center;
+}
+.kv {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  text-align: left;
+}
+.kv + .kv {
+  border-top: 1px solid var(--hair);
+}
+.kv b {
+  font-weight: 600;
+}
+@media (max-width: 500px) {
+  body {
+    display: block;
+    background: var(--bg);
+  }
+  .phone {
+    width: 100vw;
+    height: 100dvh;
+    border-radius: 0;
+    box-shadow: none;
+    zoom: 1 !important;
+    --top: calc(env(safe-area-inset-top) + 10px);
+    --bot: max(env(safe-area-inset-bottom), 10px);
+  }
+  .status,
+  .home,
+  .out {
+    display: none;
+  }
+}
+.status::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--sbar, var(--bg));
+}
+@media (max-width: 900px) {
+  .out {
+    display: none;
+  }
+}
+
+/* /designs sahifasidagi iPhone ramkasi ichida: tepada kamera orolchasi uchun joy */
+.phone.framed {
+  --top: 54px;
+  --bot: 26px;
+}
+.framed :is(.status, .home) {
+  display: flex;
+}
+.framed .status {
+  height: 54px;
+  padding: 4px 30px 0 46px;
+  font-size: 17px;
+}
+.framed .home {
+  width: 138px;
+  margin-left: -69px;
+}
+.phone:has(.cam) .status {
+  z-index: 90;
+  color: #fff;
+}
+.phone:has(.cam) .status::before {
+  display: none;
+}
+.phone:has(.cam) .home {
+  z-index: 90;
+  background: #fff;
+}
