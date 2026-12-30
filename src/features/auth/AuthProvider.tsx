@@ -8,6 +8,7 @@ import type { TokenDTO } from '@/shared/api/types'
 import { authApi, type Me } from './api'
 import { AuthContext, type AuthValue } from './authContext'
 import { clearPendingVerifications } from './pendingVerification'
+import { clearTelegramCode } from './telegramCode'
 import { miniAppInitData } from './telegramWebApp'
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -67,6 +68,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setStatus('guest')
       tokenStore.setTokens(t)
       clearPendingVerifications()
+      clearTelegramCode()
       await reloadMe()
     },
     [queryClient, reloadMe],
@@ -84,6 +86,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       resetPassword: async (email, code, newPassword) =>
         enter(await authApi.resetPassword(email, code, newPassword)),
       loginTelegram: async (data) => enter(await authApi.telegram(data)),
+      verifyTelegramCode: async (requestId, code) =>
+        enter(await authApi.verifyTelegramCode(requestId, code)),
+      loginTelegramCode: async (code) => enter(await authApi.loginTelegramCode(code)),
       loginGoogle: async (idToken) => enter(await authApi.google(idToken)),
       logout: async () => {
         const refresh = tokenStore.getRefresh()
