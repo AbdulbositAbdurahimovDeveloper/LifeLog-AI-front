@@ -3,9 +3,12 @@ import { useCallback, useState } from 'react'
 import { EmailForm } from '@/features/auth/components/EmailForm'
 import { GoogleButton } from '@/features/auth/components/GoogleButton'
 import { ResetPassword } from '@/features/auth/components/ResetPassword'
+import { TelegramCode } from '@/features/auth/components/TelegramCode'
 import { TelegramButton } from '@/features/auth/components/TelegramButton'
+import { TelegramIcon } from '@/features/auth/components/TelegramIcon'
 import { VerifyCode } from '@/features/auth/components/VerifyCode'
 import { codeSent, usePendingVerification } from '@/features/auth/pendingVerification'
+import { useTelegramCode } from '@/features/auth/telegramCode'
 import { isMiniApp } from '@/features/auth/telegramWebApp'
 import { authApi, useAuth, type TelegramAuthData } from '@/features/auth'
 import { errorMessage } from '@/shared/api/errors'
@@ -23,6 +26,7 @@ export function LoginPage() {
   const [email, setEmail] = useState('')
   // Kod kutilayotganda sahifa yangilansa ham tiklash oynasi ochiq qoladi
   const [forgot, setForgot] = useState(() => sessionStorage.getItem('ll.reset') !== null)
+  const [telegramCode, setTelegramCode] = useTelegramCode()
   const [tgError, setTgError] = useState<string | null>(null)
   const shownError = tgError ?? autoLoginError
 
@@ -68,6 +72,20 @@ export function LoginPage() {
     )
   }
 
+  if (telegramCode) {
+    return (
+      <AuthPage title="Telegram kodi">
+        <Card className={s.card}>
+          <TelegramCode
+            state={telegramCode}
+            onChange={setTelegramCode}
+            onBack={() => setTelegramCode(null)}
+          />
+        </Card>
+      </AuthPage>
+    )
+  }
+
   return (
     <AuthPage title={mode === 'login' ? 'Kirish' : "Ro'yxatdan o'tish"}>
       <Card className={s.card}>
@@ -106,6 +124,21 @@ export function LoginPage() {
           <Button variant="text" size="sm" onClick={() => setForgot(true)}>
             Parolni unutdingizmi?
           </Button>
+        )}
+        {!isMiniApp() && (
+          <>
+            <div className={s.or} role="separator">
+              <span className="t-caption muted">yoki</span>
+            </div>
+            <Button
+              variant="secondary"
+              block
+              onClick={() => setTelegramCode({ way: 'here', link: null })}
+            >
+              <TelegramIcon />
+              Telegram kodi bilan kirish
+            </Button>
+          </>
         )}
         {shownError && (
           <p role="alert" className="t-caption error-text center-text">

@@ -1,0 +1,39 @@
+/* Created by: Abdulbosit */
+.field {
+  position: relative;
+}
+.cells {
+  display: flex;
+  justify-content: center;
+  gap: var(--s-xs);
+}
+.cell {
+  flex: 1;
+  min-width: 0;
+  max-width: 48px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-md);
+  background: var(--tile);
+}
+.cell[data-invalid] {
+  border-color: var(--danger);
+}
+.cell[data-disabled] {
+  opacity: 0.5;
+}
+.field:focus-within .cell[data-active] {
+  outline: 2px solid var(--accent);
+}
+/* Haqiqiy maydon kataklar ustida ko'rinmas holda yotadi */
+.input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+}
