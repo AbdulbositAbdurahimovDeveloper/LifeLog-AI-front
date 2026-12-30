@@ -378,8 +378,19 @@ const launcher = (z) =>
 const closeMenus = () => {
   document.querySelectorAll('.menu').forEach((m) => (m.hidden = true))
   document
-    .querySelectorAll('.tb[data-menu]')
+    .querySelectorAll('[data-menu][aria-expanded]')
     .forEach((b) => b.setAttribute('aria-expanded', 'false'))
+}
+/** Menyu bosilgan tugma yonida ochiladi; tepadagi tugmalarniki CSS'dagi joyida qoladi. */
+const placeMenu = (el, from) => {
+  el.style.cssText = ''
+  if (from.closest('.top')) return
+  const r = from.getBoundingClientRect(),
+    w = el.offsetWidth,
+    h = el.offsetHeight,
+    left = Math.max(12, Math.min(r.left, innerWidth - w - 12)),
+    up = r.bottom + 6 + h > innerHeight - 12 && r.top - 6 - h > 12
+  el.style.cssText = `position:fixed;right:auto;left:${left}px;top:${up ? r.top - 6 - h : r.bottom + 6}px;transform-origin:${up ? 'bottom' : 'top'} ${left < r.left ? 'right' : 'left'}`
 }
 let tt
 const toast = (t) => {
@@ -400,11 +411,14 @@ document.addEventListener('click', (e) => {
     t = e.target.closest('[data-sim]')
   if (m) {
     const el = $('#m-' + m.dataset.menu),
-      was = el.hidden
+      from = m.closest('.top') ? $(`.tb[data-menu=${m.dataset.menu}]`) : m,
+      again = !el.hidden && el.from === from
     closeMenus()
-    el.hidden = !was
-    $(`.tb[data-menu=${m.dataset.menu}]`).setAttribute('aria-expanded', String(was))
-    if (m.closest('.tile')) scrollTo({ top: 0, behavior: 'smooth' })
+    if (again) return
+    el.from = from
+    el.hidden = false
+    from.setAttribute('aria-expanded', 'true')
+    placeMenu(el, from)
     return
   }
   if (e.target.closest('[data-theme-btn]')) {
@@ -415,6 +429,10 @@ document.addEventListener('click', (e) => {
   if (!e.target.closest('.menu') || t || e.target.closest('.menu a')) closeMenus()
 })
 document.addEventListener('keydown', (e) => e.key === 'Escape' && closeMenus())
+// Tugma siljisa, uning yonidagi menyu havoda qolmasin
+const closeAnchored = () => $('.menu:not([hidden])')?.style.position === 'fixed' && closeMenus()
+document.addEventListener('scroll', closeAnchored, true)
+addEventListener('resize', closeAnchored)
 const q = new URLSearchParams(location.search).get('theme')
 document.documentElement.dataset.theme =
   q ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
