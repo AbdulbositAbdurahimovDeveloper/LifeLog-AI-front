@@ -16,7 +16,7 @@
   --link: #0b7a8c;
   --danger: #d7263d;
   --bar: rgb(255 255 255/0.62);
-  --pop: rgb(255 255 255/0.94);
+  --pop: rgb(255 255 255);
   --sel: rgb(11 122 140/0.13);
   --app: #0b4f5c;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -31,7 +31,7 @@
   --link: #2ee6a6;
   --danger: #ff6b7a;
   --bar: rgb(12 44 52/0.66);
-  --pop: rgb(14 46 54/0.96);
+  --pop: rgb(14 46 54);
   --sel: rgb(255 255 255/0.12);
   --app: #0f3d48;
   color-scheme: dark;
