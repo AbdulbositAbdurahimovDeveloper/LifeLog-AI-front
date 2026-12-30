@@ -1,0 +1,13 @@
+/* Created by: Abdulbosit */
+.ways {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-xs);
+}
+.ways > * {
+  justify-content: center;
+  padding-inline: var(--s-xxs);
+}
+.open {
+  composes: btn md secondary block from '../../../shared/ui/Button.module.css';
+}

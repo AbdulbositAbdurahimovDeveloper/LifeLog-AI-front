@@ -28,6 +28,9 @@ export type TelegramAuthData = {
   hash: string
 }
 
+/** Bot havolasi: odam shu havoladan botni ochib Start bosadi va kod oladi. */
+export type TelegramCodeRequest = { requestId: string; botUrl: string; expiresIn: number }
+
 export const authApi = {
   login: (email: string, password: string) =>
     api<TokenDTO>('/auth/login', { method: 'POST', json: { email, password }, auth: false }),
@@ -59,6 +62,16 @@ export const authApi = {
     api<TokenDTO>('/auth/telegram', { method: 'POST', json: data, auth: false }),
   telegramWebApp: (initData: string) =>
     api<TokenDTO>('/auth/telegram-webapp', { method: 'POST', json: { initData }, auth: false }),
+  telegramCode: () =>
+    api<TelegramCodeRequest>('/auth/telegram-code', { method: 'POST', auth: false }),
+  verifyTelegramCode: (requestId: string, code: string) =>
+    api<TokenDTO>('/auth/telegram-code/verify', {
+      method: 'POST',
+      json: { requestId, code },
+      auth: false,
+    }),
+  loginTelegramCode: (code: string) =>
+    api<TokenDTO>('/auth/telegram-code/login', { method: 'POST', json: { code }, auth: false }),
   google: (idToken: string) =>
     api<TokenDTO>('/auth/google', { method: 'POST', json: { idToken }, auth: false }),
   logout: (refreshToken: string) =>

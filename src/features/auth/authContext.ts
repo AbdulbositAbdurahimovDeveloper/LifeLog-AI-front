@@ -13,6 +13,10 @@ export type AuthValue = {
   verifyEmailLink: (token: string) => Promise<void>
   resetPassword: (email: string, code: string, newPassword: string) => Promise<void>
   loginTelegram: (data: TelegramAuthData) => Promise<void>
+  /** Bot havolasi orqali kelgan kod (so'rovga bog'langan) */
+  verifyTelegramCode: (requestId: string, code: string) => Promise<void>
+  /** Botdagi /login buyrug'i bergan kod */
+  loginTelegramCode: (code: string) => Promise<void>
   loginGoogle: (idToken: string) => Promise<void>
   logout: () => Promise<void>
   reloadMe: () => Promise<void>
