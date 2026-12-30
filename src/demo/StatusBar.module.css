@@ -1,0 +1,38 @@
+/* Created by: Abdulbosit */
+.root {
+  position: fixed;
+  z-index: 80;
+  inset: 0;
+  pointer-events: none;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--iphone-top);
+  padding: var(--s-xxs) 30px 0 46px;
+  font-size: 17px;
+  font-weight: 600;
+}
+.home {
+  position: absolute;
+  bottom: var(--s-xs);
+  left: 50%;
+  width: 138px;
+  height: 5px;
+  border-radius: var(--r-pill);
+  background: var(--ink);
+  translate: -50% 0;
+}
+/* Kamera ochiq: fon doim qora */
+:global(body:has([aria-label='Kamera'])) .root {
+  color: var(--on-photo);
+}
+:global(body:has([aria-label='Kamera'])) .home {
+  background: var(--on-photo);
+}
+/* Telefonda aylantirish chizig'i doim ko'rinib turmaydi */
+:global(.iphone-frame),
+:global(.iphone-frame *) {
+  scrollbar-width: none;
+}

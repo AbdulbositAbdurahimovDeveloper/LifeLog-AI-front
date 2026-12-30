@@ -43,6 +43,11 @@ export const router = createBrowserRouter([
     ),
   },
   { path: '/android', element: <AndroidPage /> },
+  // Dizaynlarni solishtirish: hammaga ochiq, faqat namuna ma'lumot
+  {
+    path: '/designs',
+    lazy: () => import('@/pages/Designs').then((m) => ({ Component: m.DesignsPage })),
+  },
   // Xatdagi havola: kirgan odamga ham ochiladi, yangi seans eskisining o'rniga yoziladi
   { path: '/verify-email', element: <VerifyEmailPage /> },
   {

@@ -1,0 +1,350 @@
+/* Created by: Abdulbosit */
+:root {
+  --head: rgb(255 255 255/0.5);
+  --body: rgb(255 255 255/0.82);
+  --tshadow: 14px 18px 40px rgb(11 79 92/0.2);
+  --foot: #e6f0f2;
+  --a0: #eef8f7;
+  --a1: #d8eeee;
+  --a2: #bce0e2;
+  --a3: #9bcfd4;
+  --a4: #79bac2;
+}
+[data-theme='dark'] {
+  --head: rgb(120 200 205/0.17);
+  --body: rgb(3 18 22/0.74);
+  --tshadow: 14px 18px 40px rgb(0 0 0/0.5);
+  --foot: #05161b;
+  --a0: #0d5560;
+  --a1: #0b4751;
+  --a2: #093843;
+  --a3: #072a33;
+  --a4: #051d24;
+}
+:root {
+  --sheet: #f3fafa;
+  --dock: rgb(255 255 255/0.5);
+}
+[data-theme='dark'] {
+  --sheet: #0a2830;
+  --dock: rgb(20 74 84/0.55);
+}
+.sky {
+  position: absolute;
+  inset: 0;
+  background: var(--a4);
+  overflow: hidden;
+}
+.sky i {
+  position: absolute;
+  left: -60px;
+  bottom: -330px;
+  width: var(--d);
+  height: var(--d);
+  border-radius: 50%;
+  transform: translate(-50%, 50%);
+  background: var(--c);
+}
+.view {
+  padding: calc(var(--top) + 12px) 16px calc(var(--bot) + 122px);
+}
+.view.open {
+  animation: open 0.32s var(--ease);
+}
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: scale(0.93);
+  }
+}
+.hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 4px 18px;
+  min-height: 52px;
+}
+.hd h1 {
+  font-size: 34px;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+.hd p {
+  font-size: 15px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.hd .ava {
+  width: 44px;
+  height: 44px;
+  font-size: 18px;
+  margin: 0;
+}
+.g {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  grid-column: span 2;
+  border-radius: 24px;
+  overflow: hidden;
+  text-align: left;
+  box-shadow: 0 10px 26px rgb(11 79 92/0.16);
+  backdrop-filter: blur(20px) saturate(120%);
+}
+[data-theme='dark'] .tile {
+  box-shadow: 0 10px 26px rgb(0 0 0/0.38);
+}
+.tile:is(a, button):active {
+  transform: scale(0.97);
+}
+.tile {
+  transition: transform 0.15s var(--ease);
+}
+.sq {
+  grid-column: span 1;
+  aspect-ratio: 1;
+}
+.sq .tb2 {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 14px 14px;
+}
+.sq .th {
+  height: 56px;
+  padding: 0 12px;
+  gap: 10px;
+}
+.sq .th h2 {
+  font-size: 16px;
+}
+.sq .big {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.sq .fill {
+  flex: 1;
+  min-height: 0;
+}
+.th {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+  height: 68px;
+  padding: 0 16px;
+  background: var(--head);
+}
+.th > span:not(.app) {
+  flex: 1;
+  min-width: 0;
+}
+.th h2 {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+.th p {
+  font-size: 14px;
+  color: var(--muted);
+}
+.act {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -6px;
+  color: var(--link);
+}
+.tb2 {
+  flex: 1;
+  min-height: 0;
+  padding: 16px;
+  background: var(--body);
+}
+.rows {
+  padding-block: 4px;
+}
+.day {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 20px;
+  align-items: center;
+}
+.day .rc b {
+  font-size: 29px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.day .rc span {
+  font-size: 12px;
+  margin-top: 4px;
+}
+.mac div {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 0;
+  font-size: 15px;
+}
+.mac div + div {
+  border-top: 1px solid var(--hair);
+}
+.mac b {
+  font-weight: 600;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 64px;
+  text-align: left;
+}
+.row + .row {
+  border-top: 1px solid var(--hair);
+}
+.row > span {
+  flex: 1;
+  min-width: 0;
+}
+.row em {
+  display: block;
+  font-style: normal;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.row b {
+  font-weight: 600;
+}
+.sq .bars {
+  gap: 4px;
+}
+.sq .bar {
+  width: 62%;
+  border-radius: 4px;
+  padding: 0;
+}
+.sq .bar b,
+.sq .tline i {
+  display: none;
+}
+.sq .xl span {
+  font-size: 10px;
+}
+.wkb {
+  height: 210px;
+}
+.wkb .bar {
+  width: 86%;
+}
+.wkb .bar b {
+  font-size: 11px;
+}
+.dock {
+  position: absolute;
+  z-index: 20;
+  left: 12px;
+  right: 12px;
+  bottom: calc(var(--bot) - 4px);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 10px 6px 8px;
+  border-radius: 30px;
+  background: var(--dock);
+  backdrop-filter: blur(26px) saturate(150%);
+  box-shadow:
+    inset 0 0 0 1px var(--hair),
+    0 12px 34px rgb(4 30 36/0.24);
+}
+.dock > * {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.dock .app {
+  transition: transform 0.15s var(--ease);
+}
+.dock > *:active .app {
+  transform: scale(0.9);
+}
+.dock [aria-current] {
+  font-weight: 700;
+}
+.dock [aria-current] .app {
+  box-shadow: 0 0 0 2.5px var(--accent);
+}
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 12px 0 14px;
+  font-weight: 600;
+  font-size: 17px;
+}
+.adds {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.adds button {
+  display: grid;
+  align-content: space-between;
+  justify-items: start;
+  height: 124px;
+  padding: 16px;
+  border-radius: 22px;
+  background: var(--fill);
+  font-weight: 600;
+  font-size: 17px;
+}
+.adds button:first-child {
+  grid-column: span 2;
+  height: 150px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 20px;
+}
+.me {
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+  background: var(--head);
+}
+.me .big {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--app);
+  color: #fff;
+  font-size: 30px;
+  font-weight: 600;
+}
+.me h2 {
+  font-size: 24px;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+:root {
+  --sbar: linear-gradient(var(--a4) 55%, transparent);
+}
+.sq:has(.lnk) {
+  aspect-ratio: auto;
+}
+.sq .lnk {
+  flex: none;
+  margin-bottom: -8px !important;
+}

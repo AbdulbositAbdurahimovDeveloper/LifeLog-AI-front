@@ -9,6 +9,12 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [react()],
     resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
+    build: {
+      rolldownOptions: {
+        // Ikkinchi kirish nuqtasi: /designs sahifasidagi "Hozirgi" namunasi
+        input: ['index.html', 'designs-current.html'],
+      },
+    },
     server: {
       // ngrok orqali ochilganda Host sarlavhasi .ngrok-free.app / .ngrok.app bo'ladi
       allowedHosts: ['.ngrok-free.app', '.ngrok-free.dev', '.ngrok.app', '.ngrok.io'],

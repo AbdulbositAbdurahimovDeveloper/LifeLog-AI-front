@@ -40,6 +40,11 @@ export function AccountSection() {
         subtitle="Telefonga o'rnatish"
         onClick={() => navigate('/android')}
       />
+      <ListRow
+        title="Yangi dizaynlar"
+        subtitle="3 xil ko'rinishni solishtiring"
+        onClick={() => navigate('/designs', { state: { from: '/profile' } })}
+      />
       <Button variant="secondary" onClick={() => void logout()}>
         Chiqish
       </Button>
