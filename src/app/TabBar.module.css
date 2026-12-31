@@ -38,6 +38,7 @@
   width: 52px;
   height: 52px;
   margin-top: -14px; /* kapsuladan biroz ko'tarilgan markaziy tugma */
+  border: 0;
   border-radius: 50%;
   background: var(--accent);
   box-shadow: var(--accent-glow);
