@@ -30,6 +30,8 @@ type Options = {
   json?: unknown
   form?: FormData
   auth?: boolean
+  /** Berilmasa brauzerning o'z chegarasi ishlaydi */
+  timeoutMs?: number
 }
 
 async function send<T>(path: string, opts: Options): Promise<T> {
@@ -45,8 +47,11 @@ async function send<T>(path: string, opts: Options): Promise<T> {
 
   let res: Response
   try {
-    res = await fetch(BASE + path, { method: opts.method ?? 'GET', headers, body })
-  } catch {
+    const signal = opts.timeoutMs ? AbortSignal.timeout(opts.timeoutMs) : undefined
+    res = await fetch(BASE + path, { method: opts.method ?? 'GET', headers, body, signal })
+  } catch (e) {
+    if (e instanceof DOMException && e.name === 'TimeoutError')
+      throw new ApiError(0, 'TIMEOUT', "Javob juda uzoq kutildi. Qayta urinib ko'ring.")
     throw new ApiError(0, 'NETWORK', 'Tarmoq xatosi')
   }
 

@@ -4,6 +4,7 @@ import {
   CalendarDays,
   CircleUser,
   Gauge,
+  Megaphone,
   Plus,
   Scale,
   ScrollText,
@@ -32,6 +33,7 @@ const ADMIN: Tab[] = [
   { to: '/admin/users', label: 'Foydalanuvchilar', Icon: Users },
   { to: '/admin/stats', label: 'Statistika', Icon: BarChart3 },
   { to: '/admin/ai', label: 'AI model', Icon: Sparkles },
+  { to: '/admin/notifications', label: "E'lon", Icon: Megaphone },
   { to: '/admin/journal', label: 'Jurnal', Icon: ScrollText },
   PROFILE,
 ]

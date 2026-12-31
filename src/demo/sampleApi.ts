@@ -2,6 +2,7 @@
 import type { Me } from '@/features/auth'
 import type { DayResponse, DaySummary } from '@/features/day/api'
 import type { Answer, Meal, MealItem } from '@/features/meals/api'
+import type { Notice } from '@/features/notifications/api'
 import type { Activity, Goal, Limits, Profile, ProfilePatch } from '@/features/profile/api'
 import type { LogResult, WeightPoint } from '@/features/weight/api'
 import type { ApiEnvelope, MealType, Totals } from '@/shared/api/types'
@@ -169,6 +170,27 @@ let profile: Profile = {
 const weight: WeightPoint[] = [
   84.6, 84.1, 84.3, 83.6, 83.2, 83.4, 82.9, 82.5, 82.7, 82.1, 81.8,
 ].map((kg, i, all) => ({ date: isoDaysAgo((all.length - 1 - i) * 6 + 1), kg }))
+
+let notices: Notice[] = [
+  {
+    id: 2,
+    type: 'DAILY_REMINDER',
+    title: 'Kechki ovqatni yozamizmi?',
+    body: "Bugun nonushta va tushlikni yozdingiz. Kechki ovqatni ham qo'shsangiz, kun to'liq bo'ladi.",
+    link: '/today',
+    read: false,
+    createdAt: new Date(`${isoDaysAgo(1)}T20:30:00`).toISOString(),
+  },
+  {
+    id: 1,
+    type: 'ANNOUNCEMENT',
+    title: 'Vazn grafigi yangilandi',
+    body: "Endi vazningiz o'zgarishini bir qarashda ko'rasiz.",
+    link: '/weight',
+    read: true,
+    createdAt: new Date(`${isoDaysAgo(4)}T12:00:00`).toISOString(),
+  },
+]
 
 function patchProfile({ manualTarget, autoTarget: auto, weightIsNew, ...rest }: ProfilePatch) {
   profile = { ...profile, ...rest }
@@ -359,6 +381,10 @@ function read(
   sub: string | undefined,
   query: URLSearchParams,
 ): unknown {
+  if (root === 'me' && id === 'notifications')
+    return sub === 'unread-count'
+      ? { count: notices.filter((n) => !n.read).length }
+      : { content: notices, page: 0, size: 20, totalElements: notices.length, totalPages: 1 }
   if (root === 'me')
     return id === 'profile'
       ? { ...profile }
@@ -400,6 +426,7 @@ function write(method: string, path: (string | undefined)[], raw: unknown): unkn
   }
   if (root === 'weight') return logWeight(Number(body.kg))
   if (root === 'me' && id === 'profile') return patchProfile(body as ProfilePatch)
+  if (root === 'me' && id === 'notifications') notices = notices.map((n) => ({ ...n, read: true }))
   if (root === 'me' && id === 'credentials' && typeof body.email === 'string')
     me = { ...me, email: body.email, hasPassword: true }
   // Kirish/chiqish va parol: natija doim muvaffaqiyatli, hech narsa saqlanmaydi

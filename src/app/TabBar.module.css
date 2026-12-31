@@ -60,11 +60,16 @@
   color: var(--link);
   font-weight: 600;
 }
-/* Admin menyusida 5 ta tab: telefonda bo'sh joy yozuv uzunligiga qarab taqsimlanadi */
+/* Admin menyusida 6 ta tab: telefonda bo'sh joy yozuv uzunligiga qarab taqsimlanadi */
 @media (max-width: 899px) {
   .adminBar .tab {
     flex: auto;
     padding-inline: 1px;
+  }
+}
+@media (max-width: 359px) {
+  .adminBar .label {
+    font-size: 11px;
   }
 }
 @media (min-width: 900px) {

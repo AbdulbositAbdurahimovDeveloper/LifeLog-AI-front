@@ -76,6 +76,6 @@ Versiyani workflow **oxirgi `v*` tag'dan** hisoblaydi, merge xabaridagi belgiga 
 - Backend: `GOOGLE_CLIENT_ID`, `TELEGRAM_BOT_TOKEN` (ayni bot tokeni).
 
 ## Kod qoidalari (qisqa)
-- Sahifa manzillari **inglizcha** (`/login`, `/today`, `/history`, `/weight`, `/profile`, `/profile/security`, `/admin/users|stats|ai`). Eski o'zbekcha manzillar `router.tsx` dagi `LEGACY_PATHS` orqali yo'naltiriladi; yangi manzil ham inglizcha bo'lsin.
+- Sahifa manzillari **inglizcha** (`/login`, `/today`, `/history`, `/weight`, `/profile`, `/profile/security`, `/notifications`, `/admin/users|stats|ai|notifications|journal`). Eski o'zbekcha manzillar `router.tsx` dagi `LEGACY_PATHS` orqali yo'naltiriladi; yangi manzil ham inglizcha bo'lsin.
 - Interfeys matnlari o'zbekcha.
 - Testlar yo'q; tekshiruv: `npm run lint`, `npm run build`.

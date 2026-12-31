@@ -3,9 +3,9 @@ import { useState } from 'react'
 import { Outlet, ScrollRestoration, useMatch } from 'react-router-dom'
 import { useAuth } from '@/features/auth'
 import { AddMealDial, AddMealSheet, photosForPlan, type MealStart } from '@/features/meals'
+import { NotificationBell } from '@/features/notifications/components/NotificationBell'
 import { useLimits } from '@/features/profile'
 import { OnboardingSheet } from '@/features/profile/components/OnboardingSheet'
-import { PushBell } from '@/features/push/components/PushBell'
 import { ThemeToggle } from '@/shared/ui'
 import { TabBar } from './TabBar'
 import s from './AppShell.module.css'
@@ -28,7 +28,7 @@ export function AppShell() {
         onAdd={() => setDial((o) => !o)}
       />
       <div className={s.corner}>
-        <PushBell />
+        <NotificationBell />
         <ThemeToggle />
       </div>
       <main className={`${s.main} ${size}`}>

@@ -4,6 +4,7 @@ import { AndroidPage } from '@/pages/Android'
 import { HistoryPage } from '@/pages/History'
 import { LandingPage } from '@/pages/Landing'
 import { LoginPage } from '@/pages/Login'
+import { NotificationsPage } from '@/pages/Notifications'
 import { ProfilePage } from '@/pages/Profile'
 import { SecurityPage } from '@/pages/Security'
 import { TodayPage } from '@/pages/Today'
@@ -59,6 +60,7 @@ export const router = createBrowserRouter([
           { path: '/today', element: <TodayPage /> },
           { path: '/history', element: <HistoryPage /> },
           { path: '/weight', element: <WeightPage /> },
+          { path: '/notifications', element: <NotificationsPage /> },
           { path: '/profile', element: <ProfilePage /> },
           { path: '/profile/security', element: <SecurityPage /> },
           {
@@ -85,6 +87,13 @@ export const router = createBrowserRouter([
               {
                 path: '/admin/ai',
                 lazy: () => import('@/pages/AdminAi').then((m) => ({ Component: m.AdminAiPage })),
+              },
+              {
+                path: '/admin/notifications',
+                lazy: () =>
+                  import('@/pages/AdminNotifications').then((m) => ({
+                    Component: m.AdminNotificationsPage,
+                  })),
               },
               {
                 path: '/admin/journal',

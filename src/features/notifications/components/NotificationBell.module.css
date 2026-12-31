@@ -31,8 +31,6 @@
   top: calc(var(--s-xs) + var(--safe-top));
   left: 50%;
   translate: -50% 0;
-  display: grid;
-  gap: var(--s-xxs);
   width: min(420px, 100vw - 2 * var(--gutter));
   padding: var(--s-sm) var(--s-md);
   border: 1px solid var(--glass-border);
@@ -42,4 +40,14 @@
   color: var(--ink);
   text-align: left;
   overflow-wrap: anywhere;
+}
+.text {
+  display: grid;
+  gap: var(--s-xxs);
+}
+.body {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
 }

@@ -1,0 +1,22 @@
+/* Created by: Abdulbosit */
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-xs);
+  padding: var(--s-xxl) var(--gutter);
+  text-align: center;
+}
+.icon {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin-bottom: var(--s-xs);
+  border-radius: 50%;
+  background: var(--tile);
+  color: var(--link);
+}
+.more {
+  min-height: 24px;
+  text-align: center;
+}
