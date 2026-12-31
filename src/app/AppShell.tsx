@@ -5,6 +5,7 @@ import { useAuth } from '@/features/auth'
 import { AddMealDial, AddMealSheet, photosForPlan, type MealStart } from '@/features/meals'
 import { useLimits } from '@/features/profile'
 import { OnboardingSheet } from '@/features/profile/components/OnboardingSheet'
+import { PushBell } from '@/features/push/components/PushBell'
 import { ThemeToggle } from '@/shared/ui'
 import { TabBar } from './TabBar'
 import s from './AppShell.module.css'
@@ -26,7 +27,10 @@ export function AppShell() {
         onDismiss={() => setDial(false)}
         onAdd={() => setDial((o) => !o)}
       />
-      <ThemeToggle className={s.theme} />
+      <div className={s.corner}>
+        <PushBell />
+        <ThemeToggle />
+      </div>
       <main className={`${s.main} ${size}`}>
         <Outlet />
       </main>

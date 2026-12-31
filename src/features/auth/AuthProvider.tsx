@@ -1,6 +1,8 @@
 // Created by: Abdulbosit
 import { useQueryClient } from '@tanstack/react-query'
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { pushInbox } from '@/features/push/inbox'
+import { detachPush } from '@/features/push/messaging'
 import { isSessionRejected } from '@/shared/api/client'
 import { errorMessage } from '@/shared/api/errors'
 import { tokenStore } from '@/shared/api/tokenStore'
@@ -22,6 +24,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const reset = useCallback(() => {
     tokenStore.clear()
     queryClient.clear()
+    pushInbox.clear()
     setMe(null)
     setStatus('guest')
   }, [queryClient])
@@ -64,6 +67,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     async (t: TokenDTO) => {
       // Havola eski seans ustiga ochilishi mumkin: oldingi odamning ma'lumoti qolmasin
       queryClient.clear()
+      pushInbox.clear()
       setMe(null)
       setStatus('guest')
       tokenStore.setTokens(t)
@@ -91,6 +95,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       loginTelegramCode: async (code) => enter(await authApi.loginTelegramCode(code)),
       loginGoogle: async (idToken) => enter(await authApi.google(idToken)),
       logout: async () => {
+        await detachPush()
         const refresh = tokenStore.getRefresh()
         if (refresh) await authApi.logout(refresh).catch(() => undefined)
         clearPendingVerifications()

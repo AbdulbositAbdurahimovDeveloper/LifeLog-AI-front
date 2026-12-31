@@ -10,6 +10,8 @@ export type Me = {
   telegramLinked: boolean
   googleLinked: boolean
   hasPassword: boolean
+  /** Serverda bu odamning push tokeni yo'q yoki eskirgan */
+  pushTokenRequired?: boolean
   plan: string
   planExpiresAt: string | null
   dailyTokenLimit: number

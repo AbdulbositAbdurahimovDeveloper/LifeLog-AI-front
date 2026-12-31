@@ -41,4 +41,7 @@ window.fetch = async (input, init) => {
   return new Response(JSON.stringify(body), { status })
 }
 
+// Namuna haqiqiy push so'ramasin: Profil'da "Bildirishnomalar" yashirinadi
+Reflect.deleteProperty(window, 'PushManager')
+
 simulateMedia()
