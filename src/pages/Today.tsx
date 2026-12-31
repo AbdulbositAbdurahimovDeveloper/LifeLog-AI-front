@@ -4,6 +4,7 @@ import { CalorieRing } from '@/features/day/components/CalorieRing'
 import { MacroRow } from '@/features/day/components/MacroRow'
 import { MealList } from '@/features/day/components/MealList'
 import { useToday } from '@/features/day'
+import { PushPrompt } from '@/features/push/components/PushPrompt'
 import { errorMessage } from '@/shared/api/errors'
 import { Button, Card, EmptyState, PageHeader, Skeleton } from '@/shared/ui'
 
@@ -15,6 +16,7 @@ export function TodayPage() {
     <>
       <PageHeader title="Bugun" />
       <AndroidPromo />
+      <PushPrompt />
       {error && (
         <EmptyState
           title={errorMessage(error)}

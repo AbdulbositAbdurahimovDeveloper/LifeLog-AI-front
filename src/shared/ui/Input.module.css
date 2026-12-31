@@ -3,7 +3,11 @@
   display: grid;
   gap: var(--s-xxs);
 }
-.label {
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-xs);
   padding-inline: var(--s-md);
 }
 .input {
@@ -13,6 +17,11 @@
   border-radius: var(--r-pill);
   background: var(--tile);
   width: 100%;
+}
+.area {
+  padding-block: var(--s-sm);
+  border-radius: var(--r-lg);
+  resize: vertical;
 }
 .input::placeholder {
   color: var(--ink-muted);

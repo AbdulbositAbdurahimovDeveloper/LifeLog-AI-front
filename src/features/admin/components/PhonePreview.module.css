@@ -1,0 +1,47 @@
+/* Created by: Abdulbosit */
+.phone {
+  display: grid;
+  gap: var(--s-sm);
+  padding: var(--s-lg) var(--s-sm);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-phone);
+  background: var(--tile);
+}
+.push {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-sm);
+  padding: var(--s-sm);
+  border-radius: var(--r-xl);
+  background: var(--glass-strong);
+  box-shadow: var(--glass-shadow);
+}
+.icon {
+  flex: none;
+  border-radius: var(--r-sm);
+}
+.text {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-xs);
+}
+.title {
+  overflow: hidden;
+  font-size: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.body {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}

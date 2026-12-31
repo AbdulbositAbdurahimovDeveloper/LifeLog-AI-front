@@ -131,6 +131,17 @@ export type ModelCatalog = {
   totalPages: number
 }
 
+export type Reach = { users: number; devices: number }
+export type Announcement = {
+  title: string
+  body: string
+  link: string | null
+  audience: 'ME' | 'ALL'
+}
+
+// AI 2 daqiqagacha o'ylaydi; ozgina zaxira: serverning o'z xato javobi ham yetib kelsin
+const DRAFT_TIMEOUT_MS = 130_000
+
 const put = <T>(path: string, json: unknown) => api<T>(path, { method: 'PUT', json })
 const post = <T>(path: string, json?: unknown) => api<T>(path, { method: 'POST', json })
 
@@ -179,4 +190,14 @@ export const adminApi = {
   setPrices: (inputPerMillion: number, outputPerMillion: number) =>
     put<{ settings: AiSettings }>('/admin/ai/prices', { inputPerMillion, outputPerMillion }),
   activate: () => post<{ settings: AiSettings }>('/admin/ai/activate'),
+  /** AI matnni yozib beradi, hech kimga yubormaydi. */
+  draftAnnouncement: (json: { title: string; body: string; prompt: string }) =>
+    api<{ title: string; body: string; aiUsed: boolean }>('/admin/notifications/draft', {
+      method: 'POST',
+      json,
+      timeoutMs: DRAFT_TIMEOUT_MS,
+    }),
+  announcementReach: (audience: Announcement['audience']) =>
+    api<Reach>(`/admin/notifications/reach?audience=${audience}`),
+  sendAnnouncement: (json: Announcement) => post<Reach>('/admin/notifications', json),
 }

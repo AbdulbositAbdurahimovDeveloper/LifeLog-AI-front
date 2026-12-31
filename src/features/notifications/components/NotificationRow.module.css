@@ -1,0 +1,45 @@
+/* Created by: Abdulbosit */
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--s-sm);
+  padding: 13px 15px;
+  border-radius: var(--r-lg);
+}
+.unread {
+  border-color: var(--accent);
+}
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  align-self: start;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--tile);
+  color: var(--link);
+}
+.unread .icon {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.text {
+  display: grid;
+  flex: 1;
+  gap: var(--s-xxs);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.body {
+  white-space: pre-line;
+}
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-left: var(--s-xs);
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: middle;
+}

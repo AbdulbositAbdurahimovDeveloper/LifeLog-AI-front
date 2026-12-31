@@ -46,7 +46,9 @@ export function AdminUsersPage() {
 
   return (
     <>
-      <PageHeader title="Foydalanuvchilar" />
+      <div className={s.title}>
+        <PageHeader title="Foydalanuvchilar" />
+      </div>
       <div className="stack-sm">
         <UsersToolbar
           onQuery={setQuery}
