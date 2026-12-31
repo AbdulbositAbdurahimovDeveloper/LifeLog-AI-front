@@ -17,7 +17,8 @@ import { NavLink, useMatch, useNavigate } from 'react-router-dom'
 import { PANEL_HOME, setPanel, usePanel } from '@/shared/lib/panel'
 import s from './TabBar.module.css'
 
-type Tab = { to: string; label: string; Icon: LucideIcon }
+/** `short`: telefondagi tor katakka sig'adigan nom */
+type Tab = { to: string; label: string; short?: string; Icon: LucideIcon }
 
 const DOUBLE_TAP_MS = 400
 
@@ -30,7 +31,7 @@ const USER_LEFT: Tab[] = [
 ]
 const USER_RIGHT: Tab[] = [{ to: '/weight', label: 'Vazn', Icon: Scale }, PROFILE]
 const ADMIN: Tab[] = [
-  { to: '/admin/users', label: 'Foydalanuvchilar', Icon: Users },
+  { to: '/admin/users', label: 'Foydalanuvchilar', short: 'Odamlar', Icon: Users },
   { to: '/admin/stats', label: 'Statistika', Icon: BarChart3 },
   { to: '/admin/ai', label: 'AI model', Icon: Sparkles },
   { to: '/admin/notifications', label: "E'lon", Icon: Megaphone },
@@ -66,7 +67,7 @@ export function TabBar({ isAdmin, onAdd, addOpen, onDismiss }: Props) {
     navigate(PANEL_HOME[next])
   }
 
-  const link = ({ to, label, Icon }: Tab) => (
+  const link = ({ to, label, short, Icon }: Tab) => (
     <NavLink
       key={to}
       to={to}
@@ -74,7 +75,8 @@ export function TabBar({ isAdmin, onAdd, addOpen, onDismiss }: Props) {
       onClick={to === PROFILE.to ? onProfileTap : undefined}
     >
       <Icon size={22} aria-hidden />
-      <span className={s.label}>{label}</span>
+      <span className={`${s.label} ${short ? s.full : ''}`}>{label}</span>
+      {short && <span className={`${s.label} ${s.short}`}>{short}</span>}
     </NavLink>
   )
 

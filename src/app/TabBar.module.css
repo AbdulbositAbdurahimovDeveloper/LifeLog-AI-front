@@ -60,19 +60,30 @@
   color: var(--link);
   font-weight: 600;
 }
-/* Admin menyusida 6 ta tab: telefonda bo'sh joy yozuv uzunligiga qarab taqsimlanadi */
+/* Admin menyusida 6 ta tab: telefonda hammasi bir xil kenglikda, yozuvi katakka sig'adi */
 @media (max-width: 899px) {
   .adminBar .tab {
-    flex: auto;
-    padding-inline: 1px;
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 0;
+    border-radius: var(--r-xl);
+  }
+  .adminBar .label {
+    font-size: 11px;
+  }
+  .full {
+    display: none;
   }
 }
 @media (max-width: 359px) {
   .adminBar .label {
-    font-size: 11px;
+    font-size: 10px;
   }
 }
 @media (min-width: 900px) {
+  .short {
+    display: none;
+  }
   .bar {
     top: var(--s-sm);
     bottom: auto;

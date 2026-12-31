@@ -146,6 +146,25 @@ svg {
   flex-wrap: wrap;
   gap: var(--s-xs);
 }
+/* Asosiy ikki tugma: telefonda ham yonma-yon, eni teng */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-xs);
+}
+@media (max-width: 899px) {
+  .actions > button {
+    flex: 1 1 0;
+    min-width: max-content; /* juda tor ekranda yozuv kesilmaydi, tugma pastga tushib to'liq enga yoyiladi */
+    padding-inline: var(--s-xs);
+    font-size: 15px;
+  }
+}
+@media (max-width: 389px) {
+  .actions > button {
+    font-size: 14px;
+  }
+}
 .error-text {
   color: var(--danger);
 }
