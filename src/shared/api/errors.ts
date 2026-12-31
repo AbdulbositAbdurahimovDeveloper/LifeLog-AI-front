@@ -19,7 +19,7 @@ const MESSAGES: Record<string, string> = {
   AI_UNAVAILABLE: "AI hozir ishlamayapti. Birozdan keyin urinib ko'ring.",
   AI_PROVIDER_ERROR: 'AI provayderi javob bermadi.',
   NOT_FOOD: "Bu ovqatga o'xshamaydi.",
-  MEAL_NOT_ACTIVE: "Bu ovqat endi tahrirlanmaydi (muddati o'tgan yoki yakunlangan).",
+  MEAL_NOT_ACTIVE: "Bu ovqat o'zgargan yoki yakunlangan.",
   MEAL_NOT_FOUND: 'Ovqat topilmadi.',
   INVALID_ANSWER: "Javob noto'g'ri.",
   TOO_MANY_PHOTOS: "Rasm soni tarifdagidan ko'p.",

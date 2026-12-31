@@ -1,5 +1,5 @@
 // Created by: Abdulbosit
-import { api } from '@/shared/api/client'
+import { api, ApiError } from '@/shared/api/client'
 import type { MealStatus, MealType, Totals } from '@/shared/api/types'
 
 export type MealItem = {
@@ -22,6 +22,8 @@ export type Question = {
   type: 'GRAMS' | 'CHOICE' | 'TEXT'
   text: string
   options: string[]
+  /** Tugma yozuvi, `options` bilan bir xil tartibda; eski backend bermaydi */
+  optionLabels?: string[]
 }
 
 export type Meal = {
@@ -65,3 +67,9 @@ export const mealApi = {
   cancel: (id: number) => post<Meal>(`/meals/${id}/cancel`),
   photos: (id: number) => api<MealPhoto[]>(`/meals/${id}/photos`),
 }
+
+export const LIST_CHANGED = "Ro'yxat yangilandi, qayta urinib ko'ring."
+
+/** `409`: ro'yxat boshqa joydan o'zgargan yoki ovqat yakunlangan. Hozirgi holati; yuklanmasa `null`. */
+export const reloadOnConflict = async (e: unknown, id: number): Promise<Meal | null> =>
+  e instanceof ApiError && e.code === 'MEAL_NOT_ACTIVE' ? mealApi.get(id).catch(() => null) : null

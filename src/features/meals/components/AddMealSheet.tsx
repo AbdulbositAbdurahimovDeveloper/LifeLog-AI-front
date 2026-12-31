@@ -32,7 +32,11 @@ export function AddMealSheet({ onClose, start }: { onClose: () => void; start: M
       {phase === 'review' &&
         active &&
         (active.currentQuestion ? (
-          <QuestionStep meal={active} flow={flow} />
+          <QuestionStep
+            key={`${active.id}-${active.currentQuestion.key}`}
+            meal={active}
+            flow={flow}
+          />
         ) : (
           <ReviewStep meal={active} flow={flow} photo={files[0]} />
         ))}
