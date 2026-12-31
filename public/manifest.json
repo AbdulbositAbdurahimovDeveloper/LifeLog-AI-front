@@ -1,0 +1,11 @@
+{
+  "name": "LifeLogAI — Kaloriya AI",
+  "short_name": "LifeLogAI",
+  "lang": "uz",
+  "start_url": "/today",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F5FAFB",
+  "theme_color": "#F5FAFB",
+  "icons": [{ "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }]
+}

@@ -1,5 +1,13 @@
 # LifeLogAI frontend — loyiha qoidalari
 
+## QAT'IY QOIDA: boshqa papkalarga ruxsatsiz kirilmaydi
+Ish joyi faqat shu loyiha papkasi (`LifeLogAi-front`). Undan tashqaridagi har qanday papka (backend, boshqa loyihalar, uy papkasi va h.k.) uchun:
+- Ruxsatsiz **hech narsa qilinmaydi**: o'zgartirish ham, o'qish ham, ro'yxatini ko'rish (`ls`, `find`, `grep`) ham.
+- Avval foydalanuvchiga ayting: **qaysi papkaga** kirmoqchisiz va u yerda **nima qilmoqchisiz**. So'ng javobini kuting.
+- Foydalanuvchi aniq tasdiqlamaguncha papka ochilmaydi. Javob bo'lmasa, bu "yo'q" degani.
+- Ruxsat faqat aytilgan papka va aytilgan ish uchun; boshqa papka yoki boshqa ish uchun qaytadan so'raladi.
+- Bu qoida subagentlar va boshqa sessiyalarga ham tegishli.
+
 Bu fayl Claude Code va boshqa agentlar uchun majburiy qoidalar. Quyidagi **Release qoidasi** da yozilmagan narsani o'zboshimchalik bilan qilmang. Shubha bo'lsa foydalanuvchidan so'rang.
 
 ## Release qoidasi (yangi versiya chiqarish)
@@ -54,6 +62,7 @@ Versiyani workflow **oxirgi `v*` tag'dan** hisoblaydi, merge xabaridagi belgiga 
 `VITE_*` qiymatlari **build paytida** bundle'ga yoziladi. Ular GitHub → Settings → Secrets and variables → Actions → **Variables** da turadi:
 - `VITE_GOOGLE_CLIENT_ID`
 - `VITE_TELEGRAM_BOT`
+- `VITE_FIREBASE_API_KEY`
 
 (`VITE_API_URL` workflow ichida belgilangan.) Qiymat o'zgarsa yoki yangi `VITE_*` qo'shilsa: variable'ni yangilang, [Dockerfile](Dockerfile) `ARG` va [release.yml](.github/workflows/release.yml) `build-args` ga qo'shing, so'ng **yangi release** chiqaring (patch). Variable'siz build tugmalarsiz chiqadi.
 
