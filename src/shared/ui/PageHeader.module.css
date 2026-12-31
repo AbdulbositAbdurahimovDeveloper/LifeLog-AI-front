@@ -6,3 +6,9 @@
   gap: var(--s-sm);
   padding: var(--s-md) 0 var(--s-sm);
 }
+/* Telefonda burchakdagi 🔔 va rejim tugmasi uchun joy: uzun sarlavha ularning ostiga kirmaydi */
+@media (max-width: 899px) {
+  .header {
+    padding-right: 96px;
+  }
+}

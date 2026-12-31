@@ -4,6 +4,7 @@ import { AppShell } from '@/app/AppShell'
 import { RequireAuth } from '@/app/RequireAuth'
 import { AndroidPage } from '@/pages/Android'
 import { HistoryPage } from '@/pages/History'
+import { NotificationsPage } from '@/pages/Notifications'
 import { ProfilePage } from '@/pages/Profile'
 import { SecurityPage } from '@/pages/Security'
 import { TodayPage } from '@/pages/Today'
@@ -24,6 +25,7 @@ export const demoRouter = createMemoryRouter(
             { path: '/today', element: <TodayPage /> },
             { path: '/history', element: <HistoryPage /> },
             { path: '/weight', element: <WeightPage /> },
+            { path: '/notifications', element: <NotificationsPage /> },
             { path: '/profile', element: <ProfilePage /> },
             { path: '/profile/security', element: <SecurityPage /> },
           ],

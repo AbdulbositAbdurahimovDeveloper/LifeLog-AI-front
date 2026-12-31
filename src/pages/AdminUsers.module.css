@@ -9,3 +9,7 @@
     display: none;
   }
 }
+/* Uzun sarlavha telefonda burchakdagi 🔔 va rejim tugmasi ostiga kirmasin */
+.title h1 {
+  font-size: min(34px, 7.2vw);
+}

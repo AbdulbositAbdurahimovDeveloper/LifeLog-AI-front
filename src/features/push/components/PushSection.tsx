@@ -1,79 +1,36 @@
 // Created by: Abdulbosit
-import { useState } from 'react'
-import { isMiniApp } from '@/features/auth/telegramWebApp'
-import { ApiError } from '@/shared/api/client'
-import { errorMessage } from '@/shared/api/errors'
 import { Button, Card } from '@/shared/ui'
-import {
-  disablePush,
-  enablePush,
-  isPushEnabled,
-  isPushSupported,
-  PUSH_CONFIGURED,
-} from '../messaging'
+import { PUSH_DENIED, usePush } from '../hooks'
 
-// iPadOS o'zini Mac deb tanitadi, lekin Mac'da sensorli ekran yo'q
-const isIos = (): boolean =>
-  /iPhone|iPad|iPod/.test(navigator.userAgent) ||
-  (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)
+const TEXT = {
+  on: 'Yoqilgan. Eslatma va yangiliklar sayt yopiq turganda ham shu qurilmangizga keladi.',
+  off: 'Yoqsangiz, eslatma va yangiliklar sayt yopiq turganda ham shu qurilmangizga keladi.',
+  denied: PUSH_DENIED,
+  ios: "iPhone va iPad'da bildirishnoma sayt bosh ekranga qo'shilganda ishlaydi. Safari'da «Ulashish» → «Bosh ekranga qo'shish» (Add to Home Screen) ni tanlang, so'ng saytni o'sha belgidan oching.",
+}
 
-const DENIED =
-  "Brauzer bu saytga bildirishnoma yuborishni taqiqlagan. Brauzer sozlamalarida ruxsat bering, so'ng qayta bosing."
-const FAILED =
-  "Bajarib bo'lmadi. Internet va brauzer sozlamalarini tekshirib, qayta urinib ko'ring."
-
-/** Brauzer xabarlari: yoqish va o'chirish; oddiy Safari'da (iPhone) bosh ekranga qo'shish yo'riqnomasi. */
+/** Profil, eslatma yonida: shu qurilmada bildirishnomani yoqish va o'chirish. */
 export function PushSection() {
-  const [enabled, setEnabled] = useState(isPushEnabled)
-  const [busy, setBusy] = useState(false)
-  const [error, setError] = useState<string | null>(null)
-
-  if (!PUSH_CONFIGURED) return null
-  const supported = isPushSupported()
-  if (!supported && (!isIos() || isMiniApp())) return null
-
-  const toggle = async () => {
-    setError(null)
-    setBusy(true)
-    try {
-      if (enabled) await disablePush()
-      else if (!(await enablePush())) setError(DENIED)
-    } catch (e) {
-      setError(e instanceof ApiError ? errorMessage(e) : FAILED)
-    }
-    setEnabled(isPushEnabled())
-    setBusy(false)
-  }
+  const { status, busy, error, enable, disable } = usePush()
+  if (status === 'hidden') return null
 
   return (
     <Card className="stack-sm">
-      <h2 className="t-tagline">Bildirishnomalar</h2>
-      {supported ? (
-        <>
-          <p className="muted">
-            {enabled
-              ? 'Xabarlar shu qurilmaga keladi, sayt yopiq turganda ham.'
-              : 'Yoqsangiz, xabarlar sayt yopiq turganda ham shu qurilmaga keladi.'}
-          </p>
-          <div className="cluster">
-            <Button
-              variant={enabled ? 'secondary' : 'primary'}
-              size="sm"
-              loading={busy}
-              onClick={() => void toggle()}
-            >
-              {enabled ? "O'chirish" : 'Yoqish'}
-            </Button>
-          </div>
-        </>
-      ) : (
-        <p className="muted">
-          iPhone'da xabarlar faqat sayt bosh ekranga qo'shilganda keladi. Safari'da «Ulashish»
-          tugmasini bosib, «Bosh ekranga qo'shing» (Add to Home Screen) ni tanlang va saytni o'sha
-          belgidan oching.
-        </p>
+      <h2 className="t-tagline">Shu qurilmada bildirishnoma</h2>
+      <p className="muted">{TEXT[status]}</p>
+      {(status === 'on' || status === 'off') && (
+        <div className="cluster">
+          <Button
+            variant={status === 'on' ? 'secondary' : 'primary'}
+            size="sm"
+            loading={busy}
+            onClick={() => void (status === 'on' ? disable() : enable())}
+          >
+            {status === 'on' ? "O'chirish" : 'Yoqish'}
+          </Button>
+        </div>
       )}
-      {error && (
+      {error && status !== 'denied' && (
         <p role="alert" className="t-caption error-text">
           {error}
         </p>
