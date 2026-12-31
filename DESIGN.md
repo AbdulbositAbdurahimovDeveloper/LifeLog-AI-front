@@ -8,12 +8,12 @@ colors:
     bg: "#F5FAFB"          # 60% — sahifa foni (muz oq)
     card: "#FFFFFF"        # kartochka, sheet
     ink: "#0B4F5C"         # 30% — matn, sarlavha (dengiz ko'ki)
-    ink-muted: "rgba(11,79,92,.58)"   # ikkinchi darajali matn
+    ink-muted: "rgba(11,79,92,.82)"   # ikkinchi darajali matn
     hairline: "rgba(11,79,92,.12)"    # ajratuvchi chiziq
     tile: "#E9F0F2"        # chip, kichik panel (ink 6% + bg)
     accent: "#2EE6A6"      # 10% — FAQAT asosiy tugma, halqa, tanlangan chip (yalpiz)
     on-accent: "#0B4F5C"   # accent ustidagi matn (oq emas: kontrast)
-    link: "#0B7A8C"        # matnli havola, faol tab
+    link: "#0A6C7D"        # matnli havola, faol tab
     danger: "#D7263D"      # o'chirish, xato
     on-danger: "#FFFFFF"
   dark:
