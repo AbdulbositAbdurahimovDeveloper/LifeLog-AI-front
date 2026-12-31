@@ -1,72 +1,66 @@
 // Created by: Abdulbosit
 import { useQueryClient } from '@tanstack/react-query'
+import { Sparkles } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { NOTIFICATIONS_KEY } from '@/features/notifications/hooks'
 import { ApiError } from '@/shared/api/client'
 import { errorMessage } from '@/shared/api/errors'
-import { internalPath } from '@/shared/lib/link'
-import { Button, Card, Input, Sheet, TextArea } from '@/shared/ui'
+import { Button, Card, Input, Select, Sheet, TextArea } from '@/shared/ui'
 import { adminApi, type Reach } from '../api'
+import { AiEditSheet, type AnnouncementText } from './AiEditSheet'
+import s from './AnnouncementForm.module.css'
+import { CharCount } from './CharCount'
 import { PhonePreview } from './PhonePreview'
 
-const MAX = { title: 100, body: 500, prompt: 1000 }
+const MAX = { title: 100, body: 500 }
 
-type Text = { title: string; body: string }
-type Busy = 'draft' | 'me' | 'reach' | 'all'
-const FIELDS = ['title', 'body', 'link', 'prompt'] as const
+/** Xabar bosilganda ochiladigan foydalanuvchi sahifalari. Yangi sahifa qo'shilsa, shu yerga ham yoziladi. */
+const HOME = '/'
+const PAGES = [
+  { value: HOME, label: 'Bosh sahifa' },
+  { value: '/today', label: 'Bugun' },
+  { value: '/history', label: 'Tarix' },
+  { value: '/weight', label: 'Vazn' },
+  { value: '/notifications', label: 'Xabarlar' },
+  { value: '/profile', label: 'Profil' },
+  { value: '/profile/security', label: 'Xavfsizlik' },
+  { value: '/android', label: 'Android ilova' },
+]
+
+type Busy = 'me' | 'reach' | 'all'
+const FIELDS = ['title', 'body'] as const
 type FieldErrors = Partial<Record<(typeof FIELDS)[number], string>>
 
-const MESSAGES: Record<string, string> = {
-  AI_NOT_CONFIGURED: "AI modeli tanlanmagan. Uni «AI model» bo'limida tanlang.",
-  AI_UNAVAILABLE: "AI hozir javob bermadi. Qayta urinib ko'ring.",
-}
 // Aloqa yoki server xatosi: javob yo'qolgan bo'lsa ham xabar ketgan bo'lishi mumkin: ko'r-ko'rona qayta yuborilmasin
 const UNKNOWN_RESULT =
   "Serverdan tasdiq kelmadi, lekin xabar ketgan bo'lishi mumkin. Qayta yuborishdan oldin 🔔 bo'limini tekshiring."
 
-const message = (e: unknown): string =>
-  (e instanceof ApiError && MESSAGES[e.code]) || errorMessage(e)
-
-function Count({ value, max }: { value: string; max: number }) {
-  return (
-    <span className={`t-footnote num ${value.length > max ? 'error-text' : 'muted'}`}>
-      {value.length}/{max}
-    </span>
-  )
-}
-
-/** E'lon: AI bilan tayyorlash, o'ziga sinab ko'rish va hammaga yuborish. */
+/** E'lon: matnni yozish (xohlasa AI yordamida), o'ziga sinab ko'rish va hammaga yuborish. */
 export function AnnouncementForm() {
   const qc = useQueryClient()
-  const [{ title, body }, setText] = useState<Text>({ title: '', body: '' })
-  const [link, setLink] = useState('')
-  const [prompt, setPrompt] = useState('')
+  const [{ title, body }, setText] = useState<AnnouncementText>({ title: '', body: '' })
+  const [link, setLink] = useState(HOME)
+  const [aiOpen, setAiOpen] = useState(false)
   /** AI almashtirgan matnlar: "Ortga" oxirgisini qaytaradi */
-  const [history, setHistory] = useState<Text[]>([])
+  const [history, setHistory] = useState<AnnouncementText[]>([])
   const [reach, setReach] = useState<Reach | null>(null)
   const [errors, setErrors] = useState<FieldErrors>({})
   const [error, setError] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
-  /** Oxirgi amal qaysi kartada: natijasi o'sha tugma yonida ko'rinadi */
-  const [inDraft, setInDraft] = useState(false)
   const [busy, setBusy] = useState<Busy | null>(null)
   const lock = useRef(false)
 
-  const path = link.trim()
-  const linkOk = path === '' || (path.startsWith('/') && internalPath(path) !== null)
   const canSend =
     title.trim() !== '' &&
     body.trim() !== '' &&
     title.length <= MAX.title &&
-    body.length <= MAX.body &&
-    linkOk
+    body.length <= MAX.body
 
   /** Bir vaqtda bitta so'rov: ikki marta bosilsa xabar ikki marta borar edi. */
   const run = async (kind: Busy, action: () => Promise<void>) => {
     if (lock.current) return
     lock.current = true
     setBusy(kind)
-    setInDraft(kind === 'draft')
     setError(null)
     setErrors({})
     setNotice(null)
@@ -83,7 +77,7 @@ export function AnnouncementForm() {
       const sending = kind === 'me' || kind === 'all'
       if (sending && e instanceof ApiError && (e.status === 0 || e.status >= 500))
         setError(UNKNOWN_RESULT)
-      else if (Object.keys(byField).length === 0) setError(message(e))
+      else if (Object.keys(byField).length === 0) setError(errorMessage(e))
       // Tasdiq oynasi yopiladi: xato maydonlar yonida ko'rinsin
       setReach(null)
     } finally {
@@ -92,15 +86,14 @@ export function AnnouncementForm() {
     }
   }
 
-  const announcement = { title: title.trim(), body: body.trim(), link: path || null }
+  const announcement = { title: title.trim(), body: body.trim(), link }
 
-  const draft = () =>
-    run('draft', async () => {
-      const r = await adminApi.draftAnnouncement({ title, body, prompt: prompt.trim() })
-      setHistory((h) => [...h, { title, body }])
-      setText({ title: r.title, body: r.body })
-      if (!r.aiUsed) setNotice("Bu safar AI ishlatilmadi. Matnni o'zingiz ko'rib chiqing.")
-    })
+  const applyDraft = (text: AnnouncementText) => {
+    setHistory((h) => [...h, { title, body }])
+    setText(text)
+    setErrors({})
+    setAiOpen(false)
+  }
 
   const undo = () => {
     const last = history.at(-1)
@@ -129,25 +122,10 @@ export function AnnouncementForm() {
       setNotice(`Hammaga yuborildi: ${r.users} kishi, ${r.devices} qurilma ✓`)
       // Yuborilgan e'lon formada qolmaydi: bilmasdan ikkinchi marta yuborilmasin
       setText({ title: '', body: '' })
-      setLink('')
+      setLink(HOME)
       setHistory([])
       void qc.invalidateQueries({ queryKey: NOTIFICATIONS_KEY })
     })
-
-  const result = (
-    <>
-      {error && (
-        <p role="alert" className="t-caption error-text">
-          {error}
-        </p>
-      )}
-      {notice && (
-        <p role="status" className="t-caption">
-          {notice}
-        </p>
-      )}
-    </>
-  )
 
   return (
     <div className="split">
@@ -156,43 +134,29 @@ export function AnnouncementForm() {
       </div>
       <div className="stack-sm">
         <Card className="stack-sm">
-          <h2 className="t-tagline">AI yordamchi</h2>
-          <TextArea
-            label="AI uchun ko'rsatma"
-            hint={<Count value={prompt} max={MAX.prompt} />}
-            rows={3}
-            maxLength={MAX.prompt}
-            placeholder="Masalan: ovqat rasmidan kaloriya hisoblash tezlashganini iliq ohangda ayting"
-            value={prompt}
-            error={errors.prompt}
-            onChange={(e) => setPrompt(e.target.value)}
-          />
-          <div className="cluster">
+          <div className={s.head}>
+            <h2 className="t-tagline">Xabar</h2>
             <Button
               variant="secondary"
               size="sm"
-              disabled={prompt.trim() === '' || busy !== null}
-              onClick={() => void draft()}
+              disabled={busy !== null}
+              onClick={() => setAiOpen(true)}
             >
-              {busy === 'draft' ? 'Tayyorlanmoqda…' : 'AI bilan tayyorlash'}
+              <Sparkles size={16} aria-hidden />
+              AI orqali tahrirlash
             </Button>
-            {history.length > 0 && (
+          </div>
+          {history.length > 0 && (
+            <p className={`${s.applied} t-caption muted`}>
+              AI matni qo'yildi.
               <Button variant="text" size="sm" disabled={busy !== null} onClick={undo}>
                 Ortga
               </Button>
-            )}
-          </div>
-          {inDraft && result}
-          <p className="t-caption muted">
-            Bu hech kimga yubormaydi, faqat pastdagi matnni yozib beradi.
-          </p>
-        </Card>
-
-        <Card className="stack-sm">
-          <h2 className="t-tagline">Xabar</h2>
+            </p>
+          )}
           <Input
             label="Sarlavha"
-            hint={<Count value={title} max={MAX.title} />}
+            hint={<CharCount value={title} max={MAX.title} />}
             maxLength={MAX.title}
             value={title}
             readOnly={busy !== null}
@@ -201,7 +165,7 @@ export function AnnouncementForm() {
           />
           <TextArea
             label="Matn"
-            hint={<Count value={body} max={MAX.body} />}
+            hint={<CharCount value={body} max={MAX.body} />}
             rows={5}
             maxLength={MAX.body}
             value={body}
@@ -209,21 +173,25 @@ export function AnnouncementForm() {
             error={errors.body}
             onChange={(e) => setText({ title, body: e.target.value })}
           />
-          <Input
-            label="Havola (ixtiyoriy)"
-            placeholder="/today"
-            inputMode="url"
-            autoCapitalize="none"
+          <Select
+            label="Ochiladigan sahifa"
+            hint="Xabar bosilganda shu sahifa ochiladi."
+            options={PAGES}
             value={link}
-            readOnly={busy !== null}
-            error={
-              errors.link ??
-              (linkOk ? undefined : 'Saytdagi sahifa manzili «/» bilan boshlansin, masalan /today')
-            }
+            disabled={busy !== null}
             onChange={(e) => setLink(e.target.value)}
           />
-          {!inDraft && result}
-          <div className="cluster">
+          {error && (
+            <p role="alert" className="t-caption error-text">
+              {error}
+            </p>
+          )}
+          {notice && (
+            <p role="status" className="t-caption">
+              {notice}
+            </p>
+          )}
+          <div className="actions">
             <Button
               variant="secondary"
               disabled={!canSend || busy !== null}
@@ -238,6 +206,9 @@ export function AnnouncementForm() {
         </Card>
       </div>
 
+      {aiOpen && (
+        <AiEditSheet text={{ title, body }} onApply={applyDraft} onClose={() => setAiOpen(false)} />
+      )}
       <Sheet
         open={reach !== null}
         onOpenChange={(open) => {

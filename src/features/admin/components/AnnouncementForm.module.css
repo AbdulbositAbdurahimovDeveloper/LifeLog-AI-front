@@ -1,0 +1,12 @@
+/* Created by: Abdulbosit */
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-xs);
+}
+.applied {
+  display: flex;
+  align-items: center;
+  gap: var(--s-xxs);
+}

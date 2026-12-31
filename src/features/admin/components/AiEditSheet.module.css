@@ -1,0 +1,16 @@
+/* Created by: Abdulbosit */
+.draft {
+  display: grid;
+  gap: var(--s-xxs);
+  padding: var(--s-sm) var(--s-md);
+  border: 1px solid var(--accent);
+  border-radius: var(--r-lg);
+  background: var(--tile);
+  overflow-wrap: anywhere;
+}
+.stale {
+  opacity: 0.5;
+}
+.body {
+  white-space: pre-line;
+}
