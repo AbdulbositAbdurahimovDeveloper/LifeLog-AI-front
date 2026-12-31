@@ -128,6 +128,7 @@ let me: Omit<Me, keyof Limits> = {
   email: 'aziz@example.com',
   telegramLinked: true,
   googleLinked: true,
+  hasPassword: true,
 }
 
 const ACTIVITY_FACTOR: Record<Activity, number> = {
@@ -400,7 +401,7 @@ function write(method: string, path: (string | undefined)[], raw: unknown): unkn
   if (root === 'weight') return logWeight(Number(body.kg))
   if (root === 'me' && id === 'profile') return patchProfile(body as ProfilePatch)
   if (root === 'me' && id === 'credentials' && typeof body.email === 'string')
-    me = { ...me, email: body.email }
+    me = { ...me, email: body.email, hasPassword: true }
   // Kirish/chiqish va parol: natija doim muvaffaqiyatli, hech narsa saqlanmaydi
   return {
     accessToken: 'demo',

@@ -9,6 +9,7 @@ export type Me = {
   email: string | null
   telegramLinked: boolean
   googleLinked: boolean
+  hasPassword: boolean
   plan: string
   planExpiresAt: string | null
   dailyTokenLimit: number
