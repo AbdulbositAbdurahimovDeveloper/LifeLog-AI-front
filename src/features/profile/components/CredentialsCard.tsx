@@ -18,13 +18,13 @@ export function CredentialsCard({ me }: { me: Me }) {
   const [password, setPassword] = useState('')
   const [notice, setNotice] = useState<string | null>(null)
   const [forgot, setForgot] = useState(() => sessionStorage.getItem('ll.reset') !== null)
-  // /me parol borligini aytmaydi: Google ulangan bo'lsa email o'sha yerdan kelgan, parol yo'q bo'lishi mumkin
-  const [hasPassword, setHasPassword] = useState(me.email !== null && !me.googleLinked)
+  // Parol boshqa qurilmada qo'yilgan bo'lsa ochiq turgan sahifadagi `me` eskirgan bo'ladi
+  const [alreadySet, setAlreadySet] = useState(false)
+  const hasPassword = me.hasPassword || alreadySet
 
   const finish = (text: string) => {
     setPending(null)
     setPassword('')
-    setHasPassword(true)
     setNotice(text)
   }
 
@@ -86,24 +86,12 @@ export function CredentialsCard({ me }: { me: Me }) {
           email={me.email}
           onSubmit={submit}
           onAlreadySet={(message) => {
-            setHasPassword(true)
+            setAlreadySet(true)
             setNotice(message)
           }}
         />
       )}
-      {!notice && me.email && (me.googleLinked || me.telegramLinked) && (
-        <Button
-          variant="text"
-          size="sm"
-          onClick={() => {
-            setHasPassword(!hasPassword)
-            setNotice(null)
-          }}
-        >
-          {hasPassword ? "Parolim yo'q, o'rnatish" : 'Parolim bor, almashtirish'}
-        </Button>
-      )}
-      {me.email && (
+      {hasPassword && me.email && (
         <Button variant="text" size="sm" onClick={() => setForgot(true)}>
           Parolni unutdingizmi?
         </Button>
