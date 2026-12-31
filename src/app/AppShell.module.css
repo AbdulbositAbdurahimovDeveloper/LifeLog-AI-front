@@ -19,15 +19,17 @@
   max-width: var(--content-max);
 }
 
-/* Burchakdagi tugma; telefonda tepada o'ngda, sarlavha bilan to'qnashmaydi */
-.theme {
+/* Burchakdagi tugmalar; telefonda tepada o'ngda, sarlavha bilan to'qnashmaydi */
+.corner {
   position: fixed;
+  display: flex;
+  gap: var(--s-xs);
   z-index: 11;
   top: calc(var(--s-xs) + var(--safe-top));
   right: var(--s-xs);
 }
 @media (min-width: 900px) {
-  .theme {
+  .corner {
     top: calc(var(--s-sm) + var(--safe-top));
     right: var(--s-md);
   }
